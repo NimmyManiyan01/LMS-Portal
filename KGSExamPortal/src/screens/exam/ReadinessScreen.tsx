@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, ScrollView } from 'react-native';
+import { View, ScrollView, Text } from 'react-native';
 import tw from 'twrnc';
 import { Header } from '../../components/common/Header';
 import { ReadinessChecklist } from '../../components/exam/ReadinessChecklist';
@@ -20,9 +20,11 @@ export const ReadinessScreen: React.FC<ReadinessScreenProps> = ({
 }) => {
   const { loadAttemptQuestions } = useExam();
   const [starting, setStarting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const handleLaunch = async () => {
     setStarting(true);
+    setError(null);
     const startRes = await examApi.startExam(exam._id);
 
     if (startRes.data?.attemptId) {
@@ -30,9 +32,12 @@ export const ReadinessScreen: React.FC<ReadinessScreenProps> = ({
       setStarting(false);
       if (loaded) {
         onExamStarted();
+      } else {
+        setError('Failed to load examination questions. Please retry.');
       }
     } else {
       setStarting(false);
+      setError(startRes.error || 'Unable to start or resume examination attempt.');
     }
   };
 
@@ -40,6 +45,11 @@ export const ReadinessScreen: React.FC<ReadinessScreenProps> = ({
     <View style={tw`flex-1 bg-slate-50`}>
       <Header title="System Readiness Check" subtitle={exam.title} onBack={onBack} />
       <ScrollView contentContainerStyle={tw`p-4 pb-10`}>
+        {error ? (
+          <View style={tw`bg-red-50 border border-red-200 rounded-xl p-3.5 mb-3`}>
+            <Text style={tw`text-red-700 text-xs font-bold text-center`}>{error}</Text>
+          </View>
+        ) : null}
         <ReadinessChecklist
           cameraRequired={true}
           onProceed={handleLaunch}
