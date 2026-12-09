@@ -28,6 +28,20 @@ function csrfProtection(req, res, next) {
   if (["GET", "HEAD", "OPTIONS"].includes(req.method)) return next();
   if (req.headers.authorization?.startsWith("Bearer ")) return next();
 
+  // Exempt mobile app / native API clients from CSRF check
+  const userAgent = String(req.headers["user-agent"] || "").toLowerCase();
+  const isMobileClient =
+    userAgent.includes("react native") ||
+    userAgent.includes("expo") ||
+    userAgent.includes("dalvik") ||
+    userAgent.includes("cfnetwork") ||
+    userAgent.includes("okhttp") ||
+    req.headers["x-client-type"] === "mobile";
+
+  if (isMobileClient) {
+    return next();
+  }
+
   // Public unauthenticated authentication endpoints do not use or require session CSRF tokens
   const path = (req.originalUrl || req.path || "").split("?")[0];
   if (
