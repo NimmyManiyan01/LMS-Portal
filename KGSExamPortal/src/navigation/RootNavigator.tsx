@@ -137,7 +137,7 @@ export const RootNavigator: React.FC = () => {
           <DashboardScreen
             onSelectExam={(exam) => {
               setSelectedExam(exam);
-              setCurrentScreen('EXAM_DETAILS');
+              setCurrentScreen((exam as any).status === 'IN_PROGRESS' ? 'READINESS' : 'EXAM_DETAILS');
             }}
             onNavigateProfile={() => setCurrentScreen('PROFILE')}
             onNavigateResults={() => setCurrentScreen('RESULTS')}
