@@ -123,7 +123,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
           <View style={tw`w-16 h-16 rounded-2xl bg-blue-600 items-center justify-center mb-3 shadow-lg shadow-blue-500/30`}>
             <Text style={tw`text-3xl font-black text-white italic`}>K</Text>
           </View>
-          <Text style={tw`text-xl font-bold text-slate-900`}>KGS Exam Portal</Text>
+          <Text style={tw`text-2xl font-semibold text-slate-900 tracking-tight`}>KGS Exam Portal</Text>
           <View style={tw`w-10 h-1 bg-blue-600 rounded my-2`} />
           <Text style={tw`text-xs text-slate-500 font-medium tracking-wide`}>Sign in to access your exams and courses</Text>
         </Animated.View>
