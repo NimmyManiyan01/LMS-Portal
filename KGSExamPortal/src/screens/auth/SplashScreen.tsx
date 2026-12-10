@@ -73,14 +73,17 @@ export const SplashScreen: React.FC = () => {
           useNativeDriver: true,
         }),
       ]),
-    ]).start(() => {
-      // Subtitle Fade In
+    ]).start();
+
+    // Subtitle and loading — 1400–1800 ms (delay 1400ms, duration 400ms)
+    Animated.sequence([
+      Animated.delay(1400),
       Animated.timing(subtitleOpacity, {
         toValue: 1,
-        duration: 300,
+        duration: 400,
         useNativeDriver: true,
-      }).start();
-    });
+      }),
+    ]).start();
 
     // Loop 2: Shimmer Progress Line Animation
     Animated.loop(
