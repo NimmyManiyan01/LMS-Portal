@@ -126,7 +126,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
           </View>
           <Text style={tw`text-2xl font-semibold text-slate-900 tracking-tight`}>KGS Exam Portal</Text>
           <View style={tw`w-10 h-1 bg-blue-600 rounded my-2`} />
-          <Text style={tw`text-xs text-slate-500 font-medium tracking-wide`}>Sign in to access your exams and courses</Text>
+          <Text style={tw`text-xs text-slate-500 font-medium tracking-wide`}>Sign in to access your examinations</Text>
         </Animated.View>
 
         {/* Light Glassmorphism Card */}
