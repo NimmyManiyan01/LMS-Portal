@@ -169,7 +169,7 @@ export const SplashScreen: React.FC = () => {
         {/* Central Logo Badge */}
         <Animated.View
           style={[
-            tw`mb-5`,
+            tw`mb-3`,
             {
               opacity: logoOpacity,
               transform: [{ scale: logoScale }],

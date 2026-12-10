@@ -132,7 +132,7 @@ export const OtpScreen: React.FC<OtpScreenProps> = ({ onBack }) => {
             },
           ]}
         >
-          <View>
+          <View style={tw`mb-2`}>
             <KgsLogo size="md" />
           </View>
         </Animated.View>

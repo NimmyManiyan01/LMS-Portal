@@ -137,7 +137,7 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
             },
           ]}
         >
-          <View style={tw`mb-2.5`}>
+          <View style={tw`mb-1.5`}>
             <KgsLogo size="sm" />
           </View>
           <Text style={tw`text-2xl font-semibold text-slate-900 tracking-tight`}>Candidate Registration</Text>

@@ -126,7 +126,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
             },
           ]}
         >
-          <View style={tw`mb-3`}>
+          <View style={tw`mb-1.5`}>
             <KgsLogo size="md" />
           </View>
           <Text style={tw`text-2xl font-semibold text-slate-900 tracking-tight`}>KGS Exam Portal</Text>
