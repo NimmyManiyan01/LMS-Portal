@@ -194,7 +194,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
             activeOpacity={1}
             style={tw`py-3 px-2 mb-2`}
           >
-            <Text style={tw`text-xs font-semibold text-slate-500 underline`}>Privacy Policy & Data Security</Text>
+            <Text style={tw`text-xs font-semibold text-slate-500`}>Privacy Policy & Data Security</Text>
           </TouchableOpacity>
 
 

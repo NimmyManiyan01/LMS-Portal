@@ -416,7 +416,7 @@ export function StudentLoginPage({
                   {error.toLowerCase().includes("register") && allowRegistration && (
                     <button
                       type="button"
-                      className="text-xs font-bold text-blue-600 underline hover:text-blue-700 cursor-pointer text-left border-none bg-transparent p-0"
+                      className="text-xs font-bold text-blue-600 hover:text-blue-700 cursor-pointer text-left border-none bg-transparent p-0"
                       onClick={onRegister}
                     >
                       Click here to Register ➔
