@@ -197,10 +197,12 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
 
           <TouchableOpacity
             onPress={() => Linking.openURL('https://white-island-06c11b900.5.azurestaticapps.net/privacy-policy')}
-            activeOpacity={1}
-            style={tw`py-3 px-2 mb-2`}
+            activeOpacity={0.8}
+            style={tw`py-3 px-3 mb-2 items-center`}
+            accessibilityRole="link"
+            accessibilityLabel="Privacy Policy and Data Security"
           >
-            <Text style={tw`text-xs font-semibold text-slate-500`}>Privacy Policy & Data Security</Text>
+            <Text style={tw`text-xs font-semibold text-blue-600`}>Privacy Policy & Data Security</Text>
           </TouchableOpacity>
 
 

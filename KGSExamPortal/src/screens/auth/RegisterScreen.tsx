@@ -8,6 +8,7 @@ import {
   Easing,
   KeyboardAvoidingView,
   Platform,
+  Linking,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import tw from 'twrnc';
@@ -260,6 +261,18 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
           <Text style={tw`text-sm text-slate-500 mr-1.5`}>Already registered?</Text>
           <TouchableOpacity onPress={onNavigateLogin} activeOpacity={1} style={tw`py-3 px-2`}>
             <Text style={tw`text-sm font-extrabold text-blue-600`}>Sign In Here</Text>
+          </TouchableOpacity>
+        </View>
+
+        <View style={tw`items-center mt-1`}>
+          <TouchableOpacity
+            onPress={() => Linking.openURL('https://white-island-06c11b900.5.azurestaticapps.net/privacy-policy')}
+            activeOpacity={0.8}
+            style={tw`py-3 px-3 items-center`}
+            accessibilityRole="link"
+            accessibilityLabel="Privacy Policy and Data Security"
+          >
+            <Text style={tw`text-xs font-semibold text-blue-600`}>Privacy Policy & Data Security</Text>
           </TouchableOpacity>
         </View>
       </ScrollView>
