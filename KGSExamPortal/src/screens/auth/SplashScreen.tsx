@@ -19,6 +19,7 @@ export const SplashScreen: React.FC = () => {
   const [checking, setChecking] = useState<boolean>(true);
 
   // Animated values
+  const bgOpacity = useRef(new Animated.Value(0)).current;
   const logoScale = useRef(new Animated.Value(0)).current;
   const logoOpacity = useRef(new Animated.Value(0)).current;
 
@@ -30,6 +31,13 @@ export const SplashScreen: React.FC = () => {
   const statusOpacity = useRef(new Animated.Value(0.5)).current;
 
   const startCinematicAnimations = () => {
+    // 0-200 ms: Background clean light reveal
+    Animated.timing(bgOpacity, {
+      toValue: 1,
+      duration: 200,
+      useNativeDriver: true,
+    }).start();
+
     // 1. Logo Bounce Entrance
     Animated.parallel([
       Animated.timing(logoScale, {
@@ -119,7 +127,7 @@ export const SplashScreen: React.FC = () => {
   }, []);
 
   return (
-    <View style={tw`flex-1 bg-slate-50 items-center justify-between py-12 px-6`}>
+    <Animated.View style={[tw`flex-1 bg-slate-50 items-center justify-between py-12 px-6`, { opacity: bgOpacity }]}>
       {/* Main Content */}
       <View style={tw`flex-1 items-center justify-center`}>
         {/* Central Logo Badge */}
