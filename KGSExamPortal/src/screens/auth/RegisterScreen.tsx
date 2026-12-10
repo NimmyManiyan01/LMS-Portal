@@ -163,7 +163,7 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
           ) : null}
 
           <Input
-            label="Full Name *"
+            label="Full Name"
             placeholder="e.g. Rahul Sharma"
             value={fullName}
             onChangeText={(val) => {
@@ -174,7 +174,7 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
           />
 
           <Input
-            label="Email Address *"
+            label="Email Address"
             placeholder="e.g. rahul@college.edu"
             value={email}
             onChangeText={(val) => {
@@ -195,7 +195,7 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
           />
 
           <Input
-            label="College / Institution Name *"
+            label="College / Institution Name"
             placeholder="e.g. IIT Bombay / Anna University"
             value={college}
             onChangeText={(val) => {
