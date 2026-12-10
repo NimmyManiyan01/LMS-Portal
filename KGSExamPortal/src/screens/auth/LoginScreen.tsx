@@ -164,7 +164,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
           ) : null}
 
           <Input
-            label="Registered Email Address"
+            label="Registered email address"
             placeholder="e.g. student@college.edu"
             value={email}
             onChangeText={(val) => {
