@@ -8,6 +8,7 @@ import {
   Easing,
   KeyboardAvoidingView,
   Platform,
+  Linking,
 } from 'react-native';
 import tw from 'twrnc';
 import { Input } from '../../components/common/Input';
@@ -178,12 +179,20 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
 
         {/* Bottom Navigation & Security Badge */}
         <Animated.View style={[tw`items-center mt-7`, { opacity: badgeOpacity }]}>
-          <View style={tw`flex-row items-center mb-4`}>
+          <View style={tw`flex-row items-center mb-3`}>
             <Text style={tw`text-sm text-slate-500 mr-1.5`}>New candidate?</Text>
             <TouchableOpacity onPress={onNavigateRegister} activeOpacity={1}>
               <Text style={tw`text-sm font-extrabold text-blue-600`}>Register Student Account</Text>
             </TouchableOpacity>
           </View>
+
+          <TouchableOpacity
+            onPress={() => Linking.openURL('https://white-island-06c11b900.5.azurestaticapps.net/privacy-policy')}
+            activeOpacity={1}
+            style={tw`mb-4`}
+          >
+            <Text style={tw`text-xs font-semibold text-slate-500 underline`}>Privacy Policy & Data Security</Text>
+          </TouchableOpacity>
 
           <View style={tw`bg-blue-50 px-3 py-1.5 rounded-full border border-blue-200`}>
             <Text style={tw`text-xs text-blue-700 font-bold`}>🔒 End-to-End Encrypted Session</Text>

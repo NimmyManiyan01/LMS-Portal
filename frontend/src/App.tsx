@@ -765,14 +765,15 @@ export default function App() {
       />
     )
 
-  if (entryRoute === "/privacy")
+  if (entryRoute === "/privacy-policy" || entryRoute === "/privacy")
     return (
       <PolicyPage
         eyebrow="YOUR DATA"
         title="Privacy Policy"
         summary="This policy explains what information the KGS Exam Portal processes, why it is needed, how it is protected, and the choices available to candidates."
         sections={privacySections}
-        onBack={() => navigateEntry("/register")}
+        onBack={() => navigateEntry("/")}
+        backLabel="Back to home"
       />
     )
 

@@ -98,15 +98,29 @@ export const privacySections: PolicySection[] = [
     paragraphs: ["We collect information needed to create, secure, and operate your examination account."],
     items: [
       "Identity and contact details, including your name, email address, phone number, college, branch, pass-out year, and assigned Student ID.",
-      "Account and verification records, including authentication events, email verification status, and security logs.",
-      "Examination records, including eligibility, attempts, answers, submission times, scores, and published results.",
-      "Technical and integrity signals described in the Examination Monitoring Policy when you participate in a monitored assessment.",
+      "Account and verification records, including authentication events (email OTP verification) and security logs.",
+      "Examination records, including eligibility, active attempts, answers, submission times, scores, and published results.",
+      "Camera and microphone signals: When participating in proctored or monitored examinations, the application requests camera and microphone access to verify candidate presence and support assessment integrity.",
+      "Technical and integrity telemetry: Device information, browser/client type, IP address, session status, fullscreen state, focus loss, and window visibility events during examinations.",
+    ],
+  },
+  {
+    title: "Email authentication & account security",
+    paragraphs: ["KGS Exam Portal uses secure passwordless email OTP (One-Time Password) authentication. We verify your registered email address by sending a secure 6-digit verification code to ensure authorized access to candidate accounts and examination sessions."],
+  },
+  {
+    title: "Camera & microphone usage during examinations",
+    paragraphs: ["Certain examinations require camera and microphone permissions to maintain academic integrity:"],
+    items: [
+      "Camera access is used for candidate identity verification, presence detection, and proctoring during active examination sessions.",
+      "Microphone access is used to monitor ambient audio integrity and prevent prohibited communication during assessments.",
+      "Permissions are requested only when required by a specific proctored exam, and you are notified before the session begins. You can manage system permissions in your device or browser settings.",
     ],
   },
   {
     title: "How we use information",
     items: [
-      "Create and administer your student account and verify your identity.",
+      "Create and administer your student account and verify your identity via email OTP.",
       "Determine examination eligibility, deliver assessments, save responses, and publish results.",
       "Protect candidates, institutions, and the platform from misuse, fraud, and examination-integrity violations.",
       "Provide support, operational notices, security alerts, and essential examination communications.",
@@ -114,31 +128,37 @@ export const privacySections: PolicySection[] = [
     ],
   },
   {
-    title: "Sharing and disclosure",
+    title: "Data storage, sharing and disclosure",
     paragraphs: [
-      "Information may be shared with the institution or organization administering your examination, authorized KGS personnel, and service providers that support hosting, email delivery, security, and platform operations. We do not sell student personal information.",
-      "We may disclose information when required by law, to protect legal rights or safety, or to investigate suspected misconduct or security incidents.",
+      "All candidate data and examination records are stored securely on cloud infrastructure (Azure) with encryption in transit and strict access controls.",
+      "Information is shared only with the administering educational institution or organization conducting your examination, authorized KGS administrative personnel, and essential cloud service providers (such as secure hosting and email delivery services).",
+      "We do not sell, rent, or trade student personal information to third parties.",
+      "We may disclose information if required by law, legal process, or to protect the safety, rights, and security of candidates and the institution.",
     ],
   },
   {
-    title: "Retention and security",
+    title: "Data retention and deletion",
     paragraphs: [
-      "Records are retained only as long as needed for examination administration, institutional requirements, dispute handling, audits, security, and applicable law. Retention periods may differ by institution and record type.",
-      "We use access controls, encryption in transit, logging, and operational safeguards designed to protect information. No online system can guarantee absolute security.",
+      "Candidate account data, examination attempts, responses, and monitoring telemetry are retained as long as necessary for academic administration, institutional compliance, grade verification, audit logging, and legal obligations.",
+      "When records are no longer required, they are securely deleted or de-identified in accordance with institutional policies and applicable data protection standards. Candidates may request account deletion or data review by contacting their administering institution or KGS support.",
     ],
   },
   {
     title: "Your choices and rights",
     items: [
-      "Request access to or correction of inaccurate account information.",
-      "Ask questions about retention, institutional access, or deletion where applicable.",
-      "Withdraw optional permissions; required examination permissions may affect your ability to participate.",
-      "Contact your administering institution for decisions relating to eligibility, scoring, and academic records.",
+      "Request access to or correction of inaccurate account and profile information.",
+      "Inquire about data retention, institutional access, or deletion rights.",
+      "Manage camera and microphone permissions via device settings (note that revoking required permissions for proctored exams may impact exam eligibility).",
+      "Contact your administering educational institution for academic records, scoring disputes, or eligibility inquiries.",
     ],
   },
   {
-    title: "Updates to this policy",
-    paragraphs: ["We may update this policy as the platform, legal requirements, or institutional practices change. Material updates will be presented through the portal or communicated through an appropriate channel."],
+    title: "Contact information",
+    paragraphs: [
+      "If you have any questions, privacy inquiries, or requests regarding this Privacy Policy or your candidate data, please contact us at:",
+      "Email: exams@kgs.edu",
+      "Organization: KGS Exam Portal / KGS",
+    ],
   },
 ]
 

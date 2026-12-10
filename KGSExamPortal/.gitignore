@@ -73,3 +73,7 @@ yarn-error.log
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+
+# Production signing credentials
+/android/app/kgs-release-key.jks
+/android/keystore.properties
