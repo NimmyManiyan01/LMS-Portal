@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { View } from 'react-native';
+import React, { useState, useEffect, useRef } from 'react';
+import { View, Animated } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import tw from 'twrnc';
 import { useAuth } from '../context/AuthContext';
@@ -34,6 +34,18 @@ export const RootNavigator: React.FC = () => {
   const { isLoading, isAuthenticated } = useAuth();
   const [currentScreen, setCurrentScreen] = useState<ScreenName>('LOGIN');
   const [selectedExam, setSelectedExam] = useState<Exam | null>(null);
+  const fadeAnim = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    if (!isLoading) {
+      fadeAnim.setValue(0);
+      Animated.timing(fadeAnim, {
+        toValue: 1,
+        duration: 350,
+        useNativeDriver: true,
+      }).start();
+    }
+  }, [isLoading]);
 
   if (isLoading) {
     return <SplashScreen />;
@@ -149,7 +161,9 @@ export const RootNavigator: React.FC = () => {
 
   return (
     <SafeAreaView style={tw`flex-1 bg-slate-50`} edges={['top', 'bottom']}>
-      {renderActiveScreen()}
+      <Animated.View style={[tw`flex-1 bg-slate-50`, { opacity: fadeAnim }]}>
+        {renderActiveScreen()}
+      </Animated.View>
     </SafeAreaView>
   );
 };
