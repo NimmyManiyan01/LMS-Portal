@@ -80,11 +80,11 @@ export const ExamDetailsScreen: React.FC<ExamDetailsScreenProps> = ({
           >
             {/* Examination Overview Specs Card */}
             <View style={tw`bg-white rounded-2xl p-4.5 mb-3.5 border border-slate-200 shadow-sm`}>
-              <Text style={tw`text-xl font-black text-slate-900 mb-1`}>
+              <Text style={tw`text-xl font-semibold text-slate-900 mb-1`}>
                 {instructionsData?.examName || exam.title}
               </Text>
               <View style={tw`bg-blue-50 px-2 py-1 rounded border border-blue-200 self-start mb-4`}>
-                <Text style={tw`text-xs color-blue-600 font-extrabold`}>
+                <Text style={tw`text-xs text-blue-600 font-semibold`}>
                   Code: {instructionsData?.examId || exam.code}
                 </Text>
               </View>
