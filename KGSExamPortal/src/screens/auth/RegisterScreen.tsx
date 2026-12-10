@@ -153,7 +153,7 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
             },
           ]}
         >
-          <Text style={tw`text-base font-bold text-slate-900 mb-3.5`}>Student Details</Text>
+          <Text style={tw`text-lg font-semibold text-slate-900 mb-3.5`}>Student Details</Text>
 
           {error ? (
             <View style={tw`bg-red-50 border border-red-200 rounded-xl p-3 mb-3.5`}>
