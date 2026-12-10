@@ -119,7 +119,7 @@ export const OtpScreen: React.FC<OtpScreenProps> = ({ onBack }) => {
       >
       <ScrollView
         style={tw`flex-1 bg-slate-50`}
-        contentContainerStyle={tw`p-6 pt-4 pb-10`}
+        contentContainerStyle={tw`p-6 pt-4 pb-8`}
         keyboardShouldPersistTaps="handled"
       >
         {/* Top Mail Badge */}
