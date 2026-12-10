@@ -247,12 +247,10 @@ export const OtpScreen: React.FC<OtpScreenProps> = ({ onBack }) => {
           {/* Resend Cooldown Section */}
           <View style={tw`items-center mt-5`}>
             {resendCooldown > 0 ? (
-              <View style={tw`bg-blue-50 px-3 py-1.5 rounded-full border border-blue-200`}>
-                <Text style={tw`text-xs text-blue-700 font-bold`}>
-                  ⏱ Resend available in {String(Math.floor(resendCooldown / 60)).padStart(2, '0')}:
-                  {String(resendCooldown % 60).padStart(2, '0')}
-                </Text>
-              </View>
+              <Text style={tw`text-xs text-slate-500 font-medium py-2 text-center`}>
+                Resend code in {String(Math.floor(resendCooldown / 60)).padStart(2, '0')}:
+                {String(resendCooldown % 60).padStart(2, '0')}
+              </Text>
             ) : (
               <TouchableOpacity onPress={handleResend} style={tw`py-3 px-4`} activeOpacity={0.8}>
                 <Text style={tw`text-sm text-blue-600 font-extrabold`}>Resend OTP Code</Text>
