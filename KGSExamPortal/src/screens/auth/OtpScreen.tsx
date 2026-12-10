@@ -20,6 +20,16 @@ interface OtpScreenProps {
   onBack: () => void;
 }
 
+const maskEmail = (email: string) => {
+  if (!email || !email.includes('@')) return email;
+  const [name, domain] = email.split('@');
+  if (name.length <= 2) {
+    return `${name[0]}*@${domain}`;
+  }
+  const maskedName = name[0] + '*'.repeat(Math.max(1, name.length - 2)) + name[name.length - 1];
+  return `${maskedName}@${domain}`;
+};
+
 export const OtpScreen: React.FC<OtpScreenProps> = ({ onBack }) => {
   const { loginEmail, verifyOtp, requestOtp } = useAuth();
   const [code, setCode] = useState('');
@@ -150,7 +160,7 @@ export const OtpScreen: React.FC<OtpScreenProps> = ({ onBack }) => {
           <Text style={tw`text-2xl font-semibold text-slate-900 mb-2 text-center tracking-tight`}>Verify Email</Text>
           <Text style={tw`text-sm text-slate-600 leading-relaxed mb-6 text-center`}>
             Enter the 6-digit verification code sent to{' '}
-            <Text style={tw`text-blue-600 font-bold`}>{loginEmail}</Text>.
+            <Text style={tw`text-blue-600 font-bold`}>{maskEmail(loginEmail)}</Text>.
           </Text>
 
           {error ? (
