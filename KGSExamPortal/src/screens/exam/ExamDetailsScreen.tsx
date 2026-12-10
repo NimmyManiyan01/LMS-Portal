@@ -162,38 +162,38 @@ export const ExamDetailsScreen: React.FC<ExamDetailsScreenProps> = ({
               {instructionsData?.instructions &&
               instructionsData.instructions.length > 0 ? (
                 instructionsData.instructions.map((inst, index) => (
-                  <View key={index} style={tw`flex-row mb-2 pr-2`}>
+                  <View key={index} style={tw`flex-row items-start mb-2 pr-2`}>
                     <Text style={tw`text-xs font-semibold text-blue-600 w-5`}>{index + 1}.</Text>
                     <Text style={tw`text-xs text-slate-700 leading-normal flex-1`}>{inst}</Text>
                   </View>
                 ))
               ) : (
                 <>
-                  <View style={tw`flex-row mb-2 pr-2`}>
+                  <View style={tw`flex-row items-start mb-2 pr-2`}>
                     <Text style={tw`text-xs font-semibold text-blue-600 w-5`}>1.</Text>
                     <Text style={tw`text-xs text-slate-700 leading-normal flex-1`}>
                       Read every question carefully before choosing an option.
                     </Text>
                   </View>
-                  <View style={tw`flex-row mb-2 pr-2`}>
+                  <View style={tw`flex-row items-start mb-2 pr-2`}>
                     <Text style={tw`text-xs font-semibold text-blue-600 w-5`}>2.</Text>
                     <Text style={tw`text-xs text-slate-700 leading-normal flex-1`}>
                       Select one answer for each multiple-choice question.
                     </Text>
                   </View>
-                  <View style={tw`flex-row mb-2 pr-2`}>
+                  <View style={tw`flex-row items-start mb-2 pr-2`}>
                     <Text style={tw`text-xs font-semibold text-blue-600 w-5`}>3.</Text>
                     <Text style={tw`text-xs text-slate-700 leading-normal flex-1`}>
                       Your answers are saved automatically on the server.
                     </Text>
                   </View>
-                  <View style={tw`flex-row mb-2 pr-2`}>
+                  <View style={tw`flex-row items-start mb-2 pr-2`}>
                     <Text style={tw`text-xs font-semibold text-blue-600 w-5`}>4.</Text>
                     <Text style={tw`text-xs text-slate-700 leading-normal flex-1`}>
                       The examination timer cannot be paused.
                     </Text>
                   </View>
-                  <View style={tw`flex-row mb-2 pr-2`}>
+                  <View style={tw`flex-row items-start mb-2 pr-2`}>
                     <Text style={tw`text-xs font-semibold text-blue-600 w-5`}>5.</Text>
                     <Text style={tw`text-xs text-slate-700 leading-normal flex-1`}>
                       Camera monitoring and secure mode are required.
