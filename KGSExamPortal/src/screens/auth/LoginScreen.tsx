@@ -194,9 +194,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
             <Text style={tw`text-xs font-semibold text-slate-500 underline`}>Privacy Policy & Data Security</Text>
           </TouchableOpacity>
 
-          <View style={tw`bg-blue-50 px-3 py-1.5 rounded-full border border-blue-200`}>
-            <Text style={tw`text-xs text-blue-700 font-bold`}>🔒 End-to-End Encrypted Session</Text>
-          </View>
+
         </Animated.View>
       </ScrollView>
     </KeyboardAvoidingView>
