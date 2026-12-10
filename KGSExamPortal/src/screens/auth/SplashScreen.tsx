@@ -144,7 +144,7 @@ export const SplashScreen: React.FC = () => {
             },
           ]}
         >
-          <KgsLogo size="lg" />
+          <KgsLogo size="lg" highlight={true} />
         </Animated.View>
 
         {/* Animated App Title */}
