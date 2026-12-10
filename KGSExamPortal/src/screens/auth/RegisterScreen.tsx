@@ -204,7 +204,7 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
 
           <Input
             label="College / Institution Name"
-            placeholder="e.g. IIT Bombay / Anna University"
+            placeholder="Enter college name"
             value={college}
             onChangeText={(val) => {
               setCollege(val);
