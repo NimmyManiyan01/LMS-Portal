@@ -146,7 +146,7 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
         {/* Header Section */}
         <Animated.View
           style={[
-            tw`items-center mb-3`,
+            tw`items-center mb-2`,
             {
               opacity: headerOpacity,
               transform: [{ translateY: headerTranslateY }],
@@ -156,7 +156,7 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
           <View style={tw`mb-1`}>
             <KgsLogo size="sm" />
           </View>
-          <Text style={tw`text-xl font-semibold text-slate-900 tracking-tight`}>Candidate Registration</Text>
+          <Text style={tw`text-lg font-semibold text-slate-900 tracking-tight`}>Candidate Registration</Text>
           <Text style={tw`text-xs text-slate-500 font-medium tracking-wide mt-0.5`}>Set up your account to start taking exams</Text>
         </Animated.View>
 
