@@ -99,7 +99,9 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
       phone: phone.trim(),
       college: college.trim(),
       branch: branch.trim(),
-      passOutYear: passOutYear.trim() || String(new Date().getFullYear()),
+      passOutYear: Number(passOutYear.trim()) || new Date().getFullYear(),
+      privacyAccepted,
+      monitoringAccepted,
     });
 
     setLoading(false);
