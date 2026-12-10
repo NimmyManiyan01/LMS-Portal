@@ -122,7 +122,7 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
       >
       <ScrollView
         style={tw`flex-1 bg-slate-50`}
-        contentContainerStyle={tw`p-5 pt-4 pb-12`}
+        contentContainerStyle={tw`p-6 pt-4 pb-12`}
         keyboardShouldPersistTaps="handled"
       >
         {/* Header Section */}
