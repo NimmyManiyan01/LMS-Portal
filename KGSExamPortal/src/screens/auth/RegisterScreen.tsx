@@ -79,6 +79,14 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
     ]).start();
   }, []);
 
+  const emailPattern = /^[\w.!#$%&'*+/=?^`{|}~-]+@[\w-]+(?:\.[\w-]+)+$/;
+  const isFormValid =
+    fullName.trim().length >= 2 &&
+    emailPattern.test(email.trim()) &&
+    college.trim().length >= 2 &&
+    privacyAccepted &&
+    monitoringAccepted;
+
   const handleRegister = async () => {
     if (!fullName.trim() || !email.trim() || !college.trim()) {
       setError('Please fill in all mandatory fields (Name, Email, College)');
@@ -252,6 +260,7 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
             title="Send OTP"
             onPress={handleRegister}
             loading={loading}
+            disabled={!isFormValid || loading}
             style={tw`mt-4`}
           />
         </Animated.View>
