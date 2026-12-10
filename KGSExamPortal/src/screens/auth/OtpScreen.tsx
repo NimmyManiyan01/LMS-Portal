@@ -165,7 +165,7 @@ export const OtpScreen: React.FC<OtpScreenProps> = ({ onBack }) => {
             onPress={() => inputRef.current?.focus()}
             style={tw`relative mb-4`}
           >
-            <View style={tw`flex-row justify-between`}>
+            <View style={tw`flex-row justify-center gap-2`}>
               {[0, 1, 2, 3, 4, 5].map((idx) => {
                 const char = codeChars[idx] || '';
                 const isFilled = char !== '';
