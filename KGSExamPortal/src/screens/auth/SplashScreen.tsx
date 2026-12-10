@@ -186,6 +186,6 @@ export const SplashScreen: React.FC = () => {
 
 
       </View>
-    </View>
+    </Animated.View>
   );
 };
