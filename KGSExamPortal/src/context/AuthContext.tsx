@@ -10,7 +10,7 @@ interface AuthContextType {
   setLoginEmail: (email: string) => void;
   checkAuth: () => Promise<void>;
   register: (payload: authApi.RegisterPayload) => Promise<{ success: boolean; error?: string; studentId?: string }>;
-  requestOtp: (email: string) => Promise<{ success: boolean; error?: string; cooldownSeconds?: number }>;
+  requestOtp: (email: string) => Promise<{ success: boolean; error?: string; cooldownSeconds?: number; expiresAt?: string }>;
   verifyOtp: (email: string, code: string) => Promise<{ success: boolean; error?: string }>;
   logoutStudent: () => Promise<void>;
 }
@@ -84,6 +84,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return {
       success: true,
       cooldownSeconds: res.data?.resendCooldownSeconds || 30,
+      expiresAt: res.data?.expiresAt,
     };
   };
 

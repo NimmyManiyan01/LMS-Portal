@@ -37,6 +37,23 @@ export const OtpScreen: React.FC<OtpScreenProps> = ({ onBack }) => {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [resendCooldown, setResendCooldown] = useState(45);
+  const [expiryText, setExpiryText] = useState<string>('Code valid for 10 minutes');
+
+  useEffect(() => {
+    let totalSeconds = 600;
+    const timer = setInterval(() => {
+      totalSeconds -= 1;
+      if (totalSeconds <= 0) {
+        setExpiryText('Verification code expired. Please request a new code.');
+        clearInterval(timer);
+      } else {
+        const mins = Math.floor(totalSeconds / 60);
+        const secs = totalSeconds % 60;
+        setExpiryText(`Code expires in ${mins}m ${String(secs).padStart(2, '0')}s`);
+      }
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
 
   const inputRef = useRef<TextInput>(null);
 
@@ -159,9 +176,12 @@ export const OtpScreen: React.FC<OtpScreenProps> = ({ onBack }) => {
           ]}
         >
           <Text style={tw`text-2xl font-semibold text-slate-900 mb-2 text-center tracking-tight`}>Verify Email</Text>
-          <Text style={tw`text-sm text-slate-600 leading-relaxed mb-6 text-center`}>
+          <Text style={tw`text-sm text-slate-600 leading-relaxed mb-2 text-center`}>
             Enter the 6-digit verification code sent to{' '}
             <Text style={tw`text-blue-600 font-bold`}>{maskEmail(loginEmail)}</Text>.
+          </Text>
+          <Text style={tw`text-xs text-slate-500 font-medium text-center mb-6`}>
+            {expiryText}
           </Text>
 
           {error ? (
