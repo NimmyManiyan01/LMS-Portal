@@ -127,48 +127,49 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       {/* Top Welcome Bar */}
       <Animated.View
         style={[
-          tw`bg-white py-2 px-4 flex-row justify-between items-center border-b border-slate-200/80 shadow-sm`,
+          tw`bg-white py-2.5 px-4 border-b border-slate-200/80 shadow-sm`,
           {
             opacity: headerOpacity,
             transform: [{ translateY: headerTranslateY }],
           },
         ]}
       >
-        <View style={tw`flex-1 shrink mr-2`}>
-          <Text style={tw`text-[10px] text-slate-500`} numberOfLines={1}>Welcome back,</Text>
-          <Text style={tw`text-sm font-semibold text-slate-900 tracking-tight`} numberOfLines={1}>{student?.fullName || 'Candidate'}</Text>
-          <View style={tw`flex-row items-center`}>
-            <Text style={tw`text-[10px] text-slate-500 font-medium`} numberOfLines={1}>
-              ID: <Text style={tw`text-slate-700 font-semibold`}>{student?.studentId || 'KGS-STUDENT'}</Text>
-            </Text>
+        {/* Row 1: Logo and Quick Navigation Action Buttons */}
+        <View style={tw`flex-row justify-between items-center mb-1.5`}>
+          <KgsLogo size="sm" />
+
+          <View style={tw`flex-row items-center gap-2`}>
+            {onNavigateResults && (
+              <TouchableOpacity
+                style={tw`flex-row items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200/80`}
+                onPress={onNavigateResults}
+                activeOpacity={0.7}
+              >
+                <MarksIcon />
+                <Text style={tw`text-[11px] font-semibold text-slate-700`}>Marks</Text>
+              </TouchableOpacity>
+            )}
+            {onNavigateProfile && (
+              <TouchableOpacity
+                style={tw`flex-row items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200/80`}
+                onPress={onNavigateProfile}
+                activeOpacity={0.7}
+              >
+                <ProfileIcon />
+                <Text style={tw`text-[11px] font-semibold text-slate-700`}>Profile</Text>
+              </TouchableOpacity>
+            )}
           </View>
         </View>
 
-        {/* Quick Navigation Action Buttons & Logo */}
-        <View style={tw`flex-row items-center gap-2`}>
-          {onNavigateResults && (
-            <TouchableOpacity
-              style={tw`flex-row items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 border border-slate-200/80`}
-              onPress={onNavigateResults}
-              activeOpacity={0.7}
-            >
-              <MarksIcon />
-              <Text style={tw`text-xs font-semibold text-slate-700`}>Marks</Text>
-            </TouchableOpacity>
-          )}
-          {onNavigateProfile && (
-            <TouchableOpacity
-              style={tw`flex-row items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 border border-slate-200/80`}
-              onPress={onNavigateProfile}
-              activeOpacity={0.7}
-            >
-              <ProfileIcon />
-              <Text style={tw`text-xs font-semibold text-slate-700`}>Profile</Text>
-            </TouchableOpacity>
-          )}
-          <View style={tw`ml-1`}>
-            <KgsLogo size="sm" />
-          </View>
+        {/* Row 2: Welcome Back & Student ID */}
+        <View style={tw`flex-row justify-between items-center`}>
+          <Text style={tw`text-xs font-semibold text-slate-800 tracking-tight`} numberOfLines={1}>
+            Welcome, {student?.fullName || 'Candidate'}
+          </Text>
+          <Text style={tw`text-[10px] text-slate-500 font-medium`} numberOfLines={1}>
+            ID: <Text style={tw`text-slate-700 font-semibold`}>{student?.studentId || 'KGS-STUDENT'}</Text>
+          </Text>
         </View>
       </Animated.View>
 
