@@ -38,6 +38,7 @@ export async function apiRequest<T>(
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
     Accept: 'application/json',
+    'X-Client-Type': 'mobile',
     ...(options.headers as Record<string, string>),
   };
 

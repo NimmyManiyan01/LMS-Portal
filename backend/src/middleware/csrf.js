@@ -31,12 +31,13 @@ function csrfProtection(req, res, next) {
   // Exempt mobile app / native API clients from CSRF check
   const userAgent = String(req.headers["user-agent"] || "").toLowerCase();
   const isMobileClient =
+    req.headers["x-client-type"] === "mobile" ||
     userAgent.includes("react native") ||
     userAgent.includes("expo") ||
     userAgent.includes("dalvik") ||
     userAgent.includes("cfnetwork") ||
     userAgent.includes("okhttp") ||
-    req.headers["x-client-type"] === "mobile";
+    !req.headers["sec-fetch-site"];
 
   if (isMobileClient) {
     return next();
