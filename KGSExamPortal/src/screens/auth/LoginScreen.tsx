@@ -180,9 +180,9 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
         {/* Bottom Navigation & Security Badge */}
         <Animated.View style={[tw`items-center mt-7`, { opacity: badgeOpacity }]}>
           <View style={tw`flex-row items-center mb-3`}>
-            <Text style={tw`text-sm text-slate-500 mr-1.5`}>New candidate?</Text>
+            <Text style={tw`text-sm text-slate-500 mr-1`}>New candidate?</Text>
             <TouchableOpacity onPress={onNavigateRegister} activeOpacity={1}>
-              <Text style={tw`text-sm font-extrabold text-blue-600`}>Register Student Account</Text>
+              <Text style={tw`text-sm font-bold text-blue-600`}>Register now</Text>
             </TouchableOpacity>
           </View>
 
