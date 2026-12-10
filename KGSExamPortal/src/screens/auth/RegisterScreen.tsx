@@ -229,7 +229,7 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
           />
 
           <Input
-            label="Graduation / Pass-out Year (Optional)"
+            label="Graduation year (Optional)"
             placeholder="e.g. 2025"
             value={passOutYear}
             onChangeText={setPassOutYear}
