@@ -329,16 +329,15 @@ export const ReadinessChecklist: React.FC<ReadinessChecklistProps> = ({
         <View style={tw`bg-emerald-50 border border-emerald-200/80 rounded-xl p-3 items-center mb-4`}>
           <Text style={tw`text-emerald-700 text-xs font-semibold tracking-wide`}>✓ All system checks passed</Text>
         </View>
-        </View>
       ) : (
-        <View style={tw`bg-red-50 border border-red-200 rounded-xl p-3 items-center mb-4`}>
-          <Text style={tw`text-red-600 text-xs font-extrabold mb-2`}>⚠️ GRANT REQUIRED CAMERA / AUDIO PERMISSIONS</Text>
+        <View style={tw`bg-red-50 border border-red-200/80 rounded-xl p-3 items-center mb-4`}>
+          <Text style={tw`text-red-600 text-xs font-semibold mb-2`}>Grant required camera and audio permissions</Text>
           <TouchableOpacity
-            style={tw`bg-red-600 px-3.5 py-1.5 rounded-md`}
+            style={tw`bg-red-600 px-3.5 py-1.5 rounded-lg`}
             onPress={runDiagnostics}
             activeOpacity={0.8}
           >
-            <Text style={tw`text-white text-xs font-extrabold`}>Prompt Permissions Again</Text>
+            <Text style={tw`text-white text-xs font-semibold`}>Prompt permissions again</Text>
           </TouchableOpacity>
         </View>
       )}
