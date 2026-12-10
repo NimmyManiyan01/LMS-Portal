@@ -246,7 +246,7 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
           </TouchableOpacity>
 
           <Button
-            title="COMPLETE REGISTRATION & SEND OTP"
+            title="Send OTP"
             onPress={handleRegister}
             loading={loading}
             style={tw`mt-4.5`}

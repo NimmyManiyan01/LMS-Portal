@@ -170,7 +170,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
           />
 
           <Button
-            title="SEND VERIFICATION OTP"
+            title="Send OTP"
             onPress={handleRequestOtp}
             loading={loading}
             style={tw`mt-4`}
