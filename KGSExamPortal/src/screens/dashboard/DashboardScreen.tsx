@@ -135,9 +135,9 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       >
         <View style={tw`flex-1`}>
           <Text style={tw`text-xs text-slate-500`}>Welcome back,</Text>
-          <Text style={tw`text-xl font-extrabold text-slate-900 tracking-wide`}>{student?.fullName || 'Candidate'}</Text>
+          <Text style={tw`text-xl font-semibold text-slate-900 tracking-wide`}>{student?.fullName || 'Candidate'}</Text>
           <View style={tw`bg-blue-50 px-2 py-0.5 rounded border border-blue-200 self-start mt-1`}>
-            <Text style={tw`text-xs text-blue-600 font-extrabold`}>{student?.studentId || 'KGS-STUDENT'}</Text>
+            <Text style={tw`text-xs text-blue-600 font-semibold`}>{student?.studentId || 'KGS-STUDENT'}</Text>
           </View>
         </View>
 
@@ -164,7 +164,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
         </View>
       </Animated.View>
 
-      <Text style={tw`text-lg font-extrabold text-slate-900 mx-4.5 mt-5 mb-2.5 tracking-wide`}>My Examinations</Text>
+      <Text style={tw`text-lg font-semibold text-slate-900 mx-4.5 mt-5 mb-2.5 tracking-wide`}>My Examinations</Text>
 
       {loading ? (
         <View style={tw`flex-1 justify-center items-center p-6`}>
@@ -206,7 +206,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                   {/* Card Header */}
                   <View style={tw`flex-row justify-between items-start mb-3.5`}>
                     <View style={tw`flex-1 mr-2.5`}>
-                      <Text style={tw`text-base font-extrabold text-slate-900 mb-0.5`}>{item.title}</Text>
+                      <Text style={tw`text-base font-bold text-slate-900 mb-0.5`}>{item.title}</Text>
                       <Text style={tw`text-xs text-slate-500 font-semibold`}>Code: {item.code}</Text>
                     </View>
                     <View style={badge.style}>
