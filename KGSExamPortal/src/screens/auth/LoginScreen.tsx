@@ -181,9 +181,9 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
 
         {/* Bottom Navigation & Security Badge */}
         <Animated.View style={[tw`items-center mt-7`, { opacity: badgeOpacity }]}>
-          <View style={tw`flex-row items-center mb-3`}>
+          <View style={tw`flex-row items-center mb-1`}>
             <Text style={tw`text-sm text-slate-500 mr-1`}>New candidate?</Text>
-            <TouchableOpacity onPress={onNavigateRegister} activeOpacity={1}>
+            <TouchableOpacity onPress={onNavigateRegister} activeOpacity={1} style={tw`py-3 px-2`}>
               <Text style={tw`text-sm font-bold text-blue-600`}>Register now</Text>
             </TouchableOpacity>
           </View>
@@ -191,7 +191,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
           <TouchableOpacity
             onPress={() => Linking.openURL('https://white-island-06c11b900.5.azurestaticapps.net/privacy-policy')}
             activeOpacity={1}
-            style={tw`mb-4`}
+            style={tw`py-3 px-2 mb-2`}
           >
             <Text style={tw`text-xs font-semibold text-slate-500 underline`}>Privacy Policy & Data Security</Text>
           </TouchableOpacity>

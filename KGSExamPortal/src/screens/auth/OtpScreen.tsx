@@ -231,12 +231,12 @@ export const OtpScreen: React.FC<OtpScreenProps> = ({ onBack }) => {
                 </Text>
               </View>
             ) : (
-              <TouchableOpacity onPress={handleResend} style={tw`py-1.5`} activeOpacity={0.8}>
+              <TouchableOpacity onPress={handleResend} style={tw`py-3 px-4`} activeOpacity={0.8}>
                 <Text style={tw`text-sm text-blue-600 font-extrabold`}>Resend OTP Code</Text>
               </TouchableOpacity>
             )}
 
-            <TouchableOpacity style={tw`mt-4 p-1.5`} onPress={onBack} activeOpacity={0.8}>
+            <TouchableOpacity style={tw`py-3 px-4 mt-2`} onPress={onBack} activeOpacity={0.8}>
               <Text style={tw`text-xs text-slate-500 font-semibold`}>← Change Email Address</Text>
             </TouchableOpacity>
           </View>
