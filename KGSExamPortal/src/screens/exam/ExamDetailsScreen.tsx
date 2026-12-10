@@ -124,9 +124,9 @@ export const ExamDetailsScreen: React.FC<ExamDetailsScreenProps> = ({
                 </View>
               </View>
 
-              <View style={tw`flex-row justify-between py-2 border-b border-slate-100`}>
-                <Text style={tw`text-xs text-slate-500`}>Maximum Attempts Allowed</Text>
-                <Text style={tw`text-xs font-extrabold text-slate-900`}>
+              <View style={tw`flex-row justify-between items-center py-2 border-b border-slate-100`}>
+                <Text style={tw`text-xs text-slate-500 flex-1 shrink mr-2`}>Maximum Attempts Allowed</Text>
+                <Text style={tw`text-xs font-semibold text-slate-900 text-right`}>
                   {instructionsData?.maximumAttempts || exam.maxAttempts || 1}
                 </Text>
               </View>
@@ -136,23 +136,23 @@ export const ExamDetailsScreen: React.FC<ExamDetailsScreenProps> = ({
             <View style={tw`bg-white rounded-2xl p-4.5 mb-3.5 border border-slate-200 shadow-sm`}>
               <Text style={tw`text-base font-extrabold text-slate-900 mb-3`}>Monitoring Requirements</Text>
 
-              <View style={tw`flex-row justify-between py-2 border-b border-slate-100`}>
-                <Text style={tw`text-xs text-slate-500`}>Camera Monitoring</Text>
-                <Text style={tw`text-xs font-extrabold text-blue-600`}>
+              <View style={tw`flex-row justify-between items-center py-2 border-b border-slate-100`}>
+                <Text style={tw`text-xs text-slate-500 flex-1 shrink mr-2`}>Camera Monitoring</Text>
+                <Text style={tw`text-xs font-semibold text-blue-600 text-right`}>
                   {readiness.cameraRequired !== false ? 'Required' : 'Optional'}
                 </Text>
               </View>
 
-              <View style={tw`flex-row justify-between py-2 border-b border-slate-100`}>
-                <Text style={tw`text-xs text-slate-500`}>Microphone / Audio</Text>
-                <Text style={tw`text-xs font-extrabold text-blue-600`}>
+              <View style={tw`flex-row justify-between items-center py-2 border-b border-slate-100`}>
+                <Text style={tw`text-xs text-slate-500 flex-1 shrink mr-2`}>Microphone / Audio</Text>
+                <Text style={tw`text-xs font-semibold text-blue-600 text-right`}>
                   {readiness.audioRequired ? 'Required' : 'Standard'}
                 </Text>
               </View>
 
-              <View style={tw`flex-row justify-between py-2 border-b border-slate-100`}>
-                <Text style={tw`text-xs text-slate-500`}>Secure Application Mode</Text>
-                <Text style={tw`text-xs font-extrabold text-blue-600`}>Required (No App Unfocus)</Text>
+              <View style={tw`flex-row justify-between items-center py-2 border-b border-slate-100`}>
+                <Text style={tw`text-xs text-slate-500 flex-1 shrink mr-2`}>Secure Application Mode</Text>
+                <Text style={tw`text-xs font-semibold text-blue-600 text-right`}>Required (No App Unfocus)</Text>
               </View>
             </View>
 
