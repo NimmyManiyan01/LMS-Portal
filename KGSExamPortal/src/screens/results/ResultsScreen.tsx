@@ -62,7 +62,7 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({ onBack }) => {
             renderItem={({ item }) => {
               const isReleased = item.releaseStatus === 'RELEASED' && item.marksScored !== null;
               return (
-                <Card style={tw`p-4.5 mb-3 rounded-2xl`}>
+                <Card style={tw`p-4 mb-3 rounded-xl`}>
                   <Text style={tw`text-base font-semibold text-slate-900 mb-1`}>{item.examName}</Text>
                   <View style={tw`self-start bg-blue-50 border border-blue-200 px-2 py-0.5 rounded mb-1.5`}>
                     <Text style={tw`text-xs font-bold text-blue-600`}>Submitted</Text>

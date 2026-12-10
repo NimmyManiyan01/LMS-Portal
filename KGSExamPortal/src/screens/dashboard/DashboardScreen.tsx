@@ -211,7 +211,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               const isResume = (item as any).status === 'IN_PROGRESS';
 
               return (
-                <View style={tw`bg-white rounded-2xl p-4.5 mb-3.5 border border-slate-200 shadow-sm`}>
+                <View style={tw`bg-white rounded-xl p-4 mb-3 border border-slate-200/80 shadow-sm`}>
                   {/* Card Header */}
                   <View style={tw`flex-row justify-between items-start mb-3.5`}>
                     <View style={tw`flex-1 mr-2.5`}>

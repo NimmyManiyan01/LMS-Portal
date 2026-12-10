@@ -54,7 +54,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onBack }) => {
         </Card>
 
         <Animated.View style={[tw`w-full`, { opacity: cardOpacity }]}>
-          <Card style={tw`p-4.5 rounded-2xl mb-3`}>
+          <Card style={tw`p-4 rounded-xl mb-3`}>
             <Text style={tw`text-base font-semibold text-slate-900 mb-3.5`}>Account Details</Text>
 
             <View style={tw`py-2.5 border-b border-slate-100`}>
