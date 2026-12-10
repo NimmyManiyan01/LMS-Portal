@@ -175,7 +175,7 @@ export const SplashScreen: React.FC = () => {
             </View>
 
             <Animated.Text style={[tw`text-blue-600 text-xs font-bold tracking-wide`, { opacity: statusOpacity }]}>
-              Initializing Secure Assessment Session...
+              Getting things ready…
             </Animated.Text>
           </View>
         ) : error ? (
