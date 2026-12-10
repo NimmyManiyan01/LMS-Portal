@@ -77,6 +77,11 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
     ]).start();
   }, []);
 
+  const isValidEmail = Boolean(
+    email &&
+      /^[\w.!#$%&'*+/=?^`{|}~-]+@[\w-]+(?:\.[\w-]+)+$/.test(email.trim())
+  );
+
   const handleRequestOtp = async () => {
     if (
       !email ||
@@ -176,6 +181,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
             title="Send OTP"
             onPress={handleRequestOtp}
             loading={loading}
+            disabled={!isValidEmail || loading}
             style={tw`mt-4`}
           />
         </Animated.View>
