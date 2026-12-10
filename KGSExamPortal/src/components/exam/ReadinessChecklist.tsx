@@ -29,6 +29,10 @@ interface CheckItem {
   errorDetail?: string;
 }
 
+const RefreshIcon = () => (
+  <View style={tw`w-3 h-3 rounded-full border-2 border-blue-600 border-t-transparent mr-1.5`} />
+);
+
 export const ReadinessChecklist: React.FC<ReadinessChecklistProps> = ({
   cameraRequired = true,
   audioRequired = false,
@@ -249,11 +253,12 @@ export const ReadinessChecklist: React.FC<ReadinessChecklistProps> = ({
 
         {!isDiagnosing ? (
           <TouchableOpacity
-            style={tw`bg-blue-50 border border-blue-200/80 px-2 py-1 rounded-lg shrink-0`}
+            style={tw`flex-row items-center bg-blue-50 border border-blue-200/80 px-2.5 py-1 rounded-lg shrink-0`}
             onPress={runDiagnostics}
             activeOpacity={0.8}
           >
-            <Text style={tw`text-xs font-semibold text-blue-600`}>Retest</Text>
+            <RefreshIcon />
+            <Text style={tw`text-xs font-semibold text-blue-600`}>Test again</Text>
           </TouchableOpacity>
         ) : null}
       </View>
@@ -290,23 +295,23 @@ export const ReadinessChecklist: React.FC<ReadinessChecklistProps> = ({
               {item.status === 'RUNNING' ? (
                 <View style={tw`flex-row items-center bg-blue-50 border border-blue-200 px-2 py-1 rounded-md`}>
                   <ActivityIndicator size="small" color="#2563EB" style={tw`mr-1.5`} />
-                  <Text style={tw`text-xs font-extrabold text-blue-600`}>CHECKING...</Text>
+                  <Text style={tw`text-xs font-semibold text-blue-600`}>Checking...</Text>
                 </View>
               ) : item.status === 'PASS' ? (
-                <View style={tw`bg-green-100 border border-green-300 px-2.5 py-1 rounded-md`}>
-                  <Text style={tw`text-xs font-extrabold text-green-700`}>✓ PASS</Text>
+                <View style={tw`bg-emerald-50 border border-emerald-200/80 px-2.5 py-1 rounded-full`}>
+                  <Text style={tw`text-[11px] font-semibold text-emerald-700`}>Passed</Text>
                 </View>
               ) : item.status === 'FAIL' ? (
-                <View style={tw`bg-red-100 border border-red-300 px-2.5 py-1 rounded-md`}>
-                  <Text style={tw`text-xs font-extrabold text-red-600`}>❌ FAIL</Text>
+                <View style={tw`bg-red-50 border border-red-200/80 px-2.5 py-1 rounded-full`}>
+                  <Text style={tw`text-[11px] font-semibold text-red-600`}>Failed</Text>
                 </View>
               ) : item.status === 'SKIPPED' ? (
-                <View style={tw`bg-slate-100 border border-slate-300 px-2.5 py-1 rounded-md`}>
-                  <Text style={tw`text-xs font-extrabold text-slate-500`}>SKIPPED</Text>
+                <View style={tw`bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-full`}>
+                  <Text style={tw`text-[11px] font-semibold text-slate-500`}>Skipped</Text>
                 </View>
               ) : (
                 <View style={tw`bg-slate-100 px-2 py-1 rounded-md`}>
-                  <Text style={tw`text-xs font-bold text-slate-400`}>WAITING...</Text>
+                  <Text style={tw`text-xs font-semibold text-slate-400`}>Waiting...</Text>
                 </View>
               )}
             </View>
