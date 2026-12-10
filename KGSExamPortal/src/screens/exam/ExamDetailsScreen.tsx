@@ -79,41 +79,41 @@ export const ExamDetailsScreen: React.FC<ExamDetailsScreenProps> = ({
             ]}
           >
             {/* Examination Overview Specs Card */}
-            <View style={tw`bg-white rounded-2xl p-4.5 mb-3.5 border border-slate-200 shadow-sm`}>
-              <Text style={tw`text-xl font-semibold text-slate-900 mb-1`}>
+            <View style={tw`bg-white rounded-xl p-4 mb-3 border border-slate-200/80 shadow-sm`}>
+              <Text style={tw`text-lg font-semibold text-slate-900 mb-1`}>
                 {instructionsData?.examName || exam.title}
               </Text>
-              <View style={tw`bg-blue-50 px-2 py-1 rounded border border-blue-200 self-start mb-4`}>
+              <View style={tw`bg-blue-50 px-2 py-0.5 rounded border border-blue-200 self-start mb-3`}>
                 <Text style={tw`text-xs text-blue-600 font-semibold`}>
                   Code: {instructionsData?.examId || exam.code}
                 </Text>
               </View>
 
               {/* Parameter Grid */}
-              <View style={tw`flex-row flex-wrap justify-between bg-slate-50 rounded-xl p-3 mb-3.5 border border-slate-200`}>
-                <View style={tw`w-[48%] mb-2 items-center`}>
+              <View style={tw`flex-row flex-wrap justify-between bg-slate-50 rounded-xl p-2.5 mb-3 border border-slate-200/80`}>
+                <View style={tw`w-[48%] mb-1.5 items-center`}>
                   <Text style={tw`text-xs text-slate-500 font-semibold`}>Questions</Text>
-                  <Text style={tw`text-base font-extrabold text-slate-900 mt-0.5`}>
+                  <Text style={tw`text-sm font-semibold text-slate-900 mt-0.5`}>
                     {instructionsData?.totalQuestions || exam.totalQuestions}
                   </Text>
                 </View>
-                <View style={tw`w-[48%] mb-2 items-center`}>
+                <View style={tw`w-[48%] mb-1.5 items-center`}>
                   <Text style={tw`text-xs text-slate-500 font-semibold`}>Duration</Text>
-                  <Text style={tw`text-base font-extrabold text-slate-900 mt-0.5`}>
+                  <Text style={tw`text-sm font-semibold text-slate-900 mt-0.5`}>
                     {instructionsData?.durationMinutes || exam.durationMinutes} Mins
                   </Text>
                 </View>
-                <View style={tw`w-[48%] mb-2 items-center`}>
+                <View style={tw`w-[48%] mb-1.5 items-center`}>
                   <Text style={tw`text-xs text-slate-500 font-semibold`}>Max Marks</Text>
-                  <Text style={tw`text-base font-extrabold text-slate-900 mt-0.5`}>
+                  <Text style={tw`text-sm font-semibold text-slate-900 mt-0.5`}>
                     {instructionsData?.maximumMarks || exam.totalMarks}
                   </Text>
                 </View>
-                <View style={tw`w-[48%] mb-2 items-center`}>
+                <View style={tw`w-[48%] mb-1.5 items-center`}>
                   <Text style={tw`text-xs text-slate-500 font-semibold`}>Negative Mark</Text>
                   <Text
                     style={[
-                      tw`text-base font-extrabold mt-0.5`,
+                      tw`text-sm font-semibold mt-0.5`,
                       instructionsData?.negativeMarking ? tw`text-red-600` : tw`text-green-600`,
                     ]}
                   >
@@ -133,8 +133,8 @@ export const ExamDetailsScreen: React.FC<ExamDetailsScreenProps> = ({
             </View>
 
             {/* Monitoring Requirements Card */}
-            <View style={tw`bg-white rounded-2xl p-4.5 mb-3.5 border border-slate-200 shadow-sm`}>
-              <Text style={tw`text-base font-extrabold text-slate-900 mb-3`}>Monitoring Requirements</Text>
+            <View style={tw`bg-white rounded-xl p-4 mb-3 border border-slate-200/80 shadow-sm`}>
+              <Text style={tw`text-base font-semibold text-slate-900 mb-2.5`}>Monitoring Requirements</Text>
 
               <View style={tw`flex-row justify-between items-center py-2 border-b border-slate-100`}>
                 <Text style={tw`text-xs text-slate-500 flex-1 shrink mr-2`}>Camera Monitoring</Text>
@@ -157,7 +157,7 @@ export const ExamDetailsScreen: React.FC<ExamDetailsScreenProps> = ({
             </View>
 
             {/* Rules & Guidelines Card */}
-            <View style={tw`bg-white rounded-2xl p-4.5 mb-3.5 border border-slate-200 shadow-sm`}>
+            <View style={tw`bg-white rounded-xl p-4 mb-3 border border-slate-200/80 shadow-sm`}>
               <Text style={tw`text-base font-semibold text-slate-900 mb-2.5`}>Guidelines & Rules</Text>
               {instructionsData?.instructions &&
               instructionsData.instructions.length > 0 ? (
