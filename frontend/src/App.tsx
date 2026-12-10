@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
+import logo from "./assets/Logo.png"
 import { Exam, AnswerState, StudentProfile } from "./types"
 import { API_BASE_URL, authFetch, clearAuthToken } from "./api"
 import { SystemCheckModal } from "./components/student/SystemCheckModal"
@@ -232,9 +233,7 @@ async function readApiJson(response: Response) {
 function Brand({ admin = false }: { admin?: boolean }) {
   return (
     <div className="flex items-center gap-3">
-      <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white font-black italic shadow-md shadow-blue-500/20">
-        <span>K</span>
-      </div>
+      <img src={logo} alt="KGS Logo" className="h-8 w-auto object-contain" />
       <div>
         <strong className={`block text-sm font-extrabold tracking-tight ${admin ? "text-white" : "text-slate-900"}`}>
           KGS

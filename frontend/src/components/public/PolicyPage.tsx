@@ -1,3 +1,5 @@
+import logo from "../../assets/Logo.png"
+
 type PolicySection = {
   title: string
   paragraphs?: string[]
@@ -31,9 +33,7 @@ export function PolicyPage({
             className="flex cursor-pointer items-center gap-3 border-0 bg-transparent p-0 text-left"
             aria-label={backLabel}
           >
-            <span className="grid h-9 w-9 place-items-center rounded-lg bg-gradient-to-br from-blue-600 to-violet-600 font-black text-white shadow-md shadow-blue-500/20">
-              K
-            </span>
+            <img src={logo} alt="KGS Logo" className="h-8 w-auto object-contain" />
             <span>
               <strong className="block text-sm tracking-wide text-slate-900">KGS EXAM PORTAL</strong>
               <span className="block text-[10px] font-bold tracking-[0.16em] text-blue-600">POLICY CENTRE</span>
