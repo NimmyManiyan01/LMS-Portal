@@ -9,14 +9,36 @@ interface FloatingBottomNavbarProps {
   onSelectTab: (tab: TabName) => void;
 }
 
+const ExamsIcon = ({ active }: { active: boolean }) => (
+  <View style={[tw`w-5 h-5 rounded border-2 items-center justify-center mb-1`, active ? tw`border-white` : tw`border-slate-500`]}>
+    <View style={[tw`w-2 h-0.5 rounded-full my-0.2`, active ? tw`bg-white` : tw`bg-slate-500`]} />
+    <View style={[tw`w-3 h-0.5 rounded-full my-0.2`, active ? tw`bg-white` : tw`bg-slate-500`]} />
+  </View>
+);
+
+const MarksIcon = ({ active }: { active: boolean }) => (
+  <View style={tw`w-5 h-5 flex-row items-end justify-between px-0.5 mb-1`}>
+    <View style={[tw`w-1 h-2 rounded-t`, active ? tw`bg-white` : tw`bg-slate-500`]} />
+    <View style={[tw`w-1 h-4 rounded-t`, active ? tw`bg-white` : tw`bg-slate-500`]} />
+    <View style={[tw`w-1 h-3 rounded-t`, active ? tw`bg-white` : tw`bg-slate-500`]} />
+  </View>
+);
+
+const ProfileIcon = ({ active }: { active: boolean }) => (
+  <View style={tw`w-5 h-5 items-center justify-center mb-1`}>
+    <View style={[tw`w-2 h-2 rounded-full border-2 mb-0.5`, active ? tw`border-white` : tw`border-slate-500`]} />
+    <View style={[tw`w-4 h-2 rounded-t-full border-t-2 border-x-2`, active ? tw`border-white` : tw`border-slate-500`]} />
+  </View>
+);
+
 export const FloatingBottomNavbar: React.FC<FloatingBottomNavbarProps> = ({
   currentTab,
   onSelectTab,
 }) => {
-  const tabs: { id: TabName; label: string; icon: string }[] = [
-    { id: 'DASHBOARD', label: 'Exams', icon: '📝' },
-    { id: 'RESULTS', label: 'Marks', icon: '📊' },
-    { id: 'PROFILE', label: 'Profile', icon: '👤' },
+  const tabs: { id: TabName; label: string; renderIcon: (active: boolean) => React.ReactNode }[] = [
+    { id: 'DASHBOARD', label: 'Exams', renderIcon: (active) => <ExamsIcon active={active} /> },
+    { id: 'RESULTS', label: 'Marks', renderIcon: (active) => <MarksIcon active={active} /> },
+    { id: 'PROFILE', label: 'Profile', renderIcon: (active) => <ProfileIcon active={active} /> },
   ];
 
   // Animated floating slide-up effect
@@ -62,7 +84,7 @@ export const FloatingBottomNavbar: React.FC<FloatingBottomNavbarProps> = ({
               isActive ? tw`bg-blue-600 shadow-sm` : tw`bg-transparent`,
             ]}
           >
-            <Text style={tw`text-2xl mb-1`}>{tab.icon}</Text>
+            {tab.renderIcon(isActive)}
             <Text
               style={[
                 tw`text-xs font-black tracking-wide`,

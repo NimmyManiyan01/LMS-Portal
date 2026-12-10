@@ -15,6 +15,21 @@ import { Exam } from '../../types';
 import * as examApi from '../../api/examApi';
 import { useAuth } from '../../context/AuthContext';
 
+const MarksIcon = () => (
+  <View style={tw`w-4 h-4 flex-row items-end justify-between px-0.5`}>
+    <View style={tw`w-0.5 h-2 bg-slate-700 rounded-t`} />
+    <View style={tw`w-0.5 h-3.5 bg-slate-700 rounded-t`} />
+    <View style={tw`w-0.5 h-3 bg-slate-700 rounded-t`} />
+  </View>
+);
+
+const ProfileIcon = () => (
+  <View style={tw`w-4 h-4 items-center justify-center`}>
+    <View style={tw`w-1.5 h-1.5 rounded-full border border-slate-700 mb-0.5`} />
+    <View style={tw`w-3 h-1.5 rounded-t-full border-t border-x border-slate-700`} />
+  </View>
+);
+
 interface DashboardScreenProps {
   onSelectExam: (exam: Exam) => void;
   onNavigateProfile?: () => void;
@@ -134,7 +149,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               onPress={onNavigateResults}
               activeOpacity={0.7}
             >
-              <Text style={tw`text-lg`}>📊</Text>
+              <MarksIcon />
             </TouchableOpacity>
           )}
           {onNavigateProfile && (
@@ -143,7 +158,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               onPress={onNavigateProfile}
               activeOpacity={0.7}
             >
-              <Text style={tw`text-lg`}>👤</Text>
+              <ProfileIcon />
             </TouchableOpacity>
           )}
         </View>
