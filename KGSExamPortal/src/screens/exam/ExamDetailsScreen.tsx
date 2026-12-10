@@ -146,7 +146,7 @@ export const ExamDetailsScreen: React.FC<ExamDetailsScreenProps> = ({
               <View style={tw`flex-row justify-between items-center py-2 border-b border-slate-100`}>
                 <Text style={tw`text-xs text-slate-500 flex-1 shrink mr-2`}>Microphone / Audio</Text>
                 <Text style={tw`text-xs font-semibold text-blue-600 text-right`}>
-                  {readiness.audioRequired ? 'Required' : 'Standard'}
+                  {readiness.audioRequired ? 'Required' : 'Optional'}
                 </Text>
               </View>
 
