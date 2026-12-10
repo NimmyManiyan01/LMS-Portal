@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import tw from 'twrnc';
+import { KgsLogo } from './KgsLogo';
 
 interface HeaderProps {
   title: string;
@@ -21,7 +22,7 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <View
       style={[
-        tw`bg-white pb-3 px-4 border-b border-slate-200 shadow-sm`,
+        tw`bg-white pb-3 px-4 border-b border-slate-200/80 shadow-sm`,
         { paddingTop: Math.max(insets.top, 12) },
       ]}
     >
@@ -33,11 +34,11 @@ export const Header: React.FC<HeaderProps> = ({
               style={tw`mr-2.5 p-1.5`}
               activeOpacity={0.8}
             >
-              <Text style={tw`text-blue-600 text-2xl font-extrabold`}>←</Text>
+              <Text style={tw`text-blue-600 text-2xl font-bold`}>←</Text>
             </TouchableOpacity>
           )}
           <View style={tw`flex-1`}>
-            <Text style={tw`text-slate-900 text-lg font-extrabold`} numberOfLines={1}>
+            <Text style={tw`text-slate-900 text-lg font-semibold`} numberOfLines={1}>
               {title}
             </Text>
             {subtitle ? (
@@ -47,7 +48,10 @@ export const Header: React.FC<HeaderProps> = ({
             ) : null}
           </View>
         </View>
-        {rightElement && <View>{rightElement}</View>}
+        <View style={tw`flex-row items-center`}>
+          {rightElement && <View style={tw`mr-2`}>{rightElement}</View>}
+          <KgsLogo size="sm" />
+        </View>
       </View>
     </View>
   );
