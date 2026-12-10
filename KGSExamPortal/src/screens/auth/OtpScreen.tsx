@@ -258,7 +258,7 @@ export const OtpScreen: React.FC<OtpScreenProps> = ({ onBack }) => {
             )}
 
             <TouchableOpacity style={tw`py-3 px-4 mt-2`} onPress={onBack} activeOpacity={0.8}>
-              <Text style={tw`text-xs text-slate-500 font-semibold`}>← Change Email Address</Text>
+              <Text style={tw`text-xs text-blue-600 font-bold`}>← Change Email Address</Text>
             </TouchableOpacity>
           </View>
         </Animated.View>
