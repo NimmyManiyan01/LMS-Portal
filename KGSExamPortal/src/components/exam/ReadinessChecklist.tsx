@@ -239,8 +239,8 @@ export const ReadinessChecklist: React.FC<ReadinessChecklistProps> = ({
     >
       <View style={tw`flex-row justify-between items-start mb-3`}>
         <View style={tw`flex-1 mr-2`}>
-          <Text style={tw`text-lg font-extrabold text-slate-900 mb-0.5`}>
-            System Readiness Verification
+          <Text style={tw`text-lg font-semibold text-slate-900 mb-0.5`}>
+            Device verification
           </Text>
           <Text style={tw`text-xs text-slate-500 leading-4`}>
             Real-time hardware, camera, and network permission scanner.
