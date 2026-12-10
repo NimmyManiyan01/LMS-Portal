@@ -192,7 +192,6 @@ export const SplashScreen: React.FC = () => {
           <Text style={tw`text-2xl font-semibold text-slate-900 text-center tracking-tight`}>
             KGS Exam Portal
           </Text>
-          <View style={tw`w-12 h-1 bg-blue-600 rounded my-2.5`} />
         </Animated.View>
 
         {/* Subtitle */}

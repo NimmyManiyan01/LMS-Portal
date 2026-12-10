@@ -141,8 +141,7 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
             <KgsLogo size="sm" />
           </View>
           <Text style={tw`text-2xl font-semibold text-slate-900 tracking-tight`}>Candidate Registration</Text>
-          <View style={tw`w-10 h-1 bg-blue-600 rounded my-1.5`} />
-          <Text style={tw`text-xs text-slate-500 font-medium tracking-wide`}>Set up your account to start taking exams</Text>
+          <Text style={tw`text-xs text-slate-500 font-medium tracking-wide mt-1.5`}>Set up your account to start taking exams</Text>
         </Animated.View>
 
         {/* Form Card */}
