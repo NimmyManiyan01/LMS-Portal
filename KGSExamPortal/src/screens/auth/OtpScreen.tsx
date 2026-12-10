@@ -11,6 +11,7 @@ import {
   Platform,
   ActivityIndicator,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import tw from 'twrnc';
 import { useAuth } from '../../context/AuthContext';
 
@@ -110,10 +111,11 @@ export const OtpScreen: React.FC<OtpScreenProps> = ({ onBack }) => {
   const codeChars = code.split('');
 
   return (
-    <KeyboardAvoidingView
-      style={tw`flex-1 bg-slate-50`}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-    >
+    <SafeAreaView style={tw`flex-1 bg-slate-50`} edges={['top', 'bottom']}>
+      <KeyboardAvoidingView
+        style={tw`flex-1 bg-slate-50`}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
       <ScrollView
         style={tw`flex-1 bg-slate-50`}
         contentContainerStyle={tw`p-5 pt-4 pb-10`}
@@ -241,5 +243,6 @@ export const OtpScreen: React.FC<OtpScreenProps> = ({ onBack }) => {
         </Animated.View>
       </ScrollView>
     </KeyboardAvoidingView>
+  </SafeAreaView>
   );
 };

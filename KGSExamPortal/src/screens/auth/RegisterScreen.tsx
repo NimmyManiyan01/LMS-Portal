@@ -9,6 +9,7 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import tw from 'twrnc';
 import { Input } from '../../components/common/Input';
 import { Button } from '../../components/common/Button';
@@ -114,10 +115,11 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
   };
 
   return (
-    <KeyboardAvoidingView
-      style={tw`flex-1 bg-slate-50`}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-    >
+    <SafeAreaView style={tw`flex-1 bg-slate-50`} edges={['top', 'bottom']}>
+      <KeyboardAvoidingView
+        style={tw`flex-1 bg-slate-50`}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
       <ScrollView
         style={tw`flex-1 bg-slate-50`}
         contentContainerStyle={tw`p-5 pt-4 pb-12`}
@@ -261,5 +263,6 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
         </View>
       </ScrollView>
     </KeyboardAvoidingView>
+  </SafeAreaView>
   );
 };

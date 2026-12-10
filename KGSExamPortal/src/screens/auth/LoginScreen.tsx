@@ -10,6 +10,7 @@ import {
   Platform,
   Linking,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import tw from 'twrnc';
 import { Input } from '../../components/common/Input';
 import { Button } from '../../components/common/Button';
@@ -99,10 +100,11 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
   };
 
   return (
-    <KeyboardAvoidingView
-      style={tw`flex-1 bg-slate-50`}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-    >
+    <SafeAreaView style={tw`flex-1 bg-slate-50`} edges={['top', 'bottom']}>
+      <KeyboardAvoidingView
+        style={tw`flex-1 bg-slate-50`}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
       <ScrollView
         style={tw`flex-1 bg-slate-50`}
         contentContainerStyle={tw`p-5 pt-4 pb-10`}
@@ -198,5 +200,6 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
         </Animated.View>
       </ScrollView>
     </KeyboardAvoidingView>
+  </SafeAreaView>
   );
 };

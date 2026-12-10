@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import tw from 'twrnc';
 import { useAuth } from '../context/AuthContext';
 import { SplashScreen } from '../screens/auth/SplashScreen';
@@ -147,8 +148,8 @@ export const RootNavigator: React.FC = () => {
   };
 
   return (
-    <View style={tw`flex-1 relative bg-slate-50`}>
+    <SafeAreaView style={tw`flex-1 bg-slate-50`} edges={['top', 'bottom']}>
       {renderActiveScreen()}
-    </View>
+    </SafeAreaView>
   );
 };
