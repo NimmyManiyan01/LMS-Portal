@@ -112,13 +112,13 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
   const getStatusBadge = (status?: string) => {
     switch (status) {
       case 'IN_PROGRESS':
-        return { label: 'IN PROGRESS', style: tw`bg-blue-50 border border-blue-200 px-2 py-1 rounded-md`, textStyle: tw`text-blue-600 text-xs font-extrabold` };
+        return { label: 'In progress', style: tw`bg-blue-50 px-2.5 py-1 rounded-full border border-blue-200/80`, textStyle: tw`text-blue-700 text-[11px] font-semibold tracking-wide` };
       case 'AVAILABLE':
-        return { label: 'AVAILABLE', style: tw`bg-green-100 border border-green-300 px-2 py-1 rounded-md`, textStyle: tw`text-green-700 text-xs font-extrabold` };
+        return { label: 'Available', style: tw`bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200/80`, textStyle: tw`text-emerald-700 text-[11px] font-semibold tracking-wide` };
       case 'UPCOMING':
-        return { label: 'UPCOMING', style: tw`bg-amber-100 border border-amber-300 px-2 py-1 rounded-md`, textStyle: tw`text-amber-700 text-xs font-extrabold` };
+        return { label: 'Upcoming', style: tw`bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200/80`, textStyle: tw`text-amber-700 text-[11px] font-semibold tracking-wide` };
       default:
-        return { label: 'AVAILABLE', style: tw`bg-green-100 border border-green-300 px-2 py-1 rounded-md`, textStyle: tw`text-green-700 text-xs font-extrabold` };
+        return { label: 'Available', style: tw`bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200/80`, textStyle: tw`text-emerald-700 text-[11px] font-semibold tracking-wide` };
     }
   };
 
