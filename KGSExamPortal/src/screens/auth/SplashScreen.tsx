@@ -8,6 +8,7 @@ import {
   Dimensions,
 } from 'react-native';
 import tw from 'twrnc';
+import { KgsLogo } from '../../components/common/KgsLogo';
 import { useAuth } from '../../context/AuthContext';
 
 const { width } = Dimensions.get('window');
@@ -165,17 +166,17 @@ export const SplashScreen: React.FC = () => {
           ]}
         />
 
-        {/* Central Cap Badge */}
+        {/* Central Logo Badge */}
         <Animated.View
           style={[
-            tw`w-20 h-20 rounded-3xl bg-blue-600 items-center justify-center mb-5 shadow-xl shadow-blue-500/40`,
+            tw`mb-5`,
             {
               opacity: logoOpacity,
               transform: [{ scale: logoScale }],
             },
           ]}
         >
-          <Text style={tw`text-4xl font-black text-white italic`}>K</Text>
+          <KgsLogo size="lg" />
         </Animated.View>
 
         {/* Animated App Title */}

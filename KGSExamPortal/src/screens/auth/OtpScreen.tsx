@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import tw from 'twrnc';
+import { KgsLogo } from '../../components/common/KgsLogo';
 import { useAuth } from '../../context/AuthContext';
 
 interface OtpScreenProps {
@@ -131,8 +132,8 @@ export const OtpScreen: React.FC<OtpScreenProps> = ({ onBack }) => {
             },
           ]}
         >
-          <View style={tw`w-16 h-16 rounded-2xl bg-blue-600 items-center justify-center shadow-lg shadow-blue-500/30`}>
-            <Text style={tw`text-2xl font-black text-white italic`}>K</Text>
+          <View>
+            <KgsLogo size="md" />
           </View>
         </Animated.View>
 

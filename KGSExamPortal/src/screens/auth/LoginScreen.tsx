@@ -14,6 +14,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import tw from 'twrnc';
 import { Input } from '../../components/common/Input';
 import { Button } from '../../components/common/Button';
+import { KgsLogo } from '../../components/common/KgsLogo';
 import { useAuth } from '../../context/AuthContext';
 
 interface LoginScreenProps {
@@ -120,8 +121,8 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
             },
           ]}
         >
-          <View style={tw`w-16 h-16 rounded-2xl bg-blue-600 items-center justify-center mb-3 shadow-lg shadow-blue-500/30`}>
-            <Text style={tw`text-3xl font-black text-white italic`}>K</Text>
+          <View style={tw`mb-3`}>
+            <KgsLogo size="md" />
           </View>
           <Text style={tw`text-2xl font-semibold text-slate-900 tracking-tight`}>KGS Exam Portal</Text>
           <View style={tw`w-10 h-1 bg-blue-600 rounded my-2`} />
