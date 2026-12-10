@@ -131,7 +131,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
         {/* Light Glassmorphism Card */}
         <Animated.View
           style={[
-            tw`bg-white rounded-xl p-5 border border-slate-200/80 shadow-sm`,
+            tw`bg-white rounded-xl p-6 border border-slate-200/80 shadow-sm`,
             {
               opacity: cardOpacity,
               transform: [{ translateY: cardTranslateY }],
@@ -139,7 +139,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
           ]}
         >
           <Text style={tw`text-lg font-semibold text-slate-900 mb-1`}>Sign In with Email OTP</Text>
-          <Text style={tw`text-sm text-slate-600 leading-relaxed mb-4.5`}>
+          <Text style={tw`text-sm text-slate-600 leading-relaxed mb-4`}>
             Enter your registered email address to receive a 6-digit verification code.
           </Text>
 

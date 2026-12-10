@@ -139,14 +139,14 @@ export const OtpScreen: React.FC<OtpScreenProps> = ({ onBack }) => {
         {/* Light Glass Card */}
         <Animated.View
           style={[
-            tw`bg-white rounded-xl p-5 border border-slate-200/80 shadow-sm`,
+            tw`bg-white rounded-xl p-6 border border-slate-200/80 shadow-sm`,
             {
               opacity: cardOpacity,
               transform: [{ translateY: cardTranslateY }],
             },
           ]}
         >
-          <Text style={tw`text-2xl font-semibold text-slate-900 mb-1.5 text-center tracking-tight`}>Verify Email</Text>
+          <Text style={tw`text-2xl font-semibold text-slate-900 mb-2 text-center tracking-tight`}>Verify Email</Text>
           <Text style={tw`text-sm text-slate-600 leading-relaxed mb-6 text-center`}>
             Enter the 6-digit verification code sent to{' '}
             <Text style={tw`text-blue-600 font-bold`}>{loginEmail}</Text>.

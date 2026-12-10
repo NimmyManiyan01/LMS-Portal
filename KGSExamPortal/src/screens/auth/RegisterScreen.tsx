@@ -146,14 +146,14 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
         {/* Form Card */}
         <Animated.View
           style={[
-            tw`bg-white rounded-xl p-5 border border-slate-200/80 shadow-sm`,
+            tw`bg-white rounded-xl p-6 border border-slate-200/80 shadow-sm`,
             {
               opacity: cardOpacity,
               transform: [{ translateY: cardTranslateY }],
             },
           ]}
         >
-          <Text style={tw`text-lg font-semibold text-slate-900 mb-3.5`}>Student Details</Text>
+          <Text style={tw`text-lg font-semibold text-slate-900 mb-4`}>Student Details</Text>
 
           {error ? (
             <View style={tw`bg-red-50 border border-red-200 rounded-xl p-3 mb-3.5`}>
@@ -251,7 +251,7 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
             title="Send OTP"
             onPress={handleRegister}
             loading={loading}
-            style={tw`mt-4.5`}
+            style={tw`mt-4`}
           />
         </Animated.View>
 
