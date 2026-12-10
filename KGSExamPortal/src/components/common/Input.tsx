@@ -27,7 +27,7 @@ export const Input: React.FC<InputProps> = ({
       </Text>
       <TextInput
         style={[
-          tw`h-12 border border-slate-300 rounded-xl px-3.5 text-base text-slate-900 bg-white`,
+          tw`h-14 border border-slate-300 rounded-xl px-3.5 text-base text-slate-900 bg-white`,
           error ? tw`border-red-500 bg-red-50` : null,
           style,
         ]}
