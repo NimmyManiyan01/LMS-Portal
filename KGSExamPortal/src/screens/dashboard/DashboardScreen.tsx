@@ -146,22 +146,25 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
         <View style={tw`flex-row items-center gap-2`}>
           {onNavigateResults && (
             <TouchableOpacity
-              style={tw`w-9 h-9 rounded-xl bg-slate-100 items-center justify-center border border-slate-200`}
+              style={tw`flex-row items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 border border-slate-200/80`}
               onPress={onNavigateResults}
               activeOpacity={0.7}
             >
               <MarksIcon />
+              <Text style={tw`text-xs font-semibold text-slate-700`}>Marks</Text>
             </TouchableOpacity>
           )}
           {onNavigateProfile && (
             <TouchableOpacity
-              style={tw`w-9 h-9 rounded-xl bg-slate-100 items-center justify-center border border-slate-200`}
+              style={tw`flex-row items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 border border-slate-200/80`}
               onPress={onNavigateProfile}
               activeOpacity={0.7}
             >
               <ProfileIcon />
+              <Text style={tw`text-xs font-semibold text-slate-700`}>Profile</Text>
             </TouchableOpacity>
           )}
+        </View>
           <View style={tw`ml-1`}>
             <KgsLogo size="sm" />
           </View>
