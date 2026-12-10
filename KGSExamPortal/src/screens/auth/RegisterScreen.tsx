@@ -23,7 +23,7 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
   onNavigateLogin,
   onNavigateOtp,
 }) => {
-  const { registerStudent } = useAuth();
+  const { register } = useAuth();
 
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -93,7 +93,7 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
     setError(null);
     setLoading(true);
 
-    const res = await registerStudent({
+    const res = await register({
       fullName: fullName.trim(),
       email: email.trim().toLowerCase(),
       phone: phone.trim(),
