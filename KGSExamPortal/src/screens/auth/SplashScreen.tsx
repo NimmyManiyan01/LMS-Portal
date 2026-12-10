@@ -6,6 +6,7 @@ import {
   Easing,
   TouchableOpacity,
   Dimensions,
+  ActivityIndicator,
 } from 'react-native';
 import tw from 'twrnc';
 import { KgsLogo } from '../../components/common/KgsLogo';
