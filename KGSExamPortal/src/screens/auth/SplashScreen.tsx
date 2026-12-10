@@ -21,8 +21,6 @@ export const SplashScreen: React.FC = () => {
   // Animated values
   const logoScale = useRef(new Animated.Value(0)).current;
   const logoOpacity = useRef(new Animated.Value(0)).current;
-  const pulseScale = useRef(new Animated.Value(1)).current;
-  const pulseOpacity = useRef(new Animated.Value(0.3)).current;
 
   const titleTranslateY = useRef(new Animated.Value(20)).current;
   const titleOpacity = useRef(new Animated.Value(0)).current;
@@ -68,37 +66,6 @@ export const SplashScreen: React.FC = () => {
         }).start();
       });
     });
-
-    // Loop 1: Ambient Pulse Glow around Logo
-    Animated.loop(
-      Animated.sequence([
-        Animated.parallel([
-          Animated.timing(pulseScale, {
-            toValue: 1.4,
-            duration: 1800,
-            easing: Easing.inOut(Easing.ease),
-            useNativeDriver: true,
-          }),
-          Animated.timing(pulseOpacity, {
-            toValue: 0,
-            duration: 1800,
-            useNativeDriver: true,
-          }),
-        ]),
-        Animated.parallel([
-          Animated.timing(pulseScale, {
-            toValue: 1,
-            duration: 0,
-            useNativeDriver: true,
-          }),
-          Animated.timing(pulseOpacity, {
-            toValue: 0.3,
-            duration: 0,
-            useNativeDriver: true,
-          }),
-        ]),
-      ])
-    ).start();
 
     // Loop 2: Shimmer Progress Line Animation
     Animated.loop(
@@ -155,17 +122,6 @@ export const SplashScreen: React.FC = () => {
     <View style={tw`flex-1 bg-slate-50 items-center justify-between py-12 px-6`}>
       {/* Main Content */}
       <View style={tw`flex-1 items-center justify-center`}>
-        {/* Pulsing Outer Ring */}
-        <Animated.View
-          style={[
-            tw`absolute w-28 h-28 rounded-full bg-blue-500/15 border border-blue-200`,
-            {
-              transform: [{ scale: pulseScale }],
-              opacity: pulseOpacity,
-            },
-          ]}
-        />
-
         {/* Central Logo Badge */}
         <Animated.View
           style={[
