@@ -24,7 +24,7 @@ function validateRegistration(req, res, next) {
   const phone = text(body.phone);
   const college = text(body.college);
   const branch = text(body.branch);
-  const year = Number(body.passOutYear);
+  const year = body.passOutYear !== undefined && body.passOutYear !== "" && !isNaN(body.passOutYear) ? Number(body.passOutYear) : new Date().getFullYear();
 
   if (
     fullName.length < 2 ||
@@ -36,9 +36,7 @@ function validateRegistration(req, res, next) {
     college.length > 150 ||
     branch.length < 2 ||
     branch.length > 100 ||
-    !Number.isInteger(year) ||
-    year < 1900 ||
-    year > 2200 ||
+    (body.passOutYear !== undefined && body.passOutYear !== "" && (!Number.isInteger(year) || year < 1900 || year > 2200)) ||
     body.privacyAccepted !== true ||
     body.monitoringAccepted !== true
   )

@@ -33,9 +33,7 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
   const [phone, setPhone] = useState('');
   const [college, setCollege] = useState('');
   const [branch, setBranch] = useState('');
-  const [passOutYear, setPassOutYear] = useState(
-    String(new Date().getFullYear())
-  );
+  const [passOutYear, setPassOutYear] = useState('');
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
   const [monitoringAccepted, setMonitoringAccepted] = useState(false);
 
@@ -110,7 +108,7 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
       phone: phone.trim(),
       college: college.trim(),
       branch: branch.trim(),
-      passOutYear: Number(passOutYear.trim()) || new Date().getFullYear(),
+      passOutYear: passOutYear.trim() ? Number(passOutYear.trim()) : undefined,
       privacyAccepted,
       monitoringAccepted,
     });
