@@ -21,7 +21,7 @@ export const SplashScreen: React.FC = () => {
 
   // Animated values
   const bgOpacity = useRef(new Animated.Value(0)).current;
-  const logoScale = useRef(new Animated.Value(0)).current;
+  const logoScale = useRef(new Animated.Value(0.85)).current;
   const logoOpacity = useRef(new Animated.Value(0)).current;
 
   const titleTranslateY = useRef(new Animated.Value(20)).current;
@@ -39,19 +39,22 @@ export const SplashScreen: React.FC = () => {
       useNativeDriver: true,
     }).start();
 
-    // 1. Logo Bounce Entrance
-    Animated.parallel([
-      Animated.timing(logoScale, {
-        toValue: 1,
-        duration: 800,
-        easing: Easing.out(Easing.back(1.5)),
-        useNativeDriver: true,
-      }),
-      Animated.timing(logoOpacity, {
-        toValue: 1,
-        duration: 600,
-        useNativeDriver: true,
-      }),
+    // KGS logo reveal — 200–800 ms
+    Animated.sequence([
+      Animated.delay(200),
+      Animated.parallel([
+        Animated.timing(logoScale, {
+          toValue: 1,
+          duration: 600,
+          easing: Easing.out(Easing.cubic),
+          useNativeDriver: true,
+        }),
+        Animated.timing(logoOpacity, {
+          toValue: 1,
+          duration: 600,
+          useNativeDriver: true,
+        }),
+      ]),
     ]).start(() => {
       // 2. Title Slide & Fade Up
       Animated.parallel([
