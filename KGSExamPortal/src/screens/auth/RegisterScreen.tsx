@@ -36,8 +36,8 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
   const [passOutYear, setPassOutYear] = useState(
     String(new Date().getFullYear())
   );
-  const [privacyAccepted, setPrivacyAccepted] = useState(true);
-  const [monitoringAccepted, setMonitoringAccepted] = useState(true);
+  const [privacyAccepted, setPrivacyAccepted] = useState(false);
+  const [monitoringAccepted, setMonitoringAccepted] = useState(false);
 
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
