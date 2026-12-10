@@ -299,19 +299,19 @@ export const ReadinessChecklist: React.FC<ReadinessChecklistProps> = ({
                 </View>
               ) : item.status === 'PASS' ? (
                 <View style={tw`bg-emerald-50 border border-emerald-200/80 px-2.5 py-1 rounded-full`}>
-                  <Text style={tw`text-[11px] font-semibold text-emerald-700`}>Passed</Text>
+                  <Text style={tw`text-[11px] font-medium text-emerald-700`}>Passed</Text>
                 </View>
               ) : item.status === 'FAIL' ? (
                 <View style={tw`bg-red-50 border border-red-200/80 px-2.5 py-1 rounded-full`}>
-                  <Text style={tw`text-[11px] font-semibold text-red-600`}>Failed</Text>
+                  <Text style={tw`text-[11px] font-medium text-red-600`}>Failed</Text>
                 </View>
               ) : item.status === 'SKIPPED' ? (
                 <View style={tw`bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-full`}>
-                  <Text style={tw`text-[11px] font-semibold text-slate-500`}>Skipped</Text>
+                  <Text style={tw`text-[11px] font-medium text-slate-500`}>Skipped</Text>
                 </View>
               ) : (
                 <View style={tw`bg-slate-100 px-2 py-1 rounded-md`}>
-                  <Text style={tw`text-xs font-semibold text-slate-400`}>Waiting...</Text>
+                  <Text style={tw`text-xs font-medium text-slate-400`}>Waiting...</Text>
                 </View>
               )}
             </View>
@@ -323,11 +323,12 @@ export const ReadinessChecklist: React.FC<ReadinessChecklistProps> = ({
       {isDiagnosing ? (
         <View style={tw`flex-row items-center justify-center bg-blue-50 border border-blue-200 rounded-xl p-3 mb-4`}>
           <ActivityIndicator size="small" color="#2563EB" style={tw`mr-2`} />
-          <Text style={tw`text-blue-600 text-xs font-extrabold`}>Requesting permissions & scanning hardware...</Text>
+          <Text style={tw`text-blue-600 text-xs font-semibold`}>Requesting permissions & scanning hardware...</Text>
         </View>
       ) : allPassed ? (
-        <View style={tw`bg-blue-50 border border-blue-200 rounded-xl p-3 items-center mb-4`}>
-          <Text style={tw`text-blue-600 text-xs font-extrabold tracking-wide`}>✓ ALL SYSTEM CHECKS PASSED</Text>
+        <View style={tw`bg-emerald-50 border border-emerald-200/80 rounded-xl p-3 items-center mb-4`}>
+          <Text style={tw`text-emerald-700 text-xs font-semibold tracking-wide`}>✓ All system checks passed</Text>
+        </View>
         </View>
       ) : (
         <View style={tw`bg-red-50 border border-red-200 rounded-xl p-3 items-center mb-4`}>
