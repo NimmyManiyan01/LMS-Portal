@@ -17,7 +17,7 @@ export const KgsLogo: React.FC<KgsLogoProps> = ({ size = 'md' }) => {
       ]}
     >
       <Image
-        source={require('../Assests/Logo.png')}
+        source={require('../../Assests/Logo.png')}
         style={[
           { width: dimension, height: dimension, resizeMode: 'contain' },
         ]}
