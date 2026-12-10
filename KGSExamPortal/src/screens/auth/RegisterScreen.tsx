@@ -193,7 +193,7 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
           />
 
           <Input
-            label="Phone Number"
+            label="Phone Number (Optional)"
             placeholder="e.g. 9876543210"
             value={phone}
             onChangeText={setPhone}
@@ -212,7 +212,7 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
           />
 
           <Input
-            label="Branch / Department"
+            label="Branch / Department (Optional)"
             placeholder="Enter department"
             value={branch}
             onChangeText={setBranch}
