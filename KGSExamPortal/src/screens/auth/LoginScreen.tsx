@@ -139,7 +139,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
           ]}
         >
           <Text style={tw`text-lg font-semibold text-slate-900 mb-1`}>Sign In with Email OTP</Text>
-          <Text style={tw`text-xs text-slate-500 leading-4 mb-4.5`}>
+          <Text style={tw`text-sm text-slate-600 leading-relaxed mb-4.5`}>
             Enter your registered email address to receive a 6-digit verification code.
           </Text>
 

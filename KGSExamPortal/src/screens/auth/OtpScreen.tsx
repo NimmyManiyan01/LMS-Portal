@@ -147,7 +147,7 @@ export const OtpScreen: React.FC<OtpScreenProps> = ({ onBack }) => {
           ]}
         >
           <Text style={tw`text-2xl font-semibold text-slate-900 mb-1.5 text-center tracking-tight`}>Verify Email</Text>
-          <Text style={tw`text-xs text-slate-500 leading-4 mb-6 text-center`}>
+          <Text style={tw`text-sm text-slate-600 leading-relaxed mb-6 text-center`}>
             Enter the 6-digit verification code sent to{' '}
             <Text style={tw`text-blue-600 font-bold`}>{loginEmail}</Text>.
           </Text>
