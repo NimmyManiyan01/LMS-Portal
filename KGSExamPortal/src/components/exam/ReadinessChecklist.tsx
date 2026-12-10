@@ -234,7 +234,7 @@ export const ReadinessChecklist: React.FC<ReadinessChecklistProps> = ({
   return (
     <Animated.View
       style={[
-        tw`bg-white rounded-2xl p-5 my-3 border border-slate-200 shadow-sm`,
+        tw`bg-white rounded-xl p-4 my-2.5 border border-slate-200/80 shadow-sm`,
         {
           opacity: fadeAnim,
           transform: [{ translateY: slideAnim }],
@@ -281,7 +281,7 @@ export const ReadinessChecklist: React.FC<ReadinessChecklistProps> = ({
       </View>
 
       {/* Diagnostics Table */}
-      <View style={tw`bg-slate-50 rounded-xl p-3 border border-slate-200 mb-4`}>
+      <View style={tw`bg-slate-50 rounded-xl p-2.5 border border-slate-200/80 mb-3`}>
         {checkList.map((item) => {
           return (
             <View key={item.id} style={tw`flex-row justify-between items-center py-2 border-b border-slate-100`}>
