@@ -14,6 +14,7 @@ import tw from 'twrnc';
 import { Exam } from '../../types';
 import * as examApi from '../../api/examApi';
 import { useAuth } from '../../context/AuthContext';
+import { KgsLogo } from '../../components/common/KgsLogo';
 
 const MarksIcon = () => (
   <View style={tw`w-4 h-4 flex-row items-end justify-between px-0.5`}>
@@ -126,26 +127,26 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       {/* Top Welcome Bar */}
       <Animated.View
         style={[
-          tw`bg-white p-5 pt-12 flex-row justify-between items-center border-b border-slate-200 shadow-sm`,
+          tw`bg-white py-3 px-4 flex-row justify-between items-center border-b border-slate-200/80 shadow-sm`,
           {
             opacity: headerOpacity,
             transform: [{ translateY: headerTranslateY }],
           },
         ]}
       >
-        <View style={tw`flex-1`}>
+        <View style={tw`flex-1 mr-3`}>
           <Text style={tw`text-xs text-slate-500`}>Welcome back,</Text>
-          <Text style={tw`text-xl font-semibold text-slate-900 tracking-wide`}>{student?.fullName || 'Candidate'}</Text>
-          <View style={tw`bg-blue-50 px-2 py-0.5 rounded border border-blue-200 self-start mt-1`}>
-            <Text style={tw`text-xs text-blue-600 font-semibold`}>{student?.studentId || 'KGS-STUDENT'}</Text>
+          <Text style={tw`text-lg font-semibold text-slate-900 tracking-tight`} numberOfLines={1}>{student?.fullName || 'Candidate'}</Text>
+          <View style={tw`bg-blue-50 px-2 py-0.5 rounded border border-blue-200 self-start mt-0.5`}>
+            <Text style={tw`text-[10px] text-blue-600 font-semibold`}>{student?.studentId || 'KGS-STUDENT'}</Text>
           </View>
         </View>
 
-        {/* Quick Navigation Action Buttons */}
+        {/* Quick Navigation Action Buttons & Logo */}
         <View style={tw`flex-row items-center gap-2`}>
           {onNavigateResults && (
             <TouchableOpacity
-              style={tw`w-10 h-10 rounded-xl bg-slate-100 items-center justify-center border border-slate-200`}
+              style={tw`w-9 h-9 rounded-xl bg-slate-100 items-center justify-center border border-slate-200`}
               onPress={onNavigateResults}
               activeOpacity={0.7}
             >
@@ -154,13 +155,16 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
           )}
           {onNavigateProfile && (
             <TouchableOpacity
-              style={tw`w-10 h-10 rounded-xl bg-slate-100 items-center justify-center border border-slate-200`}
+              style={tw`w-9 h-9 rounded-xl bg-slate-100 items-center justify-center border border-slate-200`}
               onPress={onNavigateProfile}
               activeOpacity={0.7}
             >
               <ProfileIcon />
             </TouchableOpacity>
           )}
+          <View style={tw`ml-1`}>
+            <KgsLogo size="sm" />
+          </View>
         </View>
       </Animated.View>
 
