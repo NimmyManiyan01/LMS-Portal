@@ -13,6 +13,7 @@ import Animated, {
   useAnimatedStyle,
   withTiming,
   withDelay,
+  withRepeat,
   Easing as ReanimatedEasing,
 } from 'react-native-reanimated';
 import tw from 'twrnc';
@@ -20,6 +21,26 @@ import { KgsLogo } from '../../components/common/KgsLogo';
 import { useAuth } from '../../context/AuthContext';
 
 const { width } = Dimensions.get('window');
+
+const ReanimatedSpinner = () => {
+  const rotation = useSharedValue(0);
+
+  useEffect(() => {
+    rotation.value = withRepeat(
+      withTiming(360, { duration: 1000, easing: ReanimatedEasing.linear }),
+      -1,
+      false
+    );
+  }, []);
+
+  const animatedStyle = useAnimatedStyle(() => ({
+    transform: [{ rotate: `${rotation.value}deg` }],
+  }));
+
+  return (
+    <Animated.View style={[tw`w-6 h-6 border-2 border-blue-600 border-t-transparent rounded-full mb-3`, animatedStyle]} />
+  );
+};
 
 export const SplashScreen: React.FC = () => {
   const { checkAuth } = useAuth();
@@ -165,7 +186,7 @@ export const SplashScreen: React.FC = () => {
       <View style={tw`w-full items-center`}>
         {checking ? (
           <View style={tw`items-center w-full mb-5`}>
-            <ActivityIndicator size="small" color="#1D4ED8" style={tw`mb-3`} />
+            <ReanimatedSpinner />
             <RNAnimated.Text style={[tw`text-blue-600 text-xs font-semibold tracking-wide`, { opacity: statusOpacity }]}>
               Getting things ready…
             </RNAnimated.Text>
