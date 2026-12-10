@@ -188,8 +188,8 @@ export const SplashScreen: React.FC = () => {
             },
           ]}
         >
-          <Text style={tw`text-2xl font-black text-slate-900 tracking-wider text-center`}>
-            KGS EXAM PORTAL
+          <Text style={tw`text-xl font-bold text-slate-900 text-center`}>
+            KGS Exam Portal
           </Text>
           <View style={tw`w-12 h-1 bg-blue-600 rounded my-2.5`} />
         </Animated.View>

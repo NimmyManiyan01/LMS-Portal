@@ -121,8 +121,8 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
           <View style={tw`w-16 h-16 rounded-2xl bg-blue-600 items-center justify-center mb-3 shadow-lg shadow-blue-500/30`}>
             <Text style={tw`text-3xl font-black text-white italic`}>K</Text>
           </View>
-          <Text style={tw`text-2xl font-extrabold text-slate-900 tracking-wider`}>KGS EXAM PORTAL</Text>
-          <View style={tw`w-12 h-1 bg-blue-600 rounded my-2`} />
+          <Text style={tw`text-xl font-bold text-slate-900`}>KGS Exam Portal</Text>
+          <View style={tw`w-10 h-1 bg-blue-600 rounded my-2`} />
           <Text style={tw`text-xs text-slate-500 font-medium tracking-wide`}>Candidate Mobile Authentication</Text>
         </Animated.View>
 
@@ -136,7 +136,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
             },
           ]}
         >
-          <Text style={tw`text-lg font-extrabold text-slate-900 mb-1`}>Sign In with Email OTP</Text>
+          <Text style={tw`text-base font-bold text-slate-900 mb-1`}>Sign In with Email OTP</Text>
           <Text style={tw`text-xs text-slate-500 leading-4 mb-4.5`}>
             Enter your registered email address to receive a 6-digit verification code.
           </Text>
