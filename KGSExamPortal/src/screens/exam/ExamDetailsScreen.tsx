@@ -63,7 +63,7 @@ export const ExamDetailsScreen: React.FC<ExamDetailsScreenProps> = ({
 
   return (
     <View style={tw`flex-1 bg-slate-50`}>
-      <Header title="Examination Details" subtitle={exam.title} onBack={onBack} />
+      <Header title="Exam Details" subtitle={exam.title} onBack={onBack} />
 
       <ScrollView contentContainerStyle={tw`p-4 pb-9`}>
         {loading ? (
