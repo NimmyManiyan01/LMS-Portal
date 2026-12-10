@@ -67,7 +67,7 @@ export const Button: React.FC<ButtonProps> = ({
       ]}
       onPress={onPress}
       disabled={disabled || loading}
-      activeOpacity={0.8}
+      activeOpacity={1}
     >
       {loading ? (
         <ActivityIndicator color={spinnerColor} size="small" />

@@ -146,7 +146,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
               {error.toLowerCase().includes('register') ? (
                 <TouchableOpacity
                   onPress={onNavigateRegister}
-                  activeOpacity={0.8}
+                  activeOpacity={1}
                   style={tw`self-center bg-blue-600 px-3.5 py-1.5 rounded-lg mt-1`}
                 >
                   <Text style={tw`text-white text-xs font-bold`}>Click here to Register ➔</Text>
@@ -180,7 +180,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
         <Animated.View style={[tw`items-center mt-7`, { opacity: badgeOpacity }]}>
           <View style={tw`flex-row items-center mb-4`}>
             <Text style={tw`text-sm text-slate-500 mr-1.5`}>New candidate?</Text>
-            <TouchableOpacity onPress={onNavigateRegister} activeOpacity={0.8}>
+            <TouchableOpacity onPress={onNavigateRegister} activeOpacity={1}>
               <Text style={tw`text-sm font-extrabold text-blue-600`}>Register Student Account</Text>
             </TouchableOpacity>
           </View>
