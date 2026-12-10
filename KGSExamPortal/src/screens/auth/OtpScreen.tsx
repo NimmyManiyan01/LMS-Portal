@@ -14,6 +14,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import tw from 'twrnc';
 import { KgsLogo } from '../../components/common/KgsLogo';
+import { Button } from '../../components/common/Button';
 import { useAuth } from '../../context/AuthContext';
 
 interface OtpScreenProps {
@@ -223,6 +224,17 @@ export const OtpScreen: React.FC<OtpScreenProps> = ({ onBack }) => {
               style={tw`absolute inset-0 opacity-0`}
             />
           </TouchableOpacity>
+
+          <Button
+            title="Verify OTP"
+            onPress={() => handleVerify(code)}
+            loading={loading}
+            disabled={code.length !== 6 || loading}
+            style={tw`mt-4`}
+          />
+          <Text style={tw`text-[11px] text-slate-400 text-center mt-2`}>
+            Code verifies automatically once 6 digits are entered
+          </Text>
 
           {/* Automatic Submit Loading Indicator */}
           {loading ? (
