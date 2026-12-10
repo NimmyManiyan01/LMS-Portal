@@ -80,7 +80,7 @@ export function AboutPage({ onBackToLanding, onLogin }: AboutPageProps) {
                 technology and engineering excellence.
               </p>
             </div>
-            <div className="rounded-3xl border border-surface-container bg-surface-container-lowest p-8 shadow-xl sm:p-10">
+            <div className="rounded-3xl border border-surface-container bg-surface-container-lowest p-6 shadow-xl">
               <span className="material-symbols-outlined text-[44px] text-primary">track_changes</span>
               <h2 className="mt-5 font-headline-lg text-headline-lg text-on-surface">Learn. Build. Innovate. Deploy.</h2>
               <p className="mt-4 font-body-md text-body-md leading-relaxed text-on-surface-variant">

@@ -743,7 +743,7 @@ export function ExamPlayer({
   if (!currentQ) {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6 text-slate-900 font-sans">
-        <div className="max-w-md w-full p-8 bg-white rounded-2xl border border-slate-200/80 shadow-xl text-center flex flex-col gap-4">
+        <div className="max-w-md w-full p-6 bg-white rounded-2xl border border-slate-200/80 shadow-xl text-center flex flex-col gap-4">
           <h2 className="text-xl font-bold text-slate-900">Questions are not available</h2>
           <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed">
             The assigned examination questions could not be loaded. Your attempt
