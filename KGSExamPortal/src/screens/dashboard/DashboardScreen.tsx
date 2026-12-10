@@ -127,7 +127,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       {/* Top Welcome Bar */}
       <Animated.View
         style={[
-          tw`bg-white py-3 px-4 flex-row justify-between items-center border-b border-slate-200/80 shadow-sm`,
+          tw`bg-white py-2 px-4 flex-row justify-between items-center border-b border-slate-200/80 shadow-sm`,
           {
             opacity: headerOpacity,
             transform: [{ translateY: headerTranslateY }],
@@ -135,10 +135,10 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
         ]}
       >
         <View style={tw`flex-1 shrink mr-2`}>
-          <Text style={tw`text-xs text-slate-500`} numberOfLines={1}>Welcome back,</Text>
-          <Text style={tw`text-base font-semibold text-slate-900 tracking-tight`} numberOfLines={1}>{student?.fullName || 'Candidate'}</Text>
-          <View style={tw`flex-row items-center mt-0.5`}>
-            <Text style={tw`text-[11px] text-slate-500 font-medium`} numberOfLines={1}>
+          <Text style={tw`text-[10px] text-slate-500`} numberOfLines={1}>Welcome back,</Text>
+          <Text style={tw`text-sm font-semibold text-slate-900 tracking-tight`} numberOfLines={1}>{student?.fullName || 'Candidate'}</Text>
+          <View style={tw`flex-row items-center`}>
+            <Text style={tw`text-[10px] text-slate-500 font-medium`} numberOfLines={1}>
               ID: <Text style={tw`text-slate-700 font-semibold`}>{student?.studentId || 'KGS-STUDENT'}</Text>
             </Text>
           </View>
