@@ -162,19 +162,8 @@ export const SplashScreen: React.FC = () => {
       <View style={tw`w-full items-center`}>
         {checking ? (
           <View style={tw`items-center w-full mb-5`}>
-            <View style={[tw`h-1 bg-slate-200 rounded-full overflow-hidden mb-3`, { width: width * 0.5 }]}>
-              <Animated.View
-                style={[
-                  tw`h-full bg-blue-600 rounded-full`,
-                  {
-                    width: width * 0.25,
-                    transform: [{ translateX: shimmerTranslateX }],
-                  },
-                ]}
-              />
-            </View>
-
-            <Animated.Text style={[tw`text-blue-600 text-xs font-bold tracking-wide`, { opacity: statusOpacity }]}>
+            <ActivityIndicator size="small" color="#1D4ED8" style={tw`mb-3`} />
+            <Animated.Text style={[tw`text-blue-600 text-xs font-semibold tracking-wide`, { opacity: statusOpacity }]}>
               Getting things ready…
             </Animated.Text>
           </View>
