@@ -232,7 +232,11 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
             label="Graduation year (Optional)"
             placeholder="e.g. 2025"
             value={passOutYear}
-            onChangeText={setPassOutYear}
+            onChangeText={(val) => {
+              const cleaned = val.replace(/[^0-9]/g, '').slice(0, 4);
+              setPassOutYear(cleaned);
+              setError(null);
+            }}
             keyboardType="number-pad"
             maxLength={4}
           />
