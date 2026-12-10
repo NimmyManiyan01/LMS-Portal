@@ -130,14 +130,14 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
       >
       <ScrollView
         style={tw`flex-1 bg-slate-50`}
-        contentContainerStyle={tw`p-6 pt-4 pb-8`}
+        contentContainerStyle={tw`p-6 pt-3 pb-8`}
         keyboardShouldPersistTaps="handled"
       >
         {/* Back Button */}
         <TouchableOpacity
           onPress={onNavigateLogin}
           activeOpacity={0.8}
-          style={tw`flex-row items-center mb-3 py-2 px-1`}
+          style={tw`flex-row items-center mb-2 py-1.5 px-1`}
         >
           <Text style={tw`text-sm font-bold text-blue-600 mr-1.5`}>←</Text>
           <Text style={tw`text-sm font-semibold text-blue-600`}>Back to login</Text>
