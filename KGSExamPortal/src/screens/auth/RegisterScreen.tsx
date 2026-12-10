@@ -247,7 +247,8 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
               {privacyAccepted ? <Text style={tw`text-white text-xs font-bold`}>✓</Text> : null}
             </View>
             <Text style={tw`text-xs text-slate-700 flex-1`}>
-              I agree to the <Text style={tw`text-blue-600 font-bold`}>Privacy Policy</Text> *
+              I agree to the <Text style={tw`text-blue-600 font-bold`}>Privacy Policy</Text>{' '}
+              <Text style={tw`text-red-500`}>*</Text>
             </Text>
           </TouchableOpacity>
 
@@ -260,7 +261,8 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
               {monitoringAccepted ? <Text style={tw`text-white text-xs font-bold`}>✓</Text> : null}
             </View>
             <Text style={tw`text-xs text-slate-700 flex-1`}>
-              I accept <Text style={tw`text-blue-600 font-bold`}>Examination Integrity Rules</Text> *
+              I accept <Text style={tw`text-blue-600 font-bold`}>Examination Integrity Rules</Text>{' '}
+              <Text style={tw`text-red-500`}>*</Text>
             </Text>
           </TouchableOpacity>
 
