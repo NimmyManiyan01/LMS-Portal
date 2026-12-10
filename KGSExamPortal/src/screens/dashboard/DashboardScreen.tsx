@@ -164,7 +164,6 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               <Text style={tw`text-xs font-semibold text-slate-700`}>Profile</Text>
             </TouchableOpacity>
           )}
-        </View>
           <View style={tw`ml-1`}>
             <KgsLogo size="sm" />
           </View>
