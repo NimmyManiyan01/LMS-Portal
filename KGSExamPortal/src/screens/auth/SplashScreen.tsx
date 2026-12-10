@@ -2,12 +2,19 @@ import React, { useState, useEffect, useRef } from 'react';
 import {
   View,
   Text,
-  Animated,
+  Animated as RNAnimated,
   Easing,
   TouchableOpacity,
   Dimensions,
   ActivityIndicator,
 } from 'react-native';
+import Animated, {
+  useSharedValue,
+  useAnimatedStyle,
+  withTiming,
+  withDelay,
+  Easing as ReanimatedEasing,
+} from 'react-native-reanimated';
 import tw from 'twrnc';
 import { KgsLogo } from '../../components/common/KgsLogo';
 import { useAuth } from '../../context/AuthContext';
@@ -19,55 +26,51 @@ export const SplashScreen: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [checking, setChecking] = useState<boolean>(true);
 
-  // Animated values
-  const bgOpacity = useRef(new Animated.Value(0)).current;
-  const logoScale = useRef(new Animated.Value(0.85)).current;
-  const logoOpacity = useRef(new Animated.Value(0)).current;
+  // Reanimated values for logo reveal (200-800ms, scale 85% to 100%, fade-in)
+  const logoScale = useSharedValue(0.85);
+  const logoOpacity = useSharedValue(0);
 
-  const titleTranslateY = useRef(new Animated.Value(20)).current;
-  const titleOpacity = useRef(new Animated.Value(0)).current;
+  // Animated values for other elements
+  const bgOpacity = useRef(new RNAnimated.Value(0)).current;
+  const titleTranslateY = useRef(new RNAnimated.Value(20)).current;
+  const titleOpacity = useRef(new RNAnimated.Value(0)).current;
+  const subtitleOpacity = useRef(new RNAnimated.Value(0)).current;
+  const statusOpacity = useRef(new RNAnimated.Value(0.5)).current;
 
-  const subtitleOpacity = useRef(new Animated.Value(0)).current;
-  const shimmerTranslateX = useRef(new Animated.Value(-width * 0.4)).current;
-  const statusOpacity = useRef(new Animated.Value(0.5)).current;
+  const animatedLogoStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: logoScale.value }],
+    opacity: logoOpacity.value,
+  }));
 
   const startCinematicAnimations = () => {
     // 0-200 ms: Background clean light reveal
-    Animated.timing(bgOpacity, {
+    RNAnimated.timing(bgOpacity, {
       toValue: 1,
       duration: 200,
       useNativeDriver: true,
     }).start();
 
-    // KGS logo reveal — 200–800 ms
-    Animated.sequence([
-      Animated.delay(200),
-      Animated.parallel([
-        Animated.timing(logoScale, {
-          toValue: 1,
-          duration: 600,
-          easing: Easing.out(Easing.cubic),
-          useNativeDriver: true,
-        }),
-        Animated.timing(logoOpacity, {
-          toValue: 1,
-          duration: 600,
-          useNativeDriver: true,
-        }),
-      ]),
-    ]).start();
+    // Kgs logo reveal — 200–800 ms (delay 200ms, duration 600ms, scale 85% to 100%)
+    logoScale.value = withDelay(
+      200,
+      withTiming(1, {
+        duration: 600,
+        easing: ReanimatedEasing.out(ReanimatedEasing.cubic),
+      })
+    );
+    logoOpacity.value = withDelay(200, withTiming(1, { duration: 600 }));
 
     // Application title — 1100–1400 ms (delay 1100ms, duration 300ms)
-    Animated.sequence([
-      Animated.delay(1100),
-      Animated.parallel([
-        Animated.timing(titleTranslateY, {
+    RNAnimated.sequence([
+      RNAnimated.delay(1100),
+      RNAnimated.parallel([
+        RNAnimated.timing(titleTranslateY, {
           toValue: 0,
           duration: 300,
           easing: Easing.out(Easing.cubic),
           useNativeDriver: true,
         }),
-        Animated.timing(titleOpacity, {
+        RNAnimated.timing(titleOpacity, {
           toValue: 1,
           duration: 300,
           useNativeDriver: true,
@@ -76,34 +79,24 @@ export const SplashScreen: React.FC = () => {
     ]).start();
 
     // Subtitle and loading — 1400–1800 ms (delay 1400ms, duration 400ms)
-    Animated.sequence([
-      Animated.delay(1400),
-      Animated.timing(subtitleOpacity, {
+    RNAnimated.sequence([
+      RNAnimated.delay(1400),
+      RNAnimated.timing(subtitleOpacity, {
         toValue: 1,
         duration: 400,
         useNativeDriver: true,
       }),
     ]).start();
 
-    // Loop 2: Shimmer Progress Line Animation
-    Animated.loop(
-      Animated.timing(shimmerTranslateX, {
-        toValue: width * 0.4,
-        duration: 1500,
-        easing: Easing.inOut(Easing.cubic),
-        useNativeDriver: true,
-      })
-    ).start();
-
     // Loop 3: Status Text Pulse
-    Animated.loop(
-      Animated.sequence([
-        Animated.timing(statusOpacity, {
+    RNAnimated.loop(
+      RNAnimated.sequence([
+        RNAnimated.timing(statusOpacity, {
           toValue: 1,
           duration: 800,
           useNativeDriver: true,
         }),
-        Animated.timing(statusOpacity, {
+        RNAnimated.timing(statusOpacity, {
           toValue: 0.4,
           duration: 800,
           useNativeDriver: true,
@@ -137,24 +130,16 @@ export const SplashScreen: React.FC = () => {
   }, []);
 
   return (
-    <Animated.View style={[tw`flex-1 bg-slate-50 items-center justify-between py-12 px-6`, { opacity: bgOpacity }]}>
+    <RNAnimated.View style={[tw`flex-1 bg-slate-50 items-center justify-between py-12 px-6`, { opacity: bgOpacity }]}>
       {/* Main Content */}
       <View style={tw`flex-1 items-center justify-center`}>
-        {/* Central Logo Badge */}
-        <Animated.View
-          style={[
-            tw`mb-3`,
-            {
-              opacity: logoOpacity,
-              transform: [{ scale: logoScale }],
-            },
-          ]}
-        >
+        {/* Central Logo Badge using React Native Reanimated */}
+        <Animated.View style={[tw`mb-3`, animatedLogoStyle]}>
           <KgsLogo size="lg" highlight={true} />
         </Animated.View>
 
         {/* Animated App Title */}
-        <Animated.View
+        <RNAnimated.View
           style={[
             tw`items-center`,
             {
@@ -166,14 +151,14 @@ export const SplashScreen: React.FC = () => {
           <Text style={tw`text-2xl font-semibold text-slate-900 text-center tracking-tight`}>
             KGS Exam Portal
           </Text>
-        </Animated.View>
+        </RNAnimated.View>
 
         {/* Subtitle */}
-        <Animated.View style={[{ opacity: subtitleOpacity }, tw`items-center`]}>
+        <RNAnimated.View style={[{ opacity: subtitleOpacity }, tw`items-center`]}>
           <Text style={tw`text-xs text-slate-500 tracking-wide text-center font-semibold`}>
             Your digital examination platform
           </Text>
-        </Animated.View>
+        </RNAnimated.View>
       </View>
 
       {/* Footer Progress & Status */}
@@ -181,9 +166,9 @@ export const SplashScreen: React.FC = () => {
         {checking ? (
           <View style={tw`items-center w-full mb-5`}>
             <ActivityIndicator size="small" color="#1D4ED8" style={tw`mb-3`} />
-            <Animated.Text style={[tw`text-blue-600 text-xs font-semibold tracking-wide`, { opacity: statusOpacity }]}>
+            <RNAnimated.Text style={[tw`text-blue-600 text-xs font-semibold tracking-wide`, { opacity: statusOpacity }]}>
               Getting things ready…
-            </Animated.Text>
+            </RNAnimated.Text>
           </View>
         ) : error ? (
           <View style={tw`items-center mb-5 px-4`}>
@@ -193,9 +178,7 @@ export const SplashScreen: React.FC = () => {
             </TouchableOpacity>
           </View>
         ) : null}
-
-
       </View>
-    </Animated.View>
+    </RNAnimated.View>
   );
 };
