@@ -7,19 +7,20 @@ interface KgsLogoProps {
 }
 
 export const KgsLogo: React.FC<KgsLogoProps> = ({ size = 'md' }) => {
-  const dimension = size === 'lg' ? 84 : size === 'sm' ? 48 : 64;
+  const height = size === 'lg' ? 72 : size === 'sm' ? 40 : 56;
+  const width = size === 'lg' ? 200 : size === 'sm' ? 120 : 160;
 
   return (
     <View
       style={[
         tw`items-center justify-center bg-transparent`,
-        { width: dimension, height: dimension },
+        { height, width },
       ]}
     >
       <Image
         source={require('../../Assests/Logo.png')}
         style={[
-          { width: dimension, height: dimension, resizeMode: 'contain' },
+          { width, height, resizeMode: 'contain' },
         ]}
       />
     </View>
