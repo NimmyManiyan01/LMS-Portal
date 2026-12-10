@@ -247,7 +247,7 @@ export const ReadinessChecklist: React.FC<ReadinessChecklistProps> = ({
             Device verification
           </Text>
           <Text style={tw`text-xs text-slate-500 leading-4`}>
-            Real-time hardware, camera, and network permission scanner.
+            Checking your camera, microphone, and internet connection before starting.
           </Text>
         </View>
 
@@ -275,8 +275,8 @@ export const ReadinessChecklist: React.FC<ReadinessChecklistProps> = ({
         </View>
         <Text style={tw`text-xs text-slate-500 font-semibold`}>
           {isDiagnosing
-            ? `Scanning real-time permissions... (${completedCount}/${checkList.length})`
-            : `Diagnostics Complete (${completedCount}/${checkList.length})`}
+            ? `Checking system readiness... (${completedCount}/${checkList.length})`
+            : `System check complete (${completedCount}/${checkList.length})`}
         </Text>
       </View>
 
