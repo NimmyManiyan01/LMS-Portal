@@ -55,28 +55,31 @@ export const SplashScreen: React.FC = () => {
           useNativeDriver: true,
         }),
       ]),
-    ]).start(() => {
-      // 2. Title Slide & Fade Up
+    ]).start();
+
+    // Application title — 1100–1400 ms (delay 1100ms, duration 300ms)
+    Animated.sequence([
+      Animated.delay(1100),
       Animated.parallel([
         Animated.timing(titleTranslateY, {
           toValue: 0,
-          duration: 600,
+          duration: 300,
           easing: Easing.out(Easing.cubic),
           useNativeDriver: true,
         }),
         Animated.timing(titleOpacity, {
           toValue: 1,
-          duration: 600,
+          duration: 300,
           useNativeDriver: true,
         }),
-      ]).start(() => {
-        // 3. Subtitle Fade In
-        Animated.timing(subtitleOpacity, {
-          toValue: 1,
-          duration: 500,
-          useNativeDriver: true,
-        }).start();
-      });
+      ]),
+    ]).start(() => {
+      // Subtitle Fade In
+      Animated.timing(subtitleOpacity, {
+        toValue: 1,
+        duration: 300,
+        useNativeDriver: true,
+      }).start();
     });
 
     // Loop 2: Shimmer Progress Line Animation
