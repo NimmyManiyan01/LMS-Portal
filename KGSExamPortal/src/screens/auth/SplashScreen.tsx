@@ -153,7 +153,7 @@ export const SplashScreen: React.FC = () => {
         {/* Subtitle */}
         <Animated.View style={[{ opacity: subtitleOpacity }, tw`items-center`]}>
           <Text style={tw`text-xs text-slate-500 tracking-wide text-center font-semibold`}>
-            Welcome to your learning and examination portal
+            Your digital examination platform
           </Text>
         </Animated.View>
       </View>
