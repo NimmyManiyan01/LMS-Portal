@@ -140,7 +140,7 @@ export const OtpScreen: React.FC<OtpScreenProps> = ({ onBack }) => {
         {/* Light Glass Card */}
         <Animated.View
           style={[
-            tw`bg-white rounded-xl p-6 border border-slate-200/80 shadow-sm`,
+            tw`bg-white rounded-xl py-4 px-6 border border-slate-200/80 shadow-sm`,
             {
               opacity: cardOpacity,
               transform: [{ translateY: cardTranslateY }],

@@ -21,7 +21,7 @@ export const Input: React.FC<InputProps> = ({
   ...props
 }) => {
   return (
-    <View style={tw`my-2`}>
+    <View style={tw`mb-2.5`}>
       <Text style={tw`text-sm font-semibold text-slate-700 mb-1.5`}>
         {label} {required && <Text style={tw`text-red-500`}>*</Text>}
       </Text>
