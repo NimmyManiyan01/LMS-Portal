@@ -12,8 +12,9 @@ function App() {
   return (
     <SafeAreaProvider>
       <StatusBar
-        barStyle={isDarkMode ? 'light-content' : 'dark-content'}
+        barStyle="dark-content"
         backgroundColor="#F8FAFC"
+        translucent={false}
       />
       <AuthProvider>
         <ExamProvider>
