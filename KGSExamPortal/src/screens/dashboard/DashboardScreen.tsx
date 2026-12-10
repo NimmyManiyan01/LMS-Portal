@@ -218,6 +218,16 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                     </View>
                   </View>
 
+                  {/* Schedule Info */}
+                  {item.scheduledAt && (
+                    <View style={tw`mb-3 bg-blue-50/60 px-3 py-2 rounded-xl border border-blue-100`}>
+                      <Text style={tw`text-[11px] text-blue-900 font-medium`}>
+                        🗓 Starts: {new Date(item.scheduledAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}
+                        {item.closesAt ? ` • Ends: ${new Date(item.closesAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}` : ''}
+                      </Text>
+                    </View>
+                  )}
+
                   {/* Meta Stats Row */}
                   <View style={tw`flex-row justify-around items-center bg-slate-50 rounded-xl py-2.5 px-1.5 mb-4 border border-slate-200`}>
                     <View style={tw`items-center flex-1`}>

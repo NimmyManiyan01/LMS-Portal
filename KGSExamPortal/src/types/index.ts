@@ -18,6 +18,8 @@ export interface Exam {
   totalQuestions: number;
   totalMarks: number;
   maxAttempts: number;
+  scheduledAt?: string;
+  closesAt?: string;
   negativeMarking?: number;
   instructions?: string[];
   readinessRequirements?: {
