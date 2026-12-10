@@ -215,7 +215,7 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
 
           <Input
             label="Branch / Department"
-            placeholder="e.g. Computer Science & Engineering"
+            placeholder="Enter department"
             value={branch}
             onChangeText={setBranch}
           />
