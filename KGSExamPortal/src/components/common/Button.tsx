@@ -43,7 +43,7 @@ export const Button: React.FC<ButtonProps> = ({
   };
 
   const getTextClasses = () => {
-    if (disabled) return 'text-slate-400';
+    if (disabled) return 'text-slate-600 font-semibold';
     switch (variant) {
       case 'outline':
         return 'text-blue-600';
@@ -53,7 +53,7 @@ export const Button: React.FC<ButtonProps> = ({
   };
 
   const spinnerColor = disabled
-    ? '#94A3B8'
+    ? '#475569'
     : variant === 'outline'
     ? '#2563EB'
     : '#FFFFFF';
