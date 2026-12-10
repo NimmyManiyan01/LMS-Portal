@@ -77,12 +77,12 @@ export const SubmissionConfirmationScreen: React.FC<
         </Text>
 
         {/* Confirmation Message */}
-        <Text style={tw`text-base text-slate-600 text-center leading-6 mb-8 px-4`}>
+        <Text style={tw`text-sm sm:text-base text-slate-600 text-center leading-6 mb-8 px-2 flex-wrap`}>
           Your examination has been successfully submitted. We will reach out to you soon.
         </Text>
 
         {/* Action Button */}
-        <Animated.View style={[tw`w-full`, { opacity: cardOpacity }]}>
+        <Animated.View style={[tw`w-full px-2`, { opacity: cardOpacity }]}>
           <Button
             title="NEXT ➔"
             onPress={handleNext}
