@@ -8,8 +8,8 @@ interface KgsLogoProps {
 }
 
 export const KgsLogo: React.FC<KgsLogoProps> = ({ size = 'md', highlight = false }) => {
-  const height = size === 'lg' ? 58 : size === 'sm' ? 40 : 52;
-  const width = size === 'lg' ? 170 : size === 'sm' ? 120 : 150;
+  const height = size === 'lg' ? 58 : size === 'sm' ? 30 : 52;
+  const width = size === 'lg' ? 170 : size === 'sm' ? 85 : 150;
 
   const shimmerTranslateX = useRef(new Animated.Value(-width)).current;
 
