@@ -187,7 +187,7 @@ export const SplashScreen: React.FC = () => {
           </View>
         ) : null}
 
-        <Text style={tw`text-slate-400 text-xs font-semibold`}>KGS Assessment Engine v1.0 • Protected</Text>
+
       </View>
     </View>
   );
