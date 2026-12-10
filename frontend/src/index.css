@@ -59,7 +59,11 @@
   --color-on-surface: #131b2e;
   --color-on-tertiary-fixed-variant: #005236;
   --color-on-primary-fixed-variant: #003ea8;
-  --color-primary: #004ac6;
+  --color-primary: #1D4ED8;
+  --color-heading: #0F172A;
+  --color-secondary: #64748B;
+  --color-background: #F8FAFC;
+  --color-border: #E2E8F0;
   --color-surface-bright: #faf8ff;
   --color-on-error: #ffffff;
   --color-on-primary-container: #eeefff;
