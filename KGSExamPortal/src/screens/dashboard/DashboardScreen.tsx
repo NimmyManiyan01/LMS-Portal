@@ -242,8 +242,8 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                     onPress={() => onSelectExam(item)}
                     activeOpacity={0.8}
                   >
-                    <Text style={tw`text-white text-xs font-black tracking-wide`}>
-                      {isResume ? 'RESUME EXAMINATION ➔' : 'START EXAMINATION ➔'}
+                    <Text style={tw`text-white text-xs font-semibold`}>
+                      {isResume ? 'Resume examination' : 'Start examination'}
                     </Text>
                   </TouchableOpacity>
                 </View>
