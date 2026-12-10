@@ -96,7 +96,7 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
               style={tw`flex-1 mr-2`}
             />
             <Button
-              title="SUBMIT FEEDBACK"
+              title="Submit feedback"
               onPress={handleSubmit}
               loading={submitting}
               disabled={submitting || rating < 1}

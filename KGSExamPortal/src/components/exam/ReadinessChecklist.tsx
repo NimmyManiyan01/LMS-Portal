@@ -338,7 +338,7 @@ export const ReadinessChecklist: React.FC<ReadinessChecklistProps> = ({
       )}
 
       <Button
-        title="START EXAM ➔"
+        title="Start examination"
         onPress={onProceed}
         disabled={!allPassed || isDiagnosing}
         loading={loading}

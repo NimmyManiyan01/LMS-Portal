@@ -226,7 +226,7 @@ export const ExamDetailsScreen: React.FC<ExamDetailsScreenProps> = ({
             </TouchableOpacity>
 
             <Button
-              title="CONTINUE ➔"
+              title="Continue"
               onPress={onProceedReadiness}
               disabled={!accepted}
               style={tw`mt-2 mb-6`}

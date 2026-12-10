@@ -92,7 +92,7 @@ export const SubmitConfirmModal: React.FC<SubmitConfirmModalProps> = ({
               style={tw`flex-1 mr-2`}
             />
             <Button
-              title="SUBMIT EXAM"
+              title="Submit examination"
               onPress={onConfirm}
               loading={loading}
               disabled={loading}
