@@ -129,7 +129,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
         {/* Light Glassmorphism Card */}
         <Animated.View
           style={[
-            tw`bg-white rounded-2xl p-5 border border-slate-200 shadow-lg`,
+            tw`bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm`,
             {
               opacity: cardOpacity,
               transform: [{ translateY: cardTranslateY }],
