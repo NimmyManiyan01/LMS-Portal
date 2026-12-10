@@ -146,7 +146,7 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
         {/* Form Card */}
         <Animated.View
           style={[
-            tw`bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm`,
+            tw`bg-white rounded-xl p-5 border border-slate-200/80 shadow-sm`,
             {
               opacity: cardOpacity,
               transform: [{ translateY: cardTranslateY }],
