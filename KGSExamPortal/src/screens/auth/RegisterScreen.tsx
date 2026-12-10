@@ -275,11 +275,11 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
             onPress={handleRegister}
             loading={loading}
             disabled={!isFormValid || loading}
-            style={tw`mt-4`}
+            style={tw`mt-3`}
           />
         </Animated.View>
 
-        <View style={tw`flex-row justify-center items-center mt-4`}>
+        <View style={tw`flex-row justify-center items-center mt-2`}>
           <Text style={tw`text-sm text-slate-500 mr-1.5`}>Already registered?</Text>
           <TouchableOpacity onPress={onNavigateLogin} activeOpacity={1} style={tw`py-3 px-2`}>
             <Text style={tw`text-sm font-extrabold text-blue-600`}>Sign In Here</Text>

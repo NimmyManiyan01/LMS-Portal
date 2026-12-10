@@ -186,7 +186,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
         </Animated.View>
 
         {/* Bottom Navigation & Security Badge */}
-        <Animated.View style={[tw`items-center mt-7`, { opacity: badgeOpacity }]}>
+        <Animated.View style={[tw`items-center mt-4`, { opacity: badgeOpacity }]}>
           <View style={tw`flex-row items-center mb-1`}>
             <Text style={tw`text-sm text-slate-500 mr-1`}>New candidate?</Text>
             <TouchableOpacity onPress={onNavigateRegister} activeOpacity={1} style={tw`py-3 px-2`}>
