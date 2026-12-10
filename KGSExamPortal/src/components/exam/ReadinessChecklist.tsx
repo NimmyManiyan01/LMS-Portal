@@ -237,9 +237,9 @@ export const ReadinessChecklist: React.FC<ReadinessChecklistProps> = ({
         },
       ]}
     >
-      <View style={tw`flex-row justify-between items-start mb-3`}>
-        <View style={tw`flex-1 mr-2`}>
-          <Text style={tw`text-lg font-semibold text-slate-900 mb-0.5`}>
+      <View style={tw`flex-row justify-between items-center mb-3`}>
+        <View style={tw`flex-1 shrink mr-2`}>
+          <Text style={tw`text-base font-semibold text-slate-900 mb-0.5`} numberOfLines={1}>
             Device verification
           </Text>
           <Text style={tw`text-xs text-slate-500 leading-4`}>
@@ -249,11 +249,11 @@ export const ReadinessChecklist: React.FC<ReadinessChecklistProps> = ({
 
         {!isDiagnosing ? (
           <TouchableOpacity
-            style={tw`bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-md`}
+            style={tw`bg-blue-50 border border-blue-200/80 px-2 py-1 rounded-lg shrink-0`}
             onPress={runDiagnostics}
             activeOpacity={0.8}
           >
-            <Text style={tw`text-xs font-extrabold text-blue-600`}>🔄 Test Again</Text>
+            <Text style={tw`text-xs font-semibold text-blue-600`}>Retest</Text>
           </TouchableOpacity>
         ) : null}
       </View>
