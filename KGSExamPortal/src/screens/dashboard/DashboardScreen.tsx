@@ -176,10 +176,10 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       <Text style={tw`text-lg font-semibold text-slate-900 mx-4.5 mt-5 mb-2.5 tracking-wide`}>My Examinations</Text>
 
       {loading ? (
-        <View style={tw`flex-1 justify-center items-center p-6`}>
-          <ActivityIndicator size="large" color="#2563EB" />
-          <Text style={tw`text-slate-500 text-xs mt-3`}>Fetching assigned assessment papers...</Text>
-        </View>
+        <Animated.View style={[tw`flex-1 justify-center items-center p-6`, { opacity: listOpacity }]}>
+          <ActivityIndicator size="small" color="#1D4ED8" />
+          <Text style={tw`text-xs text-slate-500 font-medium mt-3`}>Getting your examinations ready…</Text>
+        </Animated.View>
       ) : error ? (
         <View style={tw`flex-1 justify-center items-center p-6`}>
           <Text style={tw`text-red-600 text-sm text-center mb-3.5`}>{error}</Text>
