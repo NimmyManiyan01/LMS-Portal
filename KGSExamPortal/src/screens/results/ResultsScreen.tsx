@@ -63,7 +63,7 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({ onBack }) => {
               const isReleased = item.releaseStatus === 'RELEASED' && item.marksScored !== null;
               return (
                 <Card style={tw`p-4.5 mb-3 rounded-2xl`}>
-                  <Text style={tw`text-base font-extrabold text-slate-900 mb-1`}>{item.examName}</Text>
+                  <Text style={tw`text-base font-semibold text-slate-900 mb-1`}>{item.examName}</Text>
                   <View style={tw`self-start bg-blue-50 border border-blue-200 px-2 py-0.5 rounded mb-1.5`}>
                     <Text style={tw`text-xs font-bold text-blue-600`}>Submitted</Text>
                   </View>
@@ -73,11 +73,11 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({ onBack }) => {
 
                   {isReleased ? (
                     <View style={tw`bg-green-50 border border-green-300 rounded-xl p-3 flex-row items-center justify-between`}>
-                      <Text style={tw`text-sm font-extrabold text-green-700`}>
+                      <Text style={tw`text-sm font-bold text-green-700`}>
                         Marks: {item.marksScored} / {item.maximumMarks ?? 'N/A'}
                       </Text>
                       <TouchableOpacity style={tw`bg-green-600 px-3 py-1.5 rounded-lg`} activeOpacity={0.8}>
-                        <Text style={tw`text-white text-xs font-extrabold`}>VIEW DETAILS</Text>
+                        <Text style={tw`text-white text-xs font-bold`}>View details</Text>
                       </TouchableOpacity>
                     </View>
                   ) : (
@@ -86,7 +86,7 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({ onBack }) => {
                         Results Pending
                       </Text>
                       <TouchableOpacity style={tw`bg-amber-600 px-3 py-1.5 rounded-lg`} activeOpacity={0.8}>
-                        <Text style={tw`text-white text-xs font-extrabold`}>VIEW STATUS</Text>
+                        <Text style={tw`text-white text-xs font-bold`}>View status</Text>
                       </TouchableOpacity>
                     </View>
                   )}

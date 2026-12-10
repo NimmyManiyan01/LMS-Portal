@@ -47,44 +47,44 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onBack }) => {
               {student?.fullName ? student.fullName.charAt(0).toUpperCase() : 'S'}
             </Text>
           </Animated.View>
-          <Text style={tw`text-xl font-extrabold text-slate-900`}>{student?.fullName}</Text>
-          <Text style={tw`text-xs text-blue-600 font-extrabold mt-1.5 bg-blue-50 px-3 py-1 rounded-md border border-blue-200`}>
+          <Text style={tw`text-xl font-semibold text-slate-900`}>{student?.fullName}</Text>
+          <Text style={tw`text-xs text-blue-600 font-semibold mt-1.5 bg-blue-50 px-3 py-1 rounded-md border border-blue-200`}>
             {student?.studentId}
           </Text>
         </Card>
 
         <Animated.View style={[tw`w-full`, { opacity: cardOpacity }]}>
           <Card style={tw`p-4.5 rounded-2xl mb-3`}>
-            <Text style={tw`text-base font-extrabold text-slate-900 mb-3.5`}>Account Details</Text>
+            <Text style={tw`text-base font-semibold text-slate-900 mb-3.5`}>Account Details</Text>
 
             <View style={tw`py-2.5 border-b border-slate-100`}>
               <Text style={tw`text-xs text-slate-500 font-semibold mb-0.5`}>Email Address</Text>
-              <Text style={tw`text-sm font-bold text-slate-800`}>{student?.email}</Text>
+              <Text style={tw`text-sm font-semibold text-slate-800`}>{student?.email}</Text>
             </View>
 
             <View style={tw`py-2.5 border-b border-slate-100`}>
               <Text style={tw`text-xs text-slate-500 font-semibold mb-0.5`}>Phone Number</Text>
-              <Text style={tw`text-sm font-bold text-slate-800`}>{student?.phone || 'Not provided'}</Text>
+              <Text style={tw`text-sm font-semibold text-slate-800`}>{student?.phone || 'Not provided'}</Text>
             </View>
 
             <View style={tw`py-2.5 border-b border-slate-100`}>
               <Text style={tw`text-xs text-slate-500 font-semibold mb-0.5`}>College / Institution</Text>
-              <Text style={tw`text-sm font-bold text-slate-800`}>{student?.college || 'Independent'}</Text>
+              <Text style={tw`text-sm font-semibold text-slate-800`}>{student?.college || 'Independent'}</Text>
             </View>
 
             <View style={tw`py-2.5 border-b border-slate-100`}>
               <Text style={tw`text-xs text-slate-500 font-semibold mb-0.5`}>Branch / Department</Text>
-              <Text style={tw`text-sm font-bold text-slate-800`}>{student?.branch || 'Unspecified'}</Text>
+              <Text style={tw`text-sm font-semibold text-slate-800`}>{student?.branch || 'Unspecified'}</Text>
             </View>
 
             <View style={tw`py-2.5 border-b border-slate-100`}>
               <Text style={tw`text-xs text-slate-500 font-semibold mb-0.5`}>Graduation Year</Text>
-              <Text style={tw`text-sm font-bold text-slate-800`}>{student?.passOutYear || 'N/A'}</Text>
+              <Text style={tw`text-sm font-semibold text-slate-800`}>{student?.passOutYear || 'N/A'}</Text>
             </View>
 
             <View style={tw`py-2.5`}>
               <Text style={tw`text-xs text-slate-500 font-semibold mb-0.5`}>Account Status</Text>
-              <Text style={tw`text-sm font-bold text-green-600`}>
+              <Text style={tw`text-sm font-semibold text-green-600`}>
                 {student?.accountStatus || 'ACTIVE'}
               </Text>
             </View>

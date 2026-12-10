@@ -72,7 +72,7 @@ export const SubmissionConfirmationScreen: React.FC<
         </Animated.View>
 
         {/* Thank You! Heading */}
-        <Text style={tw`text-3xl font-extrabold text-slate-900 text-center mb-3`}>
+        <Text style={tw`text-3xl font-semibold text-slate-900 text-center mb-3`}>
           Thank You!
         </Text>
 
@@ -84,7 +84,7 @@ export const SubmissionConfirmationScreen: React.FC<
         {/* Action Button */}
         <Animated.View style={[tw`w-full px-2`, { opacity: cardOpacity }]}>
           <Button
-            title="NEXT ➔"
+            title="Next ➔"
             onPress={handleNext}
             style={tw`w-full`}
           />
