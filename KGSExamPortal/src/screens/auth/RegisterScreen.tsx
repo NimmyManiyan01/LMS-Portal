@@ -133,8 +133,8 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
             },
           ]}
         >
-          <View style={tw`w-14 h-14 rounded-full bg-white items-center justify-center mb-2.5 border-2 border-blue-600 shadow-md`}>
-            <Text style={tw`text-2xl`}>📝</Text>
+          <View style={tw`w-14 h-14 rounded-2xl bg-blue-600 items-center justify-center mb-2.5 shadow-md shadow-blue-500/30`}>
+            <Text style={tw`text-2xl font-black text-white italic`}>K</Text>
           </View>
           <Text style={tw`text-xl font-extrabold text-slate-900 tracking-wider`}>CANDIDATE REGISTRATION</Text>
           <View style={tw`w-10 h-1 bg-blue-600 rounded my-1.5`} />

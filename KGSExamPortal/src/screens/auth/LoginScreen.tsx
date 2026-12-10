@@ -118,8 +118,8 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
             },
           ]}
         >
-          <View style={tw`w-16 h-16 rounded-full bg-white items-center justify-center mb-3 border-2 border-blue-600 shadow-md`}>
-            <Text style={tw`text-3xl`}>🎓</Text>
+          <View style={tw`w-16 h-16 rounded-2xl bg-blue-600 items-center justify-center mb-3 shadow-lg shadow-blue-500/30`}>
+            <Text style={tw`text-3xl font-black text-white italic`}>K</Text>
           </View>
           <Text style={tw`text-2xl font-extrabold text-slate-900 tracking-wider`}>KGS EXAM PORTAL</Text>
           <View style={tw`w-12 h-1 bg-blue-600 rounded my-2`} />

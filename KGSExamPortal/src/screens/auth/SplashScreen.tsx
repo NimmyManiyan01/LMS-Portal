@@ -168,14 +168,14 @@ export const SplashScreen: React.FC = () => {
         {/* Central Cap Badge */}
         <Animated.View
           style={[
-            tw`w-22.5 h-22.5 rounded-full bg-white items-center justify-center mb-5 border-2 border-blue-600 shadow-lg`,
+            tw`w-20 h-20 rounded-3xl bg-blue-600 items-center justify-center mb-5 shadow-xl shadow-blue-500/40`,
             {
               opacity: logoOpacity,
               transform: [{ scale: logoScale }],
             },
           ]}
         >
-          <Text style={tw`text-4xl`}>🎓</Text>
+          <Text style={tw`text-4xl font-black text-white italic`}>K</Text>
         </Animated.View>
 
         {/* Animated App Title */}
