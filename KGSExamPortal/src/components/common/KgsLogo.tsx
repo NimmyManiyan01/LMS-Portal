@@ -7,8 +7,8 @@ interface KgsLogoProps {
 }
 
 export const KgsLogo: React.FC<KgsLogoProps> = ({ size = 'md' }) => {
-  const height = size === 'lg' ? 72 : size === 'sm' ? 40 : 56;
-  const width = size === 'lg' ? 200 : size === 'sm' ? 120 : 160;
+  const height = size === 'lg' ? 58 : size === 'sm' ? 40 : 52;
+  const width = size === 'lg' ? 170 : size === 'sm' ? 120 : 150;
 
   return (
     <View
