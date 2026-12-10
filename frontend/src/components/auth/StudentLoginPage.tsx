@@ -400,11 +400,8 @@ export function StudentLoginPage({
             >
               <div>
                 <h2 className="m-0 text-2xl font-bold tracking-tight text-[#0F1B4C]">
-                  Portal Login
+                  Sign In
                 </h2>
-                <p className="mt-1.5 text-sm text-slate-600">
-                  Enter your email address to receive a verification code.
-                </p>
               </div>
 
               {error && (
