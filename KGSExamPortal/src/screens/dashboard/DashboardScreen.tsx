@@ -137,9 +137,9 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
         <View style={tw`flex-1 mr-3`}>
           <Text style={tw`text-xs text-slate-500`}>Welcome back,</Text>
           <Text style={tw`text-lg font-semibold text-slate-900 tracking-tight`} numberOfLines={1}>{student?.fullName || 'Candidate'}</Text>
-          <View style={tw`bg-blue-50 px-2 py-0.5 rounded border border-blue-200 self-start mt-0.5`}>
-            <Text style={tw`text-[10px] text-blue-600 font-semibold`}>{student?.studentId || 'KGS-STUDENT'}</Text>
-          </View>
+          <Text style={tw`text-xs text-slate-500 font-medium mt-0.5`}>
+            ID: <Text style={tw`text-slate-700 font-semibold`}>{student?.studentId || 'KGS-STUDENT'}</Text>
+          </Text>
         </View>
 
         {/* Quick Navigation Action Buttons & Logo */}
