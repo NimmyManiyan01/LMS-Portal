@@ -105,6 +105,13 @@ export const ExamPlayerScreen: React.FC<ExamPlayerScreenProps> = ({
     }
   };
 
+  let answeredCount = 0;
+  questions.forEach((q) => {
+    if (answers.get(q.id)?.selectedOptionId) {
+      answeredCount++;
+    }
+  });
+
   return (
     <View style={tw`flex-1 bg-slate-50`}>
       {/* Top Countdown Timer Header */}
@@ -146,8 +153,8 @@ export const ExamPlayerScreen: React.FC<ExamPlayerScreenProps> = ({
           style={tw`bg-slate-100 border border-slate-300 px-3.5 py-2.5 rounded-xl`}
           onPress={() => setPaletteVisible(true)}
         >
-          <Text style={tw`text-slate-800 text-xs font-bold`}>
-            📋 Grid ({currentQuestionIndex + 1}/{questions.length})
+          <Text style={tw`text-slate-800 text-xs font-semibold`}>
+            Grid ({answeredCount}/{questions.length})
           </Text>
         </TouchableOpacity>
 

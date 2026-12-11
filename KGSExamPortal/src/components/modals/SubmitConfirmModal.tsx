@@ -29,12 +29,13 @@ export const SubmitConfirmModal: React.FC<SubmitConfirmModalProps> = ({
 
   questions.forEach((q) => {
     const ans = answers.get(q.id);
-    if (ans?.isMarkedForReview) {
-      marked++;
-    } else if (ans?.selectedOptionId) {
+    if (ans?.selectedOptionId) {
       answered++;
     } else {
       unanswered++;
+    }
+    if (ans?.isMarkedForReview) {
+      marked++;
     }
   });
 

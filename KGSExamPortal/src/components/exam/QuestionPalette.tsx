@@ -34,13 +34,19 @@ export const QuestionPalette: React.FC<QuestionPaletteProps> = ({
 
   questions.forEach((q) => {
     const ans = answers.get(q.id);
-    if (ans?.isMarkedForReview) {
-      markedCount++;
-    } else if (ans?.selectedOptionId) {
+    const hasAnswer = !!ans?.selectedOptionId;
+    const isMarked = !!ans?.isMarkedForReview;
+
+    if (hasAnswer) {
       answeredCount++;
-    } else if (ans?.visited) {
+    }
+    if (isMarked) {
+      markedCount++;
+    }
+    if (!hasAnswer && ans?.visited) {
       unansweredCount++;
-    } else {
+    }
+    if (!hasAnswer && !ans?.visited) {
       unvisitedCount++;
     }
   });
