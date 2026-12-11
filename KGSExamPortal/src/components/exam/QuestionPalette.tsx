@@ -54,15 +54,17 @@ export const QuestionPalette: React.FC<QuestionPaletteProps> = ({
   const getQuestionClasses = (qId: string, index: number) => {
     const isCurrent = index === currentIndex;
     const ans = answers.get(qId);
+    const hasAnswer = !!ans?.selectedOptionId;
+    const isMarked = !!ans?.isMarkedForReview;
 
     let containerClass = 'bg-slate-50 border-slate-300';
     let textClass = 'text-slate-600';
 
-    if (ans?.isMarkedForReview) {
+    if (isMarked) {
       containerClass = 'bg-purple-600 border-purple-700'; // Marked - Purple
       textClass = 'text-white';
-    } else if (ans?.selectedOptionId) {
-      containerClass = 'bg-green-600 border-green-700'; // Answered - Green
+    } else if (hasAnswer) {
+      containerClass = 'bg-emerald-600 border-emerald-700'; // Answered - Emerald Green
       textClass = 'text-white';
     } else if (ans?.visited) {
       containerClass = 'bg-amber-600 border-amber-700'; // Visited Unanswered - Amber
