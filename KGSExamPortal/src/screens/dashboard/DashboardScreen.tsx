@@ -216,7 +216,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                   {/* Card Header */}
                   <View style={tw`flex-row justify-between items-start mb-3.5`}>
                     <View style={tw`flex-1 mr-2.5`}>
-                      <Text style={tw`text-base font-semibold text-slate-900 mb-0.5`}>{item.title}</Text>
+                      <Text style={tw`text-base font-semibold text-slate-900 mb-0.5 leading-snug`} numberOfLines={2}>{item.title}</Text>
                       <Text style={tw`text-xs text-slate-500 font-semibold`}>Code: {item.code}</Text>
                     </View>
                     <View style={badge.style}>
