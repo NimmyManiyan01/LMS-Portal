@@ -186,7 +186,6 @@ export const ExamProvider: React.FC<{ children: React.ReactNode }> = ({ children
     } finally {
       setIsSaving(false);
     }
-    }
   };
 
   const selectOption = async (questionId: string, optionId: string) => {
