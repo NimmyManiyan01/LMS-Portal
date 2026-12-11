@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
+import { AppState } from 'react-native';
 import { Attempt, Question, Answer } from '../types';
 import * as attemptApi from '../api/attemptApi';
 import * as integrityApi from '../api/integrityApi';
@@ -60,6 +61,8 @@ export const ExamProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const answerVersions = useRef<Map<string, number>>(new Map());
   const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const deadlineTimeRef = useRef<number>(0);
+  const serverOffsetRef = useRef<number>(0);
 
   const resetExamState = () => {
     setAttempt(null);
@@ -71,12 +74,32 @@ export const ExamProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setSyncError(false);
     setIsSubmitted(false);
     setWarningMessage(null);
+    deadlineTimeRef.current = 0;
+    serverOffsetRef.current = 0;
     answerVersions.current.clear();
     if (timerRef.current) {
       clearInterval(timerRef.current);
       timerRef.current = null;
     }
   };
+
+  // Re-sync server-authoritative timer immediately when app returns to foreground
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', (nextAppState) => {
+      if (nextAppState === 'active' && deadlineTimeRef.current > 0 && !isSubmitted) {
+        const liveServerTime = Date.now() + serverOffsetRef.current;
+        const exactRemaining = Math.max(0, Math.floor((deadlineTimeRef.current - liveServerTime) / 1000));
+        setRemainingSeconds(exactRemaining);
+        if (exactRemaining <= 0) {
+          submitExam(false);
+        }
+      }
+    });
+
+    return () => {
+      subscription.remove();
+    };
+  }, [isSubmitted]);
 
   const loadAttemptQuestions = async (attemptId: string) => {
     resetExamState();
@@ -110,27 +133,35 @@ export const ExamProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
     setAnswers(ansMap);
 
-    // Calculate remaining time against server deadline
-    const now = new Date(qData.serverTime || Date.now()).getTime();
-    const expiry = new Date(att.deadline).getTime();
-    const diff = Math.max(0, Math.floor((expiry - now) / 1000));
-    setRemainingSeconds(diff);
+    // Calculate server-authoritative offset and exact deadline timestamp
+    const sTime = new Date(qData.serverTime || Date.now()).getTime();
+    const offset = sTime - Date.now();
+    const deadlineTs = new Date(att.deadline).getTime();
+
+    serverOffsetRef.current = offset;
+    deadlineTimeRef.current = deadlineTs;
+
+    const currentServerTime = Date.now() + offset;
+    const initialDiff = Math.max(0, Math.floor((deadlineTs - currentServerTime) / 1000));
+    setRemainingSeconds(initialDiff);
 
     if (att.status === 'SUBMITTED' || att.status === 'AUTO_SUBMITTED') {
       setIsSubmitted(true);
     } else {
-      // Start countdown timer
+      // Start drift-proof server-authoritative countdown timer
       if (timerRef.current) clearInterval(timerRef.current);
       timerRef.current = setInterval(() => {
-        setRemainingSeconds((prev) => {
-          if (prev <= 1) {
-            if (timerRef.current) clearInterval(timerRef.current);
-            // Auto submit on 00:00
-            submitExam(false);
-            return 0;
+        const liveServerTime = Date.now() + serverOffsetRef.current;
+        const exactRemaining = Math.max(0, Math.floor((deadlineTimeRef.current - liveServerTime) / 1000));
+        setRemainingSeconds(exactRemaining);
+
+        if (exactRemaining <= 0) {
+          if (timerRef.current) {
+            clearInterval(timerRef.current);
+            timerRef.current = null;
           }
-          return prev - 1;
-        });
+          submitExam(false);
+        }
       }, 1000);
     }
 
