@@ -51,6 +51,7 @@ export const ReadinessScreen: React.FC<ReadinessScreenProps> = ({
           </View>
         ) : null}
         <ReadinessChecklist
+          exam={exam}
           cameraRequired={true}
           onProceed={handleLaunch}
           loading={starting}

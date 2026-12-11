@@ -15,6 +15,7 @@ import { Exam } from '../../types';
 import * as examApi from '../../api/examApi';
 import { useAuth } from '../../context/AuthContext';
 import { KgsLogo } from '../../components/common/KgsLogo';
+import { formatLocalDateTime } from '../../components/exam/ReadinessChecklist';
 
 const MarksIcon = () => (
   <View style={tw`w-4 h-4 flex-row items-end justify-between px-0.5`}>
@@ -227,8 +228,8 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                   {item.scheduledAt && (
                     <View style={tw`mb-3 bg-blue-50/60 px-3 py-2 rounded-xl border border-blue-100`}>
                       <Text style={tw`text-[11px] text-blue-900 font-medium`}>
-                        🗓 Availability: {new Date(item.scheduledAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}
-                        {item.closesAt ? ` until ${new Date(item.closesAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}` : ''}
+                        🗓 Availability: {formatLocalDateTime(item.scheduledAt)}
+                        {item.closesAt ? ` until ${formatLocalDateTime(item.closesAt)}` : ''}
                       </Text>
                     </View>
                   )}

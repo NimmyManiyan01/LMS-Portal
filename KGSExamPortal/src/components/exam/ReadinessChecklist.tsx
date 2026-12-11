@@ -12,8 +12,30 @@ import {
 import tw from 'twrnc';
 import { Button } from '../common/Button';
 import { apiRequest } from '../../api/client';
+import { Exam } from '../../types';
+
+export const formatLocalDateTime = (dateInput?: string | Date | null): string => {
+  if (!dateInput) return '';
+  const date = typeof dateInput === 'string' ? new Date(dateInput) : dateInput;
+  if (isNaN(date.getTime())) return '';
+
+  try {
+    return new Intl.DateTimeFormat('en-IN', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true,
+      timeZoneName: 'short',
+    }).format(date);
+  } catch {
+    return date.toLocaleString();
+  }
+};
 
 interface ReadinessChecklistProps {
+  exam?: Exam;
   cameraRequired?: boolean;
   audioRequired?: boolean;
   onProceed: () => void;
@@ -34,6 +56,7 @@ const RefreshIcon = () => (
 );
 
 export const ReadinessChecklist: React.FC<ReadinessChecklistProps> = ({
+  exam,
   cameraRequired = true,
   audioRequired = false,
   onProceed,
@@ -43,6 +66,10 @@ export const ReadinessChecklist: React.FC<ReadinessChecklistProps> = ({
   const slideAnim = useRef(new Animated.Value(20)).current;
 
   const [isDiagnosing, setIsDiagnosing] = useState<boolean>(true);
+  const [serverOffset, setServerOffset] = useState<number>(0);
+  const [isAccessWindowOpen, setIsAccessWindowOpen] = useState<boolean>(true);
+  const [countdownText, setCountdownText] = useState<string | null>(null);
+
   const [checkList, setCheckList] = useState<CheckItem[]>([
     { id: 'cam', label: 'Camera Permission', status: 'PENDING' },
     { id: 'mic', label: 'Microphone Permission', status: 'PENDING' },
@@ -68,6 +95,61 @@ export const ReadinessChecklist: React.FC<ReadinessChecklistProps> = ({
       }),
     ]).start();
   }, []);
+
+  // Fetch live server time to use as source of truth
+  useEffect(() => {
+    const syncServerTime = async () => {
+      try {
+        const startTs = Date.now();
+        const res = await apiRequest<any>('/health');
+        const endTs = Date.now();
+        const latency = Math.round((endTs - startTs) / 2);
+
+        if (res.data?.serverTime) {
+          const sTime = new Date(res.data.serverTime).getTime() + latency;
+          setServerOffset(sTime - Date.now());
+        }
+      } catch {
+        // Fallback offset 0
+      }
+    };
+    syncServerTime();
+  }, []);
+
+  // Live Server Time & Access Window Countdown Timer
+  useEffect(() => {
+    const scheduledTime = exam?.scheduledAt ? new Date(exam.scheduledAt).getTime() : 0;
+
+    const tick = () => {
+      const currentServerTime = Date.now() + serverOffset;
+
+      if (!scheduledTime || currentServerTime >= scheduledTime) {
+        setIsAccessWindowOpen(true);
+        setCountdownText(null);
+      } else {
+        setIsAccessWindowOpen(false);
+        const diffMs = scheduledTime - currentServerTime;
+        const totalSecs = Math.max(0, Math.floor(diffMs / 1000));
+        const hours = Math.floor(totalSecs / 3600);
+        const mins = Math.floor((totalSecs % 3600) / 60);
+        const secs = totalSecs % 60;
+
+        if (hours > 0) {
+          setCountdownText(
+            `${String(hours).padStart(2, '0')}h ${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}s`
+          );
+        } else {
+          setCountdownText(
+            `${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}s`
+          );
+        }
+      }
+    };
+
+    tick();
+    const interval = setInterval(tick, 1000);
+    return () => clearInterval(interval);
+  }, [exam?.scheduledAt, serverOffset]);
 
   // Request Android Runtime Camera Permission
   const requestCameraPermission = async (): Promise<boolean> => {
@@ -241,6 +323,25 @@ export const ReadinessChecklist: React.FC<ReadinessChecklistProps> = ({
         },
       ]}
     >
+      {/* Blue Informational Banner for Upcoming Examinations */}
+      {!isAccessWindowOpen && exam?.scheduledAt ? (
+        <View style={tw`bg-blue-50 border border-blue-200/80 rounded-xl p-3.5 mb-3.5`}>
+          <View style={tw`flex-row items-center justify-center mb-1`}>
+            <Text style={tw`text-blue-800 text-xs font-bold text-center mr-1`}>
+              ℹ️ Upcoming Examination
+            </Text>
+          </View>
+          <Text style={tw`text-blue-700 text-xs text-center leading-relaxed font-medium`}>
+            Scheduled Start: {formatLocalDateTime(exam.scheduledAt)}
+          </Text>
+          {countdownText ? (
+            <Text style={tw`text-blue-600 text-xs font-bold text-center mt-1.5`}>
+              Access window opens in {countdownText}
+            </Text>
+          ) : null}
+        </View>
+      ) : null}
+
       <View style={tw`flex-row justify-between items-center mb-3`}>
         <View style={tw`flex-1 shrink mr-2`}>
           <Text style={tw`text-base font-semibold text-slate-900 mb-0.5`} numberOfLines={1}>
@@ -343,9 +444,9 @@ export const ReadinessChecklist: React.FC<ReadinessChecklistProps> = ({
       )}
 
       <Button
-        title="Start examination"
+        title={!isAccessWindowOpen ? `Access opens in ${countdownText || '...'}` : "Start examination"}
         onPress={onProceed}
-        disabled={!allPassed || isDiagnosing}
+        disabled={!allPassed || isDiagnosing || !isAccessWindowOpen}
         loading={loading}
         style={tw`mt-1`}
       />
