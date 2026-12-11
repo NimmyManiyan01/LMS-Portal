@@ -122,11 +122,18 @@ const health = (_req, res) => {
   res.status(database ? 200 : 503).json({
     ok: database,
     service: "kgs-exam-portal-api",
+    serverTime: new Date().toISOString(),
+    latestVersionCode: 2,
+    latestVersionName: "2.0",
+    minRequiredVersionCode: 1,
+    updateUrl: "https://play.google.com/store/apps/details?id=com.kgsexamportal",
+    releaseNotes: "Full UI/UX design system upgrade, live server-authoritative timer, and enhanced proctoring controls.",
     checks: { database: database ? "up" : "down" },
   });
 };
 app.get("/api/health", health);
 app.get("/health", health);
+app.get("/api/app-version", health);
 app.use(
   "/api/auth",
   createRateLimiter({

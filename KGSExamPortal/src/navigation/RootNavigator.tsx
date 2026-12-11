@@ -16,6 +16,8 @@ import { ReadinessScreen } from '../screens/exam/ReadinessScreen';
 import { ExamPlayerScreen } from '../screens/exam/ExamPlayerScreen';
 import { SubmissionConfirmationScreen } from '../screens/exam/SubmissionConfirmationScreen';
 import { ResultsScreen } from '../screens/results/ResultsScreen';
+import { UpdateModal } from '../components/modals/UpdateModal';
+import { apiRequest } from '../api/client';
 import { Exam } from '../types';
 
 const Stack = createNativeStackNavigator();
@@ -24,7 +26,34 @@ export const RootNavigator: React.FC = () => {
   const { isLoading, isAuthenticated } = useAuth();
   const [currentScreen, setCurrentScreen] = useState<string>('LOGIN');
   const [selectedExam, setSelectedExam] = useState<Exam | null>(null);
+  const [updateInfo, setUpdateInfo] = useState<{
+    visible: boolean;
+    latestVersionName: string;
+    updateUrl?: string;
+    releaseNotes?: string;
+  }>({ visible: false, latestVersionName: '2.0' });
+
   const fadeAnim = useRef(new Animated.Value(0)).current;
+  const currentVersionCode = 1; // Installed build version (v1.0)
+
+  useEffect(() => {
+    const checkAppVersion = async () => {
+      try {
+        const res = await apiRequest<any>('/health');
+        if (res.data?.latestVersionCode && res.data.latestVersionCode > currentVersionCode) {
+          setUpdateInfo({
+            visible: true,
+            latestVersionName: res.data.latestVersionName || '2.0',
+            updateUrl: res.data.updateUrl,
+            releaseNotes: res.data.releaseNotes,
+          });
+        }
+      } catch {
+        // Fallback
+      }
+    };
+    checkAppVersion();
+  }, []);
 
   useEffect(() => {
     if (!isLoading) {
@@ -136,6 +165,15 @@ export const RootNavigator: React.FC = () => {
             })()
           )}
         </Animated.View>
+
+        {/* Update Available Modal */}
+        <UpdateModal
+          visible={updateInfo.visible}
+          latestVersionName={updateInfo.latestVersionName}
+          updateUrl={updateInfo.updateUrl}
+          releaseNotes={updateInfo.releaseNotes}
+          onDismiss={() => setUpdateInfo((prev) => ({ ...prev, visible: false }))}
+        />
       </SafeAreaView>
     </NavigationContainer>
   );
