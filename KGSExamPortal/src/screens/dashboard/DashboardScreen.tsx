@@ -212,9 +212,9 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               const isResume = (item as any).status === 'IN_PROGRESS';
 
               return (
-                <View style={tw`bg-white rounded-xl p-4 mb-3 border border-slate-200/80 shadow-sm`}>
+                <View style={tw`bg-white rounded-xl p-4 mb-2.5 border border-slate-200/80 shadow-sm`}>
                   {/* Card Header */}
-                  <View style={tw`flex-row justify-between items-start mb-3.5`}>
+                  <View style={tw`flex-row justify-between items-start mb-2.5`}>
                     <View style={tw`flex-1 mr-2.5`}>
                       <Text style={tw`text-base font-semibold text-slate-900 mb-0.5 leading-snug`} numberOfLines={2}>{item.title}</Text>
                       <Text style={tw`text-xs text-slate-500 font-semibold`}>Code: {item.code}</Text>
@@ -226,7 +226,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
 
                   {/* Schedule Info */}
                   {item.scheduledAt && (
-                    <View style={tw`mb-3 bg-blue-50/60 px-3 py-2 rounded-xl border border-blue-100`}>
+                    <View style={tw`mb-2.5 bg-blue-50/60 px-3 py-1.5 rounded-xl border border-blue-100`}>
                       <Text style={tw`text-[11px] text-blue-900 font-medium`}>
                         🗓 Availability: {formatLocalDateTime(item.scheduledAt)}
                         {item.closesAt ? ` until ${formatLocalDateTime(item.closesAt)}` : ''}
@@ -235,7 +235,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                   )}
 
                   {/* Meta Stats Row */}
-                  <View style={tw`flex-row justify-around items-center bg-slate-50 rounded-xl py-2.5 px-1.5 mb-4 border border-slate-200`}>
+                  <View style={tw`flex-row justify-around items-center bg-slate-50 rounded-xl py-2 px-1.5 mb-3 border border-slate-200/80`}>
                     <View style={tw`items-center flex-1`}>
                       <Text style={tw`text-xs text-slate-500 font-semibold`}>Exam duration</Text>
                       <Text style={tw`text-xs font-semibold text-slate-900 mt-0.5`}>{item.durationMinutes} Mins</Text>
