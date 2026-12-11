@@ -137,20 +137,27 @@ export const ExamPlayerScreen: React.FC<ExamPlayerScreenProps> = ({
       />
 
       {/* Bottom Floating Navigation Toolbar */}
-      <View style={tw`h-15 bg-white border-t border-slate-200 flex-row items-center justify-between px-3 shadow-md`}>
+      <View style={tw`h-15 bg-white border-t border-slate-200 flex-row items-center justify-between px-3.5 shadow-md`}>
         <TouchableOpacity
           style={[
-            tw`bg-blue-600 px-4 py-2.5 rounded-xl`,
-            currentQuestionIndex === 0 ? tw`bg-slate-300` : null,
+            tw`bg-white border border-slate-300 px-4 py-2.5 rounded-xl`,
+            currentQuestionIndex === 0 ? tw`bg-slate-100 border-slate-200 opacity-60` : null,
           ]}
           onPress={handlePrev}
           disabled={currentQuestionIndex === 0}
         >
-          <Text style={tw`text-white text-sm font-bold`}>← Prev</Text>
+          <Text
+            style={[
+              tw`text-slate-700 text-xs font-semibold`,
+              currentQuestionIndex === 0 ? tw`text-slate-400` : null,
+            ]}
+          >
+            ← Prev
+          </Text>
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={tw`bg-slate-100 border border-slate-300 px-3.5 py-2.5 rounded-xl`}
+          style={tw`bg-slate-100 border border-slate-200 px-3.5 py-2.5 rounded-xl`}
           onPress={() => setPaletteVisible(true)}
         >
           <Text style={tw`text-slate-800 text-xs font-semibold`}>
@@ -160,7 +167,7 @@ export const ExamPlayerScreen: React.FC<ExamPlayerScreenProps> = ({
 
         {currentQuestionIndex < questions.length - 1 ? (
           <TouchableOpacity style={tw`bg-blue-600 px-4 py-2.5 rounded-xl`} onPress={handleNext}>
-            <Text style={tw`text-white text-sm font-bold`}>Next →</Text>
+            <Text style={tw`text-white text-xs font-semibold`}>Next →</Text>
           </TouchableOpacity>
         ) : (
           <TouchableOpacity

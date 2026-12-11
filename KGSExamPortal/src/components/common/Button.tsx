@@ -36,17 +36,17 @@ export const Button: React.FC<ButtonProps> = ({
       case 'danger':
         return 'bg-red-600';
       case 'outline':
-        return 'bg-transparent border-2 border-blue-600';
+        return 'bg-white border border-slate-300';
       default:
         return 'bg-blue-600';
     }
   };
 
   const getTextClasses = () => {
-    if (disabled) return 'text-slate-600 font-semibold';
+    if (disabled) return 'text-slate-500 font-semibold';
     switch (variant) {
       case 'outline':
-        return 'text-blue-600';
+        return 'text-slate-700';
       default:
         return 'text-white';
     }
