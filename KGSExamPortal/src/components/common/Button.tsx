@@ -61,7 +61,7 @@ export const Button: React.FC<ButtonProps> = ({
   return (
     <TouchableOpacity
       style={[
-        tw`h-14 px-5 py-3 rounded-xl flex-row items-center justify-center my-1.5 ${getContainerClasses()}`,
+        tw`min-h-12 px-4 py-3 rounded-xl flex-row items-center justify-center ${getContainerClasses()}`,
         disabled && tw`opacity-70`,
         style,
       ]}
@@ -74,7 +74,7 @@ export const Button: React.FC<ButtonProps> = ({
       ) : (
         <Text
           style={[
-            tw`text-base font-bold tracking-wide text-center ${getTextClasses()}`,
+            tw`text-sm font-semibold tracking-wide text-center leading-snug ${getTextClasses()}`,
             textStyle,
           ]}
         >
