@@ -164,10 +164,10 @@ export const ExamPlayerScreen: React.FC<ExamPlayerScreenProps> = ({
           </TouchableOpacity>
         ) : (
           <TouchableOpacity
-            style={tw`bg-green-600 px-4 py-2.5 rounded-xl`}
+            style={tw`bg-emerald-600 px-4 py-2.5 rounded-xl`}
             onPress={handleOpenSubmitModal}
           >
-            <Text style={tw`text-white text-sm font-bold`}>Submit Exam</Text>
+            <Text style={tw`text-white text-sm font-semibold`}>Submit examination</Text>
           </TouchableOpacity>
         )}
       </View>

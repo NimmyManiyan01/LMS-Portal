@@ -86,7 +86,7 @@ export const SubmitConfirmModal: React.FC<SubmitConfirmModalProps> = ({
 
           <View style={tw`flex-row justify-between`}>
             <Button
-              title="CANCEL"
+              title="Cancel"
               onPress={onCancel}
               variant="outline"
               disabled={loading}
