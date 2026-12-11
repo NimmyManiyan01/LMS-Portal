@@ -84,20 +84,20 @@ export const SubmitConfirmModal: React.FC<SubmitConfirmModalProps> = ({
             </Text>
           )}
 
-          <View style={tw`flex-row justify-between`}>
+          <View style={tw`flex-row justify-between gap-2`}>
             <Button
               title="Cancel"
               onPress={onCancel}
               variant="outline"
               disabled={loading}
-              style={tw`flex-1 mr-2`}
+              style={tw`flex-1 shrink min-w-0`}
             />
             <Button
               title="Submit examination"
               onPress={onConfirm}
               loading={loading}
               disabled={loading}
-              style={tw`flex-1 ml-2`}
+              style={tw`flex-1 shrink min-w-0`}
             />
           </View>
         </View>

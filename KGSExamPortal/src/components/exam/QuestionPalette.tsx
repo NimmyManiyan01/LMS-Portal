@@ -110,14 +110,14 @@ export const QuestionPalette: React.FC<QuestionPaletteProps> = ({
           </View>
 
           {/* Question Grid */}
-          <ScrollView contentContainerStyle={tw`flex-row flex-wrap py-3.5 justify-start`}>
+          <ScrollView contentContainerStyle={tw`flex-row flex-wrap py-3 justify-center items-center`}>
             {questions.map((q, idx) => {
               const { boxClass, textClass } = getQuestionClasses(q.id, idx);
               const numStr = String(idx + 1).padStart(2, '0');
               return (
                 <TouchableOpacity
                   key={q.id}
-                  style={tw`w-12 h-12 rounded-xl border-1.5 items-center justify-center m-1 ${boxClass}`}
+                  style={tw`w-10.5 h-10.5 rounded-xl border items-center justify-center m-1 ${boxClass}`}
                   onPress={() => {
                     onSelectQuestion(idx);
                     onClose();

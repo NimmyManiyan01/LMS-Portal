@@ -110,10 +110,10 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
       </View>
 
       {/* Action Controls Row */}
-      <View style={tw`flex-row justify-between items-center bg-white rounded-xl p-2.5 border border-slate-200/80`}>
+      <View style={tw`flex-row flex-wrap justify-between items-center bg-white rounded-xl p-2.5 border border-slate-200/80 gap-2`}>
         <TouchableOpacity
           style={[
-            tw`py-1.5 px-3 rounded-lg border border-slate-200 bg-slate-50`,
+            tw`py-1.5 px-3 rounded-lg border border-slate-200 bg-slate-50 flex-shrink`,
             isMarked ? tw`bg-purple-100/80 border-purple-300` : null,
           ]}
           onPress={onToggleMarkForReview}
@@ -130,7 +130,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
         </TouchableOpacity>
 
         {selectedOptionId ? (
-          <TouchableOpacity style={tw`py-1.5 px-3`} onPress={onClearSelection} activeOpacity={0.8}>
+          <TouchableOpacity style={tw`py-1.5 px-3 flex-shrink`} onPress={onClearSelection} activeOpacity={0.8}>
             <Text style={tw`text-xs font-semibold text-red-600`}>Clear Choice</Text>
           </TouchableOpacity>
         ) : null}
