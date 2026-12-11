@@ -59,36 +59,38 @@ export const SubmissionConfirmationScreen: React.FC<
   };
 
   return (
-    <View style={tw`flex-1 bg-slate-50 justify-center items-center`}>
-      <ScrollView contentContainerStyle={tw`p-6 items-center justify-center flex-grow pt-15 w-full max-w-md mx-auto`}>
-        {/* Green Success Checkmark Icon */}
-        <Animated.View
-          style={[
-            tw`w-20 h-20 rounded-full bg-emerald-100 border-2 border-emerald-500 items-center justify-center mb-6 shadow-md`,
-            { transform: [{ scale: iconScale }] },
-          ]}
-        >
-          <Text style={tw`text-4xl text-emerald-600 font-bold`}>✓</Text>
-        </Animated.View>
+    <View style={tw`flex-1 bg-slate-50`}>
+      <ScrollView contentContainerStyle={tw`flex-grow justify-center items-center p-6 w-full`}>
+        <View style={tw`w-full max-w-sm items-center self-center`}>
+          {/* Green Success Checkmark Icon */}
+          <Animated.View
+            style={[
+              tw`w-20 h-20 rounded-full bg-emerald-100 border-2 border-emerald-500 items-center justify-center mb-6 shadow-md`,
+              { transform: [{ scale: iconScale }] },
+            ]}
+          >
+            <Text style={tw`text-3xl text-emerald-600 font-bold`}>✓</Text>
+          </Animated.View>
 
-        {/* Thank You! Heading */}
-        <Text style={tw`text-3xl font-semibold text-slate-900 text-center mb-3`}>
-          Thank You!
-        </Text>
+          {/* Thank You! Heading */}
+          <Text style={tw`text-2xl font-semibold text-slate-900 text-center mb-3`}>
+            Thank You!
+          </Text>
 
-        {/* Confirmation Message */}
-        <Text style={tw`text-sm sm:text-base text-slate-600 text-center leading-6 mb-8 px-2 flex-wrap`}>
-          Your examination has been successfully submitted. We will reach out to you soon.
-        </Text>
+          {/* Confirmation Message */}
+          <Text style={tw`text-sm text-slate-600 text-center leading-relaxed mb-8 px-1`}>
+            Your examination has been successfully submitted. We will reach out to you soon.
+          </Text>
 
-        {/* Action Button */}
-        <Animated.View style={[tw`w-full px-2`, { opacity: cardOpacity }]}>
-          <Button
-            title="Next ➔"
-            onPress={handleNext}
-            style={tw`w-full`}
-          />
-        </Animated.View>
+          {/* Action Button */}
+          <Animated.View style={[tw`w-full`, { opacity: cardOpacity }]}>
+            <Button
+              title="Next ➔"
+              onPress={handleNext}
+              style={tw`w-full`}
+            />
+          </Animated.View>
+        </View>
       </ScrollView>
 
       {/* Candidate Feedback Modal */}
