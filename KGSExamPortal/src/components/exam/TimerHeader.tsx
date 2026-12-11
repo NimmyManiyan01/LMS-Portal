@@ -51,21 +51,21 @@ export const TimerHeader: React.FC<TimerHeaderProps> = ({
         { paddingTop: Math.max(insets.top, 10) },
       ]}
     >
-      <View style={tw`flex-row items-center justify-between min-h-11`}>
-        <View style={tw`flex-1 mr-2`}>
-          <Text style={tw`text-slate-900 text-sm font-extrabold`} numberOfLines={1}>
+      <View style={tw`flex-row items-center justify-between min-h-10`}>
+        <View style={tw`flex-1 shrink mr-2 min-w-0`}>
+          <Text style={tw`text-slate-900 text-xs font-semibold`} numberOfLines={1}>
             {examTitle}
           </Text>
           <View style={tw`flex-row items-center mt-0.5`}>
             {currentQuestionNum && totalQuestions ? (
-              <Text style={tw`text-blue-600 text-xs font-bold mr-1.5`}>
+              <Text style={tw`text-blue-600 text-xs font-semibold mr-1.5`}>
                 Q {currentQuestionNum} / {totalQuestions}
               </Text>
             ) : null}
 
             {/* Sync Status Badge */}
-            <View style={tw`bg-slate-50 px-1.5 py-0.5 rounded border border-slate-200`}>
-              <Text style={tw`text-xs font-bold ${getSyncTextClass()}`}>
+            <View style={tw`bg-slate-50 px-1.5 py-0.5 rounded border border-slate-200/80`}>
+              <Text style={tw`text-[11px] font-semibold ${getSyncTextClass()}`}>
                 {syncError
                   ? 'Not synced'
                   : isSaving
@@ -76,29 +76,29 @@ export const TimerHeader: React.FC<TimerHeaderProps> = ({
           </View>
         </View>
 
-        <View style={tw`flex-row items-center`}>
-          <View style={tw`flex-row mr-1.5`}>
-            <View style={tw`flex-row items-center bg-slate-50 px-1.5 py-1 rounded ml-1 border border-slate-200`}>
-              <View style={tw`w-1.5 h-1.5 rounded-full bg-green-600 mr-1`} />
-              <Text style={tw`text-slate-600 text-xs font-semibold`}>Network</Text>
+        <View style={tw`flex-row items-center shrink-0`}>
+          <View style={tw`flex-row mr-1`}>
+            <View style={tw`flex-row items-center bg-slate-50 px-1.5 py-0.5 rounded ml-1 border border-slate-200/80`}>
+              <View style={tw`w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1`} />
+              <Text style={tw`text-slate-600 text-[11px] font-medium`}>Net</Text>
             </View>
             {cameraActive ? (
-              <View style={tw`flex-row items-center bg-slate-50 px-1.5 py-1 rounded ml-1 border border-slate-200`}>
-                <View style={tw`w-1.5 h-1.5 rounded-full bg-green-600 mr-1`} />
-                <Text style={tw`text-slate-600 text-xs font-semibold`}>Cam</Text>
+              <View style={tw`flex-row items-center bg-slate-50 px-1.5 py-0.5 rounded ml-1 border border-slate-200/80`}>
+                <View style={tw`w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1`} />
+                <Text style={tw`text-slate-600 text-[11px] font-medium`}>Cam</Text>
               </View>
             ) : null}
           </View>
 
           <View
             style={[
-              tw`bg-blue-50 px-2 py-1.5 rounded-md border border-blue-200`,
+              tw`bg-blue-50 px-2 py-1 rounded-lg border border-blue-200/80 ml-1`,
               isLowTime ? tw`bg-red-50 border-red-200` : null,
             ]}
           >
             <Text
               style={[
-                tw`text-blue-800 text-xs font-extrabold`,
+                tw`text-blue-800 text-xs font-bold`,
                 isLowTime ? tw`text-red-600` : null,
               ]}
             >
