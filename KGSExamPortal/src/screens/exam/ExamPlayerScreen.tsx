@@ -27,6 +27,7 @@ export const ExamPlayerScreen: React.FC<ExamPlayerScreenProps> = ({
     answers,
     remainingSeconds,
     isSaving,
+    syncError,
     isSubmitted,
     warningMessage,
     setCurrentQuestionIndex,
@@ -109,11 +110,12 @@ export const ExamPlayerScreen: React.FC<ExamPlayerScreenProps> = ({
       {/* Top Countdown Timer Header */}
       <TimerHeader
         remainingSeconds={remainingSeconds}
-        examTitle={attempt?.attemptId ? 'KGS EXAMINATION' : 'Exam'}
+        examTitle={attempt?.attemptId ? 'KGS Examination' : 'Exam'}
         currentQuestionNum={currentQuestionIndex + 1}
         totalQuestions={questions.length}
         cameraActive={true}
         isSaving={isSaving}
+        syncError={syncError}
       />
 
       {/* Main Question Display */}

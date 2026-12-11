@@ -10,6 +10,7 @@ interface ExamContextType {
   answers: Map<string, Answer>;
   remainingSeconds: number;
   isSaving: boolean;
+  syncError: boolean;
   isSubmitted: boolean;
   warningMessage: string | null;
   setCurrentQuestionIndex: (index: number) => void;
@@ -31,6 +32,7 @@ const ExamContext = createContext<ExamContextType>({
   answers: new Map(),
   remainingSeconds: 0,
   isSaving: false,
+  syncError: false,
   isSubmitted: false,
   warningMessage: null,
   setCurrentQuestionIndex: () => {},
@@ -52,6 +54,7 @@ export const ExamProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [answers, setAnswers] = useState<Map<string, Answer>>(new Map());
   const [remainingSeconds, setRemainingSeconds] = useState<number>(0);
   const [isSaving, setIsSaving] = useState<boolean>(false);
+  const [syncError, setSyncError] = useState<boolean>(false);
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
   const [warningMessage, setWarningMessage] = useState<string | null>(null);
 
@@ -65,6 +68,7 @@ export const ExamProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setAnswers(new Map());
     setRemainingSeconds(0);
     setIsSaving(false);
+    setSyncError(false);
     setIsSubmitted(false);
     setWarningMessage(null);
     answerVersions.current.clear();
@@ -173,11 +177,15 @@ export const ExamProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       if (res.data?.version) {
         answerVersions.current.set(questionId, res.data.version);
+        setSyncError(false);
+      } else if (res.error) {
+        setSyncError(true);
       }
     } catch {
-      // Error handling
+      setSyncError(true);
     } finally {
       setIsSaving(false);
+    }
     }
   };
 
@@ -296,6 +304,7 @@ export const ExamProvider: React.FC<{ children: React.ReactNode }> = ({ children
         answers,
         remainingSeconds,
         isSaving,
+        syncError,
         isSubmitted,
         warningMessage,
         setCurrentQuestionIndex,
