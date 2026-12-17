@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import logo from "../../assets/Logo.png";
 import logoRevealVideo from "../../assets/KGS_logo_reveal_animation_3b0e3d6c_1080p.mp4";
+import heroVideo from "../../assets/EXAM .mp4";
 import { TransparentLogoVideo } from "./TransparentLogoVideo";
 import { ContactModal } from "./ContactModal";
 import { Footer16 } from "../common/Footer16";
@@ -371,7 +372,7 @@ export function LandingPage({ onLogin, onAdminLogin, onRegister }: LandingPagePr
             aria-label="Students preparing for software engineering careers"
             className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[65%_center] max-lg:object-[70%_center] max-md:object-[72%_center]"
           >
-            <source src={HERO_VIDEO_URL} type="video/mp4" />
+            <source src={heroVideo} type="video/mp4" />
           </video>
           <div
             aria-hidden="true"
