@@ -8,8 +8,7 @@ import {
 } from "react";
 import { StudentProfile } from "../../types";
 import { API_BASE_URL, authFetch, getCsrfHeaders, setAuthToken } from "../../api";
-import logoRevealVideo from "../../assets/KGS_logo_reveal_animation_3b0e3d6c_1080p.mp4";
-import { TransparentLogoVideo } from "../public/TransparentLogoVideo";
+import logo from "../../assets/Logo.png";
 
 interface Props {
   initialEmail?: string;
@@ -112,7 +111,7 @@ const formatClock = (total: number) =>
   `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
 
 const btnPrimary =
-  "flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-none bg-gradient-to-br from-blue-600 to-violet-600 px-5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/30 transition-all hover:-translate-y-0.5 hover:shadow-indigo-600/40 disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50";
+  "flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-none bg-gradient-to-br from-blue-600 to-violet-600 px-5 text-sm font-semibold text-white shadow-sm shadow-indigo-600/10 transition-all hover:-translate-y-0.5 hover:shadow-indigo-600/15 disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50";
 
 const btnSecondary =
   "flex cursor-pointer items-center justify-center gap-2 border border-slate-900/10 bg-white text-[#0F1B4C] shadow-sm transition-all hover:-translate-y-0.5";
@@ -300,32 +299,31 @@ export function StudentLoginPage({
   };
 
   const inputBase =
-    "w-full rounded-xl border border-slate-900/10 bg-white text-[#0F1B4C] placeholder:text-slate-400 shadow-sm transition-all focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-500/15";
+    "w-full rounded-xl border border-slate-900/10 bg-white text-[#0F1B4C] placeholder:font-normal placeholder:text-slate-600 shadow-sm transition-all focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-500/15";
 
   return (
     <div
-      className="relative flex min-h-screen flex-col overflow-x-hidden bg-[#faf8ff] bg-[radial-gradient(circle_at_82%_8%,rgba(124,58,237,.16)_0%,transparent_34%),radial-gradient(circle_at_8%_82%,rgba(37,99,235,.13)_0%,transparent_36%)] font-sans text-[#172044] transition-colors duration-300"
+      className="relative flex min-h-screen flex-col overflow-x-hidden bg-[#f8fafc] bg-[linear-gradient(135deg,#fcfdff_0%,#f5f8fc_55%,#edf2fa_100%)] font-sans text-[#172044] transition-colors duration-300"
     >
       {/* Header */}
-      <header className="cinematic-navbar fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
-        <div className="h-16 w-full px-margin flex items-center justify-between gap-space-md">
+      <header className="cinematic-navbar z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+        <div className="relative flex h-16 w-full items-center justify-between gap-space-md px-margin">
           <button
             className="group flex cursor-pointer items-center gap-2 border-none bg-transparent p-0 text-left focus:outline-none sm:gap-3"
             onClick={onBackToLanding}
             aria-label="Back to the Kaizentrix Global Solutions landing page"
           >
-            <TransparentLogoVideo src={logoRevealVideo} loop className="h-9 w-24 object-contain transition-transform group-hover:scale-105" />
+            <img src={logo} alt="Kaizentrix Global Solutions" className="h-9 w-24 object-contain transition-transform group-hover:scale-105" />
             <span className="hidden font-headline-sm text-headline-sm text-primary font-bold tracking-tight sm:inline">Kaizentrix Global Solutions</span>
           </button>
 
-          <nav className="hidden xl:flex items-center gap-space-lg">
+          <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-space-lg xl:flex">
             <a href="https://www.kaizentrixglobal.com/" className="font-label-lg text-label-lg text-on-surface-variant">About Us</a>
             <a href="/#contact" className="font-label-lg text-label-lg text-on-surface-variant">Contact Us</a>
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-3">
             <a href="https://www.linkedin.com/company/kaizentrix-global-solutions-pvt-ltd/posts/" target="_blank" rel="noreferrer" className="hidden items-center justify-center rounded-xl border border-surface-container-high bg-surface-container-lowest px-space-md py-1.5 font-label-md text-label-md text-primary shadow-sm md:inline-flex">LinkedIn</a>
-            <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="hero-login-button portal-login-button hidden md:inline-flex items-center px-space-md py-1.5 rounded-xl font-label-md text-label-md shadow-[0_1px_3px_0_rgba(15,23,42,0.05)] cursor-pointer"><span>Login</span></button>
             <button className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-sm xl:hidden" onClick={() => setMobileMenuOpen(!mobileMenuOpen)} aria-label="Toggle navigation"><span className="text-[22px]">{mobileMenuOpen ? "×" : "☰"}</span></button>
           </div>
         </div>
@@ -333,32 +331,31 @@ export function StudentLoginPage({
       </header>
 
       {/* Main */}
-      <main className="mx-auto grid w-[calc(100%-32px)] max-w-[1200px] flex-1 grid-cols-1 items-center gap-10 pb-10 pt-28 sm:w-[calc(100%-48px)] sm:pb-14 sm:pt-32 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+      <main className="mx-auto grid w-[calc(100%-32px)] max-w-[1120px] flex-1 grid-cols-1 content-center items-center gap-6 py-4 sm:w-[calc(100%-48px)] lg:grid-cols-[1fr_1fr] lg:items-start lg:gap-8">
         {/* Intro column */}
         <section className="flex flex-col items-start">
           <button
-            className="mb-6 inline-flex cursor-pointer items-center gap-2 border-none bg-transparent p-0 text-sm font-semibold text-slate-600 transition-colors hover:text-blue-600"
+            className="mb-6 lg:mb-3 inline-flex cursor-pointer items-center gap-2 border-none bg-transparent p-0 text-sm font-semibold text-slate-600 transition-colors hover:text-blue-600"
             onClick={onBackToLanding}
           >
             <Icon name="back" size={16} /> Back to home
           </button>
 
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-white/90 bg-white/80 px-[18px] py-2 text-xs font-extrabold uppercase tracking-wider text-[#0F1B4C] shadow-sm backdrop-blur-md">
-            <span className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_0_4px_rgba(34,197,94,0.2)]" />
+          <div className="inline-flex items-center rounded-full border border-white/90 bg-white/80 px-[18px] py-2 text-xs font-extrabold uppercase tracking-wider text-[#0F1B4C] shadow-sm backdrop-blur-md">
             Student &amp; Administrator Authentication
           </div>
 
-          <h1 className="my-6 text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-[64px]">
-            <span className="block bg-gradient-to-br from-blue-600 to-violet-600 bg-clip-text text-transparent">Welcome</span>
-            <span className="block text-[#0F1B4C]">back</span>
+          <h1 className="my-4 lg:my-3 whitespace-nowrap text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-tight tracking-tight">
+            <span className="bg-gradient-to-br from-blue-600 to-violet-600 bg-clip-text text-transparent">Welcome</span>{" "}
+            <span className="text-[#0F1B4C]">back</span>
           </h1>
 
-          <p className="mb-8 max-w-[520px] text-base leading-relaxed text-slate-600 sm:text-lg">
+          <p className="mb-8 lg:mb-4 max-w-[520px] text-base leading-relaxed text-slate-600 sm:text-lg">
             Sign in securely with your authorised email address and a one-time
             verification code.
           </p>
 
-          <div className="flex w-full max-w-[520px] items-start gap-4 rounded-2xl border border-white/90 bg-white/80 p-5 shadow-[0_20px_50px_rgba(37,99,235,.14)] backdrop-blur-2xl">
+          <div className="flex w-full max-w-[520px] items-start gap-4 rounded-2xl border border-white/90 bg-white/80 p-4 lg:py-3 shadow-[0_20px_50px_rgba(37,99,235,.14)] backdrop-blur-2xl">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/90 bg-white text-blue-600 shadow-md shadow-blue-600/10">
               <Icon name="shield" size={22} />
             </span>
@@ -373,11 +370,9 @@ export function StudentLoginPage({
             </div>
           </div>
 
-          <ul className="m-0 mt-6 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 text-sm font-semibold text-slate-600">
+          <ul className="m-0 mt-6 lg:mt-3 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 text-sm font-semibold text-slate-600">
             {[
               "Secure & Reliable",
-              "AI-resistant proctoring",
-              "Enterprise grade",
             ].map((item) => (
               <li key={item} className="flex items-center gap-2">
                 <span className="flex h-[18px] w-[18px] items-center justify-center rounded-full bg-emerald-500 text-white">
@@ -390,7 +385,7 @@ export function StudentLoginPage({
         </section>
 
         {/* Form card */}
-        <section className="relative flex w-full flex-col gap-6 overflow-hidden rounded-[28px] border border-white bg-white/90 p-6 shadow-[0_24px_70px_rgba(79,70,229,.16)] backdrop-blur-2xl sm:p-10 lg:ml-auto lg:max-w-[520px]">
+        <section className="relative flex w-full flex-col gap-6 overflow-hidden rounded-[20px] border border-white bg-white/90 p-6 shadow-[0_16px_48px_rgba(15,23,42,.08)] backdrop-blur-2xl sm:p-10 lg:self-center lg:max-w-[520px]">
           <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-blue-600 via-violet-600 to-fuchsia-500" />
           {step === "EMAIL" ? (
             <form
@@ -590,7 +585,7 @@ export function StudentLoginPage({
         </section>
       </main>
 
-      <footer className="border-t border-slate-900/10 py-6 text-center text-xs text-slate-600">
+      <footer className="border-t border-slate-900/10 py-6 lg:py-3 text-center text-xs text-slate-600">
         © {new Date().getFullYear()} Kaizentrix Global Solutions. Secure examination
         infrastructure.
       </footer>

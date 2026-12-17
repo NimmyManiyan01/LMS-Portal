@@ -1,4 +1,5 @@
 import logo from "../../assets/Logo.png"
+import { Footer16 } from "../common/Footer16"
 
 type PolicySection = {
   title: string
@@ -25,20 +26,21 @@ export function PolicyPage({
 }: PolicyPageProps) {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
-      <header className="sticky top-0 z-10 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl">
-        <div className="mx-auto flex min-h-16 w-[calc(100%-32px)] max-w-5xl items-center justify-between gap-4">
+      <header className="cinematic-navbar sticky top-0 z-10 bg-surface/90 backdrop-blur-xl">
+        <div className="relative flex h-16 w-full items-center justify-between gap-4 px-margin">
           <button
             type="button"
             onClick={onBack}
-            className="flex cursor-pointer items-center gap-3 border-0 bg-transparent p-0 text-left"
+            className="flex cursor-pointer items-center gap-2 border-0 bg-transparent p-0 text-left sm:gap-3"
             aria-label={backLabel}
           >
-            <img src={logo} alt="KGS Logo" className="h-8 w-auto object-contain" />
-            <span>
-              <strong className="block text-sm tracking-wide text-slate-900">KGS EXAM PORTAL</strong>
-              <span className="block text-[10px] font-bold tracking-[0.16em] text-blue-600">POLICY CENTRE</span>
-            </span>
+            <img src={logo} alt="Kaizentrix Global Solutions" className="h-9 w-24 object-contain" />
+            <span className="hidden font-headline-sm text-headline-sm font-bold tracking-tight text-primary sm:inline">Kaizentrix Global Solutions</span>
           </button>
+          <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-space-lg xl:flex">
+            <a href="https://www.kaizentrixglobal.com/" className="font-label-lg text-label-lg text-on-surface-variant">About Us</a>
+            <a href="/#contact" className="font-label-lg text-label-lg text-on-surface-variant">Contact Us</a>
+          </nav>
           <button
             type="button"
             onClick={onBack}
@@ -50,17 +52,32 @@ export function PolicyPage({
       </header>
 
       <main className="mx-auto w-[calc(100%-32px)] max-w-5xl py-10 sm:py-14">
-        <section className="mb-7 overflow-hidden rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50 via-white to-violet-50 p-6 shadow-sm sm:p-10">
+        <section className="mb-6 overflow-hidden rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50 via-white to-violet-50 px-6 py-5 shadow-sm sm:px-8 sm:py-6">
           <span className="text-xs font-extrabold tracking-[0.18em] text-blue-600">{eyebrow}</span>
-          <h1 className="mt-3 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">{title}</h1>
-          <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-600 sm:text-base">{summary}</p>
-          <p className="mt-5 text-xs font-semibold text-slate-500">Effective date: 28 October 2026</p>
+          <h1 className="mt-2 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">{title}</h1>
+          <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600 sm:text-base">{summary}</p>
+          <p className="mt-3 text-xs font-semibold text-slate-500">Effective date: 28 October 2026</p>
         </section>
 
-        <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
-          <div className="space-y-9">
+        <div className={title === "Placement Policy" ? "grid items-start gap-6 lg:grid-cols-[220px_minmax(0,1fr)]" : ""}>
+        {title === "Placement Policy" && (
+          <nav aria-label="Placement policy contents" className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm lg:sticky lg:top-20">
+            <h2 className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-500">On this page</h2>
+            <ol className="space-y-1">
+              {sections.map((section, index) => (
+                <li key={section.title}>
+                  <a href={`#policy-section-${index + 1}`} className="block rounded-lg px-2 py-1.5 text-sm leading-5 text-slate-700 transition-colors hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-blue-600">
+                    {section.title}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+        <article className="min-w-0 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
+          <div className="space-y-7">
             {sections.map((section, index) => (
-              <section key={section.title}>
+              <section key={section.title} id={title === "Placement Policy" ? `policy-section-${index + 1}` : undefined} className="scroll-mt-20">
                 <div className="mb-3 flex items-start gap-3">
                   <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-blue-50 text-xs font-extrabold text-blue-700">
                     {index + 1}
@@ -79,15 +96,10 @@ export function PolicyPage({
             ))}
           </div>
 
-          <footer className="mt-10 border-t border-slate-100 pt-6 text-sm text-slate-600">
-            Questions about this policy can be sent to{" "}
-            <a className="font-semibold text-blue-600 hover:underline" href="mailto:exams@kgs.edu">
-              exams@kgs.edu
-            </a>
-            .
-          </footer>
         </article>
+        </div>
       </main>
+      <Footer16 />
     </div>
   )
 }

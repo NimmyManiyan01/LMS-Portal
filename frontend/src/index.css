@@ -315,8 +315,24 @@
   }
 }
 
+.landing-page {
+  --color-on-surface: #081432;
+  --color-inverse-surface: var(--color-on-surface);
+  --color-primary-container: var(--color-on-surface);
+  --color-on-primary-container: white;
+  --color-inverse-on-surface: white;
+}
+
+.landing-page .hero-login-button {
+  background: var(--color-primary);
+}
+
+.landing-page .hero-login-button:hover {
+  color: var(--color-on-surface);
+}
+
 .footer-watermark {
-  color: #0F382E;
+  color: var(--color-on-surface);
   opacity: 0.10;
   font-weight: 900;
   letter-spacing: -0.06em;

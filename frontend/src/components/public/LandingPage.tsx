@@ -1,10 +1,19 @@
 import { useEffect, useRef, useState } from "react";
+import internshipImage from "../../assets/Generated image 1.png";
+import storyPhoto1 from "../../assets/img1.jpeg";
+import storyPhoto2 from "../../assets/img2.jpeg";
+import storyPhoto3 from "../../assets/img3.jpeg";
+import storyPhoto4 from "../../assets/img4.jpeg";
+import storyPhoto5 from "../../assets/img5.jpeg";
+import storyPhoto6 from "../../assets/img6.jpeg";
 import logo from "../../assets/Logo.png";
 import logoRevealVideo from "../../assets/KGS_logo_reveal_animation_3b0e3d6c_1080p.mp4";
 import heroVideo from "../../assets/EXAM .mp4";
 import { TransparentLogoVideo } from "./TransparentLogoVideo";
 import { ContactModal } from "./ContactModal";
 import { Footer16 } from "../common/Footer16";
+
+const STORY_PHOTOS = [storyPhoto1, storyPhoto2, storyPhoto3, storyPhoto4, storyPhoto5, storyPhoto6];
 
 const HERO_VIDEO_URL =
   "https://res.cloudinary.com/dujdjt4l7/video/upload/v1793776799/EXAM_aphxzg.mp4";
@@ -64,7 +73,7 @@ const ACHIEVERS: Achiever[] = [
     quote: "KGS took me from non-CS background to cracking Cisco's 4-stage technical panel in just 5 months.",
     college: "SRM University",
     packageLpa: "11.5 LPA",
-    companyColor: "text-secondary",
+    companyColor: "text-primary",
   },
   {
     id: "divya",
@@ -75,7 +84,7 @@ const ACHIEVERS: Achiever[] = [
     quote: "Pure functional programming and tree algorithms at KGS were identical to what Juspay interviewed me on.",
     college: "PSG Tech Coimbatore",
     packageLpa: "10.8 LPA",
-    companyColor: "text-tertiary",
+    companyColor: "text-primary",
   },
   {
     id: "arun",
@@ -98,7 +107,7 @@ const BATCH_TRACKS: BatchTrack[] = [
     badgeIcon: "terminal",
     badgeColor: "text-primary",
     seatsNotice: "Only 6 Seats Left",
-    seatsNoticeColor: "bg-error-container text-on-error-container animate-pulse",
+    seatsNoticeColor: "bg-primary/10 text-primary animate-pulse",
     title: "Python Full Stack with Gen AI",
     description: "Build modern web applications with Python, Django, FastAPI, React, and production-ready generative AI integrations.",
     startDate: "May 15, 2025",
@@ -111,39 +120,39 @@ const BATCH_TRACKS: BatchTrack[] = [
     category: "fullstack",
     badge: "Java Full Stack with Gen AI",
     badgeIcon: "coffee",
-    badgeColor: "text-secondary",
+    badgeColor: "text-primary",
     seatsNotice: "8 Seats Left",
-    seatsNoticeColor: "bg-secondary-fixed text-on-secondary-fixed",
+    seatsNoticeColor: "bg-primary/10 text-primary",
     title: "Java Full Stack with Gen AI",
     description: "Master Java, Spring Boot, React, microservices, and intelligent AI-assisted enterprise application development.",
     startDate: "May 22, 2025",
     duration: "26 Weeks",
     format: "Live + Lab",
-    actionColor: "bg-secondary text-on-secondary hover:opacity-90",
+    actionColor: "bg-primary text-on-primary hover:bg-primary-container",
   },
   {
     id: "ai-ml-engineer",
     category: "data",
     badge: "AI/ML Engineer",
     badgeIcon: "psychology",
-    badgeColor: "text-tertiary",
+    badgeColor: "text-primary",
     seatsNotice: "12 Seats Left",
-    seatsNoticeColor: "bg-tertiary-fixed text-on-tertiary-fixed",
+    seatsNoticeColor: "bg-primary/10 text-primary",
     title: "AI/ML Engineer",
     description: "Learn machine learning, deep learning, model deployment, computer vision, NLP, and practical generative AI systems.",
     startDate: "June 02, 2025",
     duration: "22 Weeks",
     format: "Live + Lab",
-    actionColor: "bg-tertiary text-on-tertiary hover:opacity-90",
+    actionColor: "bg-primary text-on-primary hover:bg-primary-container",
   },
   {
     id: "data-engineer",
     category: "data",
     badge: "Data Engineer",
     badgeIcon: "database",
-    badgeColor: "text-secondary",
+    badgeColor: "text-primary",
     seatsNotice: "Filling Fast",
-    seatsNoticeColor: "bg-primary-fixed text-on-primary-fixed",
+    seatsNoticeColor: "bg-primary/10 text-primary",
     title: "Data Engineer",
     description: "Design reliable data pipelines with SQL, Python, cloud data platforms, orchestration, analytics, and warehouse engineering.",
     startDate: "June 10, 2025",
@@ -155,14 +164,14 @@ const BATCH_TRACKS: BatchTrack[] = [
 
 const PROFILE_COMPETENCIES = [
   ["Software / Product Development", "code_blocks", "text-primary"],
-  ["Artificial Intelligence & Machine Learning", "psychology", "text-secondary"],
-  ["Data Engineering", "database", "text-tertiary"],
+  ["Artificial Intelligence & Machine Learning", "psychology", "text-primary"],
+  ["Data Engineering", "database", "text-primary"],
   ["Cloud Competencies & DevOps", "cloud_sync", "text-primary"],
-  ["Cybersecurity", "security", "text-secondary"],
-  ["IT Infrastructure Management", "lan", "text-tertiary"],
-  ["IT Consulting Services", "consultant", "text-primary"],
-  ["Talent Acquisition & Placement", "groups", "text-secondary"],
-  ["Corporate Learning & Development", "school", "text-tertiary"],
+  ["Cybersecurity", "security", "text-primary"],
+  ["IT Infrastructure Management", "lan", "text-primary"],
+  ["IT Consulting Services", "business_center", "text-primary"],
+  ["Talent Acquisition & Placement", "groups", "text-primary"],
+  ["Corporate Learning & Development", "school", "text-primary"],
 ] as const;
 
 const ACTIVE_PRODUCTS = [
@@ -236,7 +245,7 @@ export function LandingPage({ onLogin, onAdminLogin, onRegister }: LandingPagePr
   };
 
   return (
-    <div className="min-h-screen bg-surface font-sans text-on-surface antialiased selection:bg-primary selection:text-white">
+    <div className="landing-page min-h-screen bg-surface font-sans text-on-surface antialiased selection:bg-primary selection:text-white">
       {isLoading && (
         <div
           className={`fixed inset-0 z-[100] flex min-h-screen items-center justify-center overflow-hidden bg-surface font-sans transition-all duration-700 ease-in-out ${
@@ -282,11 +291,11 @@ export function LandingPage({ onLogin, onAdminLogin, onRegister }: LandingPagePr
           <nav className="hidden xl:flex items-center gap-space-lg">
             <a
               href="https://www.kaizentrixglobal.com/"
-              className="public-nav-link font-label-lg text-label-lg text-on-surface-variant"
+              className="public-nav-link font-label-lg text-label-lg text-on-surface"
             >
               About Us
             </a>
-            <button type="button" onClick={() => openContact()} className="public-nav-link border-0 bg-transparent font-label-lg text-label-lg text-on-surface-variant">Contact Us</button>
+            <button type="button" onClick={() => openContact()} className="public-nav-link border-0 bg-transparent font-label-lg text-label-lg text-on-surface">Contact Us</button>
           </nav>
 
           {/* Header Action Controls */}
@@ -376,19 +385,18 @@ export function LandingPage({ onLogin, onAdminLogin, onRegister }: LandingPagePr
           </video>
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(248,250,255,0.78)_0%,rgba(248,250,255,0.62)_28%,rgba(248,250,255,0.34)_48%,rgba(248,250,255,0.04)_78%,transparent_100%)] max-md:bg-[linear-gradient(180deg,rgba(248,250,255,0.86)_0%,rgba(248,250,255,0.72)_40%,rgba(248,250,255,0.34)_72%,rgba(248,250,255,0.08)_100%)]"
+            className="pointer-events-none absolute inset-0"
+            style={{ background: "linear-gradient(90deg, rgba(8,20,50,.88), rgba(8,20,50,.45))" }}
           />
-          <div className="absolute -top-32 right-10 w-96 h-96 bg-primary-fixed-dim/20 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-20 left-10 w-80 h-80 bg-tertiary-fixed/30 rounded-full blur-3xl pointer-events-none" />
 
           <div className="relative z-10 mx-auto grid h-full max-w-7xl grid-cols-1 items-center gap-space-xl lg:grid-cols-12">
             {/* Left Copy & Metric Highlights */}
             <div className="flex max-w-[620px] flex-col gap-space-md lg:col-span-7">
-              <h1 className="font-headline-xl text-[clamp(2.2rem,3.2vw,3.5rem)] font-bold leading-[1.08] tracking-tight text-black">
+              <h1 className="font-headline-xl text-[clamp(2.2rem,3.2vw,3.5rem)] font-bold leading-[1.08] tracking-tight text-white">
                 Kaizentrix Global Solutions
               </h1>
 
-              <p className="max-w-[580px] font-body-lg text-body-lg font-bold leading-relaxed text-black">
+              <p className="max-w-[580px] font-body-lg text-body-lg font-bold leading-relaxed text-white">
                 Kaizentrix Global Solutions is a technology-driven company focused on building innovative products and digital solutions, with expertise across cloud infrastructure, cybersecurity, artificial intelligence and data engineering.
                 <br /><br />
                 Inspired by Kaizen, the Japanese philosophy of continuous improvement, we help businesses transform ideas into practical solutions—from enterprise technology and product development to AI-powered platforms and digital assessment solutions.
@@ -399,10 +407,18 @@ export function LandingPage({ onLogin, onAdminLogin, onRegister }: LandingPagePr
               {/* Primary Call to Action Buttons */}
               <div className="flex flex-wrap items-center gap-space-md pt-space-xs">
                 <button
-                  onClick={onLogin}
-                  className="hero-login-button flex cursor-pointer items-center gap-2 rounded-xl border-0 bg-[#155CC0] px-space-lg py-3 font-label-lg text-label-lg text-white shadow-md transition-colors hover:bg-[#104a9b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#155CC0]"
+                  type="button"
+                  onClick={() => openContact()}
+                  className="cursor-pointer rounded-xl border border-white bg-white px-space-lg py-3 font-label-lg text-label-lg font-bold text-on-surface shadow-md transition-colors hover:bg-primary hover:text-white hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
-                  <span className="material-symbols-outlined text-white text-[20px]">
+                  Talk to our team
+                </button>
+                <button
+                  type="button"
+                  onClick={onLogin}
+                  className="flex cursor-pointer items-center gap-2 rounded-xl border border-white bg-transparent px-space-lg py-3 font-label-lg text-label-lg text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  <span aria-hidden="true" className="material-symbols-outlined text-white text-[20px]">
                     person
                   </span>
                   <span>Candidate Login</span>
@@ -417,14 +433,14 @@ export function LandingPage({ onLogin, onAdminLogin, onRegister }: LandingPagePr
 
         <section className="overflow-hidden border-y border-surface-container-low bg-surface-container-lowest py-space-lg">
           <div className="mx-auto mb-space-sm flex max-w-7xl flex-col items-baseline justify-between px-margin md:flex-row">
-            <span className="font-label-sm text-label-sm font-bold uppercase tracking-widest text-on-surface-variant">
+            <span className="font-label-sm text-label-sm font-bold uppercase tracking-widest text-primary">
               Recruiting &amp; Strategic Engineering Partners
             </span>
           </div>
           <div className="relative flex w-full items-center overflow-hidden py-space-sm">
-            <div className="flex items-center gap-16 whitespace-nowrap animate-[marquee_25s_linear_infinite]">
-              {[1, 2, 3, 4].map((item) => (
-                <div key={item} className="flex items-center gap-16">
+            <div className="flex w-max shrink-0 items-center animate-[marquee_75s_linear_infinite] hover:[animation-play-state:paused]">
+              {[1, 2].map((item) => (
+                <div key={item} aria-hidden={item === 2} className="flex shrink-0 items-center gap-16 pr-16">
                   <img
                     src="https://www.tcs.com/content/dam/global-tcs/en/images/who-we-are/media-kit/tcs-light-logo.png"
                     alt="TCS"
@@ -445,6 +461,34 @@ export function LandingPage({ onLogin, onAdminLogin, onRegister }: LandingPagePr
                     alt="IBM"
                     className="h-10 w-auto max-w-40 object-contain opacity-80 transition hover:opacity-100"
                   />
+                  {[
+                    ["mtn", "MTN"],
+                    ["stanlib", "STANLIB"],
+                    ["standard-bank", "Standard Bank"],
+                    ["liberty", "Liberty"],
+                    ["rms", "RMS"],
+                    ["nedbank", "Nedbank Group"],
+                    ["witty", "WITTY"],
+                    ["american-hospital", "American Hospital Clinics"],
+                    ["media-city-qatar", "Media City Qatar"],
+                    ["circular-mark", ""],
+                    ["old-mutual", "Old Mutual"],
+                    ["mosip", "MOSIP"],
+                    ["salam", "Salam Technology"],
+                    ["ooredoo", "Ooredoo"],
+                    ["mindstream", "MindStream"],
+                    ["syngene", "Syngene"],
+                    ["airtel-tigo", "AirtelTigo"],
+                    ["sequence-cyber", "Sequence Cyber"],
+                    ["iapps", "iAPPS"],
+                  ].map(([file, name]) => (
+                    <img
+                      key={file}
+                      src={`/partners/${file}.png`}
+                      alt={name}
+                      className="h-10 w-auto max-w-40 object-contain"
+                    />
+                  ))}
                 </div>
               ))}
             </div>
@@ -453,8 +497,8 @@ export function LandingPage({ onLogin, onAdminLogin, onRegister }: LandingPagePr
 
         {/* COMPANY PROFILE */}
         <section id="company-profile" className="relative overflow-hidden bg-surface-container-low px-margin py-space-xl text-on-surface">
-          <div className="pointer-events-none absolute -right-24 top-16 h-72 w-72 rounded-full bg-blue-500/20 blur-3xl animate-[float_8s_ease-in-out_infinite]" />
-          <div className="pointer-events-none absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-violet-500/20 blur-3xl animate-[float_10s_ease-in-out_infinite_reverse]" />
+          <div className="pointer-events-none absolute -right-24 top-16 h-72 w-72 rounded-full bg-primary/10 blur-3xl animate-[float_8s_ease-in-out_infinite]" />
+          <div className="pointer-events-none absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-primary/10 blur-3xl animate-[float_10s_ease-in-out_infinite_reverse]" />
           <div className="relative z-10 mx-auto max-w-7xl">
             <div className="grid items-end gap-space-lg lg:grid-cols-[1.05fr_.95fr]">
               <div>
@@ -467,7 +511,7 @@ export function LandingPage({ onLogin, onAdminLogin, onRegister }: LandingPagePr
               <div className="rounded-3xl border border-surface-container bg-surface-container-lowest p-6 shadow-2xl shadow-black/10">
                 <div className="flex items-center justify-between border-b border-surface-container pb-4">
                   <span className="font-label-sm uppercase tracking-widest text-primary">Our promise</span>
-                  <span className="material-symbols-outlined text-amber-500">auto_awesome</span>
+                  <span className="material-symbols-outlined text-primary">auto_awesome</span>
                 </div>
                 <p className="mt-5 text-xl font-semibold leading-relaxed text-on-surface">Driven by collaboration and continuous improvement, we evolve with customer needs to deliver lasting value through technology and engineering excellence.</p>
               </div>
@@ -498,7 +542,7 @@ export function LandingPage({ onLogin, onAdminLogin, onRegister }: LandingPagePr
                 <article key={name} className="group relative overflow-hidden rounded-3xl border border-surface-container bg-surface-container-lowest p-6 shadow-sm transition duration-500 hover:-translate-y-2 hover:shadow-xl">
                   <div className="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-primary/10 transition duration-500 group-hover:scale-[2.5]" />
                   <span className="relative material-symbols-outlined text-[32px] text-primary transition-transform duration-500 group-hover:rotate-12">{icon}</span>
-                  <span className="relative mt-6 block text-[11px] font-extrabold uppercase tracking-widest text-outline">0{index + 1}</span>
+                  <span className="relative mt-6 block text-[11px] font-extrabold uppercase tracking-widest text-on-surface">0{index + 1}</span>
                   <h3 className="relative mt-2 text-xl font-bold text-on-surface">{name}</h3>
                   <p className="relative mt-3 text-sm leading-6 text-on-surface-variant">{copy}</p>
                   <button
@@ -521,7 +565,7 @@ export function LandingPage({ onLogin, onAdminLogin, onRegister }: LandingPagePr
             <h2 className="mb-6 text-3xl font-extrabold tracking-tight text-primary sm:text-4xl lg:text-5xl">
               Internship program and development
             </h2>
-            <img src="https://chatgpt.com/backend-api/estuary/public_content/enc/eyJpZCI6Im1fNmFlYWI1N2QyYmEwODE5MTlmMDllYTU4ZGY5Yjc2NTE6ZmlsZV8wMDAwMDAwMDMzY2M4MjExOWM4YTQ2YzE4NDRkODY3YSIsImdpem1vX2lkIjpudWxsLCJ3aWQiOm51bGwsIm9pZCI6bnVsbCwic2lkIjpudWxsLCJjcyI6bnVsbCwiZm4iOm51bGwsImNkIjpudWxsLCJ0cyI6IjIwNzYxIiwicCI6InB5aSIsImNpZCI6IjEiLCJzaWciOiJmZWQwYmQ0OTQ5MTQ4MDUwNjVlZDQ2OTYyYzI5ODA2YTEyZjQwZjAwNjQ0ZDU2YTFjMWMxY2FiODUxNjMzNDQ4IiwidiI6IjAiLCJjZG4iOm51bGwsImNwIjpudWxsLCJtYSI6bnVsbH0=" alt="Corporate Learning and Development Program pathway" className="block h-auto w-full rounded-2xl object-cover shadow-xl" />
+            <img src={internshipImage} width={1774} height={887} alt="Internship program and development pathway" className="block h-auto w-full rounded-2xl object-cover shadow-xl" />
           </div>
         </section>
 
@@ -529,14 +573,14 @@ export function LandingPage({ onLogin, onAdminLogin, onRegister }: LandingPagePr
           <div className="mx-auto max-w-7xl">
             <div className="grid gap-space-xl lg:grid-cols-[1fr_1.2fr] lg:items-end">
               <div>
-                <span className="font-label-sm text-label-sm uppercase tracking-widest text-tertiary font-bold">Talent acquisition & placement services</span>
+                <span className="font-label-sm text-label-sm uppercase tracking-widest text-primary font-bold">Talent acquisition & placement services</span>
                 <h2 className="mt-3 font-headline-lg text-headline-lg text-on-surface">Bridging talent and industry needs.</h2>
                 <p className="mt-4 font-body-md text-body-md leading-relaxed text-on-surface-variant">Flexible staffing models, customer engagements, and managed technology services that create practical pathways into the teams where people can do their best work.</p>
               </div>
               <div className="grid gap-3 md:grid-cols-3">
                 {TALENT_SERVICES.map(([name, copy]) => (
                   <article key={name} className="rounded-2xl border border-surface-container bg-surface-container-lowest p-5 transition duration-500 hover:-translate-y-1 hover:shadow-lg">
-                    <span className="material-symbols-outlined text-tertiary">work_history</span>
+                    <span className="material-symbols-outlined text-primary">work_history</span>
                     <h3 className="mt-4 text-base font-bold text-on-surface">{name}</h3>
                     <p className="mt-2 text-sm leading-6 text-on-surface-variant">{copy}</p>
                   </article>
@@ -553,23 +597,20 @@ export function LandingPage({ onLogin, onAdminLogin, onRegister }: LandingPagePr
               <h2 className="mt-2 font-headline-lg text-headline-lg text-on-surface">The Kaizentrix Story in Motion</h2>
             </div>
             <div className="relative left-1/2 w-[calc(100vw-20px)] -translate-x-1/2 overflow-hidden">
-            <div className="flex w-max animate-[photoMarquee_28s_linear_infinite] gap-[10px] hover:[animation-play-state:paused]">
+              <div className="flex w-max animate-[marquee_20s_linear_infinite] hover:[animation-play-state:paused]">
                 {[1, 2].map((set) => (
-                <div key={set} className="flex shrink-0 items-center gap-[10px]" aria-hidden={set === 2}>
-                  <img src="https://res.cloudinary.com/dujdjt4l7/image/upload/v1793731145/1663840189570_foad0r.jpg" alt={set === 1 ? "Kaizentrix Global Solutions team" : ""} className="h-64 w-[min(78vw,420px)] rounded-2xl object-cover shadow-lg sm:h-72" />
-                  <img src="https://res.cloudinary.com/dujdjt4l7/image/upload/v1793731147/1666640669681_smq5jx.jpg" alt={set === 1 ? "Kaizentrix Global Solutions team gathering" : ""} className="h-64 w-[min(78vw,420px)] rounded-2xl object-cover shadow-lg sm:h-72" />
-                  <img src="https://res.cloudinary.com/dujdjt4l7/image/upload/v1793731147/1668439994991_ddavxh.jpg" alt={set === 1 ? "Kaizentrix Global Solutions team event" : ""} className="h-64 w-[min(78vw,420px)] rounded-2xl object-cover shadow-lg sm:h-72" />
-                  <img src="https://res.cloudinary.com/dujdjt4l7/image/upload/v1793731146/1666232975402_ohwoo1.jpg" alt={set === 1 ? "Kaizentrix Global Solutions team activity" : ""} className="h-64 w-[min(78vw,420px)] rounded-2xl object-cover shadow-lg sm:h-72" />
-                  <img src="https://res.cloudinary.com/dujdjt4l7/image/upload/v1793731148/1668439995034_fmhbez.jpg" alt={set === 1 ? "Kaizentrix Global Solutions team gathering" : ""} className="h-64 w-[min(78vw,420px)] rounded-2xl object-cover shadow-lg sm:h-72" />
-                  <img src="https://res.cloudinary.com/dujdjt4l7/image/upload/v1793731149/1686325656185_p8pf8k.jpg" alt={set === 1 ? "Kaizentrix Global Solutions team event" : ""} className="h-64 w-[min(78vw,420px)] rounded-2xl object-cover shadow-lg sm:h-72" />
-                  <img src="https://res.cloudinary.com/dujdjt4l7/image/upload/v1793731150/1686325657188_rra4yy.jpg" alt={set === 1 ? "Kaizentrix Global Solutions team" : ""} className="h-64 w-[min(78vw,420px)] rounded-2xl object-cover shadow-lg sm:h-72" />
-                  <img src="https://res.cloudinary.com/dujdjt4l7/image/upload/v1793731151/1686325657258_yxzipq.jpg" alt={set === 1 ? "Kaizentrix Global Solutions team" : ""} className="h-64 w-[min(78vw,420px)] rounded-2xl object-cover shadow-lg sm:h-72" />
-                  <img src="https://res.cloudinary.com/dujdjt4l7/image/upload/v1793731152/1698096697724_ghvjdv.jpg" alt={set === 1 ? "Kaizentrix Global Solutions team" : ""} className="h-64 w-[min(78vw,420px)] rounded-2xl object-cover shadow-lg sm:h-72" />
-                  <img src="https://res.cloudinary.com/dujdjt4l7/image/upload/v1793731153/1710103021935_dv8wi9.jpg" alt={set === 1 ? "Kaizentrix Global Solutions team" : ""} className="h-64 w-[min(78vw,420px)] rounded-2xl object-cover shadow-lg sm:h-72" />
-                  <img src="https://res.cloudinary.com/dujdjt4l7/image/upload/v1793731154/1710103023532_schhna.jpg" alt={set === 1 ? "Kaizentrix Global Solutions team" : ""} className="h-64 w-[min(78vw,420px)] rounded-2xl object-cover shadow-lg sm:h-72" />
-                </div>
-              ))}
-            </div>
+                  <div key={set} className="flex shrink-0 items-center gap-[10px] pr-[10px]" aria-hidden={set === 2}>
+                    {STORY_PHOTOS.map((src, index) => (
+                      <img
+                        key={src}
+                        src={src}
+                        alt={set === 1 ? `Kaizentrix team photo ${index + 1}` : ""}
+                        className="h-64 w-auto max-w-[min(78vw,420px)] rounded-2xl object-cover shadow-lg sm:h-72"
+                      />
+                    ))}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
@@ -636,14 +677,14 @@ export function LandingPage({ onLogin, onAdminLogin, onRegister }: LandingPagePr
                   <p className="font-body-sm text-body-sm text-on-surface-variant mt-1">
                     {achiever.role} • {achiever.location}
                   </p>
-                  <p className="font-body-sm text-body-sm text-outline mt-2 italic line-clamp-2">
+                  <p className="font-body-sm text-body-sm text-on-surface mt-2 italic line-clamp-2">
                     "{achiever.quote}"
                   </p>
                 </div>
                 <div className="mt-space-md pt-3 bg-surface-container-low/50 rounded-xl p-2.5 flex items-center justify-between text-body-sm text-on-surface-variant font-label-sm">
                   <span>{achiever.college}</span>
-                  <span className="text-tertiary font-bold flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-tertiary" />
+                  <span className="text-primary font-bold flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary" />
                     Offer Verified
                   </span>
                 </div>
@@ -672,19 +713,19 @@ export function LandingPage({ onLogin, onAdminLogin, onRegister }: LandingPagePr
                 </p>
                 <ul className="space-y-2.5 pt-space-xs font-body-sm text-body-sm text-on-surface">
                   <li className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-tertiary text-[18px]">
+                    <span className="material-symbols-outlined text-primary text-[18px]">
                       check_circle
                     </span>
                     <span>Integrated Web IDE supporting Java, C++, Python, TypeScript, and Go</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-tertiary text-[18px]">
+                    <span className="material-symbols-outlined text-primary text-[18px]">
                       check_circle
                     </span>
                     <span>Push alerts for exclusive on-campus and virtual hiring drives</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-tertiary text-[18px]">
+                    <span className="material-symbols-outlined text-primary text-[18px]">
                       check_circle
                     </span>
                     <span>
@@ -738,7 +779,7 @@ export function LandingPage({ onLogin, onAdminLogin, onRegister }: LandingPagePr
                         Student Portal Dashboard
                       </span>
                     </div>
-                    <span className="font-label-sm text-label-sm text-tertiary bg-surface-container px-2 py-1 rounded-full font-bold">
+                    <span className="font-label-sm text-label-sm text-primary bg-surface-container px-2 py-1 rounded-full font-bold">
                       ● 14 Streak Days
                     </span>
                   </div>
@@ -746,31 +787,31 @@ export function LandingPage({ onLogin, onAdminLogin, onRegister }: LandingPagePr
                   {/* Dashboard Mini Widgets */}
                   <div className="grid grid-cols-2 gap-2">
                     <div className="bg-surface-container-low p-3 rounded-xl border border-surface-container">
-                      <span className="font-label-sm text-label-sm text-outline">Upcoming Drive</span>
+                      <span className="font-label-sm text-label-sm text-on-surface">Upcoming Drive</span>
                       <div className="font-label-lg text-label-lg text-on-surface mt-1 font-bold">
                         Recruitment Drive
                       </div>
-                      <div className="font-body-sm text-[11px] text-tertiary mt-0.5 font-semibold">
+                      <div className="font-body-sm text-[11px] text-primary mt-0.5 font-semibold">
                         2 November 2026 · 10:30 AM
                       </div>
-                      <div className="font-body-sm text-[11px] text-outline mt-0.5">
+                      <div className="font-body-sm text-[11px] text-on-surface mt-0.5">
                         AI/ML Research Engineer · Full-Stack Web Developer
                       </div>
-                      <div className="font-body-sm text-[11px] text-outline mt-0.5">
+                      <div className="font-body-sm text-[11px] text-on-surface mt-0.5">
                         BE, B.Tech, BCA, MCA, M.Tech · 3 Days / 4 Rounds
                       </div>
-                      <div className="font-body-sm text-[11px] text-outline mt-0.5">
+                      <div className="font-body-sm text-[11px] text-on-surface mt-0.5">
                         Kaizentrix Global Solutions, Bengaluru
                       </div>
                     </div>
                     <div className="bg-surface-container-low p-3 rounded-xl border border-surface-container">
-                      <span className="font-label-sm text-label-sm text-outline">
+                      <span className="font-label-sm text-label-sm text-on-surface">
                         Algorithm Mastery
                       </span>
                       <div className="font-label-lg text-label-lg text-primary mt-1 font-bold">
                         Tier: GOLD (Top 35%)
                       </div>
-                      <div className="font-body-sm text-[11px] text-outline mt-0.5">
+                      <div className="font-body-sm text-[11px] text-on-surface mt-0.5">
                         132 Problems Solved
                       </div>
                     </div>
@@ -780,12 +821,12 @@ export function LandingPage({ onLogin, onAdminLogin, onRegister }: LandingPagePr
                   <div className="space-y-1.5 pt-1">
                     <div className="flex items-center justify-between p-2 rounded-lg bg-surface-container-low text-body-sm text-on-surface">
                       <div className="flex items-center gap-2">
-                        <span className="material-symbols-outlined text-tertiary text-[18px]">
+                        <span className="material-symbols-outlined text-primary text-[18px]">
                           task_alt
                         </span>
                         <span>System Design: Distributed Rate Limiter</span>
                       </div>
-                      <span className="font-label-sm text-label-sm text-outline">Submitted</span>
+                      <span className="font-label-sm text-label-sm text-on-surface">Submitted</span>
                     </div>
                     <div className="flex items-center justify-between p-2 rounded-lg bg-surface-container-low text-body-sm text-on-surface">
                       <div className="flex items-center gap-2">
@@ -812,7 +853,7 @@ export function LandingPage({ onLogin, onAdminLogin, onRegister }: LandingPagePr
       <Footer16 onLogin={onLogin} onOpenContact={openContact} />
       {selectedProduct && (
         <div
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-[#14213D]/40 px-4 backdrop-blur-sm animate-[fadeIn_200ms_ease-out]"
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-on-surface/40 px-4 backdrop-blur-sm animate-[fadeIn_200ms_ease-out]"
           role="dialog"
           aria-modal="true"
           aria-labelledby="product-dialog-title"

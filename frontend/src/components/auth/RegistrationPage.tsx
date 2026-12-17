@@ -1,7 +1,6 @@
 import { useState } from "react"
 import { API_BASE_URL, getCsrfHeaders } from "../../api"
-import logoRevealVideo from "../../assets/KGS_logo_reveal_animation_3b0e3d6c_1080p.mp4"
-import { TransparentLogoVideo } from "../public/TransparentLogoVideo"
+import logo from "../../assets/Logo.png"
 
 interface Props {
   onBackToLogin: () => void
@@ -105,25 +104,24 @@ export function RegistrationPage({ onBackToLogin, onRegistered }: Props) {
   }
 
   return (
-    <div className="min-h-screen bg-[#faf8ff] flex flex-col font-sans text-slate-900">
+    <div className="relative flex min-h-screen flex-col overflow-x-hidden bg-[#f8fafc] bg-[linear-gradient(135deg,#fcfdff_0%,#f5f8fc_55%,#edf2fa_100%)] font-sans text-[#172044] transition-colors duration-300">
       {/* Header */}
-      <header className="cinematic-navbar fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
-        <div className="h-16 w-full px-margin flex items-center justify-between gap-space-md">
+      <header className="cinematic-navbar z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+        <div className="relative flex h-16 w-full items-center justify-between gap-space-md px-margin">
         <button
           className="group flex items-center gap-2 border-none bg-transparent cursor-pointer text-left focus:outline-none sm:gap-3"
           onClick={onBackToLogin}
         >
-          <TransparentLogoVideo src={logoRevealVideo} loop className="h-9 w-24 object-contain transition-transform group-hover:scale-105" />
+          <img src={logo} alt="Kaizentrix Global Solutions" className="h-9 w-24 object-contain transition-transform group-hover:scale-105" />
           <span className="hidden font-headline-sm text-headline-sm text-primary font-bold tracking-tight sm:inline">Kaizentrix Global Solutions</span>
         </button>
-          <nav className="hidden xl:flex items-center gap-space-lg">
+          <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-space-lg xl:flex">
           <a href="https://www.kaizentrixglobal.com/" className="font-label-lg text-label-lg text-on-surface-variant">About Us</a>
           <a href="/#contact" className="font-label-lg text-label-lg text-on-surface-variant">Contact Us</a>
         </nav>
         <div className="flex items-center gap-2 sm:gap-3">
           <a href="https://www.linkedin.com/company/kaizentrix-global-solutions-pvt-ltd/posts/" target="_blank" rel="noreferrer" className="hidden items-center justify-center rounded-xl border border-surface-container-high bg-surface-container-lowest px-space-md py-1.5 font-label-md text-label-md text-primary shadow-sm md:inline-flex">LinkedIn</a>
           <button type="button" onClick={onBackToLogin} className="hidden rounded-xl border border-surface-container-high bg-surface-container-lowest px-space-md py-1.5 font-label-md text-label-md text-primary shadow-sm transition-colors hover:bg-primary hover:text-white md:inline-flex">Back to login</button>
-          <button type="button" onClick={onBackToLogin} className="hero-login-button portal-login-button hidden md:inline-flex items-center px-space-md py-1.5 rounded-xl font-label-md text-label-md shadow-[0_1px_3px_0_rgba(15,23,42,0.05)] cursor-pointer"><span>Login</span></button>
           <button className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-sm xl:hidden" onClick={() => setMobileMenuOpen(!mobileMenuOpen)} aria-label="Toggle navigation"><span className="text-[22px]">{mobileMenuOpen ? "×" : "☰"}</span></button>
         </div>
         </div>
@@ -131,9 +129,9 @@ export function RegistrationPage({ onBackToLogin, onRegistered }: Props) {
       </header>
 
       {/* Main Container */}
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pb-8 pt-28 sm:pb-12 sm:pt-32 grid grid-cols-1 lg:grid-cols-[1fr_1.35fr] gap-8 lg:gap-12 items-start">
+      <main className="mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 content-center items-start gap-8 px-4 py-4 sm:px-6 lg:grid-cols-[1fr_1.35fr] lg:items-center lg:gap-12 lg:py-1">
         {/* Left Section: Intro */}
-        <section className="flex flex-col gap-3 lg:pt-4">
+        <section className="flex flex-col gap-3">
           <span className="text-[11px] font-extrabold uppercase tracking-widest text-blue-600">
             STUDENT REGISTRATION
           </span>
@@ -155,7 +153,7 @@ export function RegistrationPage({ onBackToLogin, onRegistered }: Props) {
 
         {/* Right Section: Form Card */}
         <form
-          className="bg-white rounded-2xl border border-slate-200/80 shadow-xl shadow-slate-900/5 p-6 sm:p-8 flex flex-col gap-6"
+          className="flex flex-col gap-4 rounded-[20px] border border-white bg-white/90 p-5 shadow-[0_16px_48px_rgba(15,23,42,.08)] backdrop-blur-2xl lg:gap-3"
           onSubmit={submit}
           noValidate
         >
@@ -175,16 +173,16 @@ export function RegistrationPage({ onBackToLogin, onRegistered }: Props) {
             </div>
           )}
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <label className="flex flex-col gap-1.5 text-xs font-semibold text-slate-700">
-              Full Name <b className="text-red-500">*</b>
+              <span>Full Name <b className="text-red-500">*</b></span>
               <input
                 value={form.fullName}
                 onChange={(e) => update("fullName", e.target.value)}
                 placeholder="e.g. Rahul Kumar"
                 autoComplete="name"
                 aria-invalid={Boolean(errors.fullName)}
-                className={`h-10 px-3 text-xs sm:text-sm bg-white border rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 transition-all shadow-sm ${
+                className={`h-10 px-3 text-xs sm:text-sm bg-white border rounded-lg text-slate-900 placeholder:font-normal placeholder:text-slate-500 focus:outline-none focus:ring-2 transition-all shadow-sm ${
                   errors.fullName
                     ? "border-red-300 focus:border-red-500 focus:ring-red-500/20"
                     : "border-slate-200 focus:border-blue-500 focus:ring-blue-500/20"
@@ -198,7 +196,7 @@ export function RegistrationPage({ onBackToLogin, onRegistered }: Props) {
             </label>
 
             <label className="flex flex-col gap-1.5 text-xs font-semibold text-slate-700">
-              Email Address <b className="text-red-500">*</b>
+              <span>Email Address <b className="text-red-500">*</b></span>
               <input
                 type="email"
                 value={form.email}
@@ -206,7 +204,7 @@ export function RegistrationPage({ onBackToLogin, onRegistered }: Props) {
                 placeholder="e.g. rahul@gmail.com"
                 autoComplete="email"
                 aria-invalid={Boolean(errors.email)}
-                className={`h-10 px-3 text-xs sm:text-sm bg-white border rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 transition-all shadow-sm ${
+                className={`h-10 px-3 text-xs sm:text-sm bg-white border rounded-lg text-slate-900 placeholder:font-normal placeholder:text-slate-500 focus:outline-none focus:ring-2 transition-all shadow-sm ${
                   errors.email
                     ? "border-red-300 focus:border-red-500 focus:ring-red-500/20"
                     : "border-slate-200 focus:border-blue-500 focus:ring-blue-500/20"
@@ -220,7 +218,7 @@ export function RegistrationPage({ onBackToLogin, onRegistered }: Props) {
             </label>
 
             <label className="flex flex-col gap-1.5 text-xs font-semibold text-slate-700">
-              Phone Number <b className="text-red-500">*</b>
+              <span>Phone Number <b className="text-red-500">*</b></span>
               <input
                 type="tel"
                 inputMode="numeric"
@@ -234,7 +232,7 @@ export function RegistrationPage({ onBackToLogin, onRegistered }: Props) {
                 placeholder="10-digit mobile number"
                 autoComplete="tel"
                 aria-invalid={Boolean(errors.phone)}
-                className={`h-10 px-3 text-xs sm:text-sm bg-white border rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 transition-all shadow-sm ${
+                className={`h-10 px-3 text-xs sm:text-sm bg-white border rounded-lg text-slate-900 placeholder:font-normal placeholder:text-slate-500 focus:outline-none focus:ring-2 transition-all shadow-sm ${
                   errors.phone
                     ? "border-red-300 focus:border-red-500 focus:ring-red-500/20"
                     : "border-slate-200 focus:border-blue-500 focus:ring-blue-500/20"
@@ -248,14 +246,14 @@ export function RegistrationPage({ onBackToLogin, onRegistered }: Props) {
             </label>
 
             <label className="flex flex-col gap-1.5 text-xs font-semibold text-slate-700">
-              Institution <span className="font-normal text-slate-400">(optional)</span>
+              <span>Institution <span className="font-normal text-slate-500">(optional)</span></span>
               <input
                 value={form.college}
                 onChange={(e) => update("college", e.target.value)}
                 placeholder="e.g. ABC Engineering College"
                 autoComplete="organization"
                 aria-invalid={Boolean(errors.college)}
-                className={`h-10 px-3 text-xs sm:text-sm bg-white border rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 transition-all shadow-sm ${
+                className={`h-10 px-3 text-xs sm:text-sm bg-white border rounded-lg text-slate-900 placeholder:font-normal placeholder:text-slate-500 focus:outline-none focus:ring-2 transition-all shadow-sm ${
                   errors.college
                     ? "border-red-300 focus:border-red-500 focus:ring-red-500/20"
                     : "border-slate-200 focus:border-blue-500 focus:ring-blue-500/20"
@@ -269,13 +267,13 @@ export function RegistrationPage({ onBackToLogin, onRegistered }: Props) {
             </label>
 
             <label className="flex flex-col gap-1.5 text-xs font-semibold text-slate-700">
-              Branch <b className="text-red-500">*</b>
+              <span>Branch <b className="text-red-500">*</b></span>
               <input
                 value={form.branch}
                 onChange={(e) => update("branch", e.target.value)}
                 placeholder="e.g. Computer Science"
                 aria-invalid={Boolean(errors.branch)}
-                className={`h-10 px-3 text-xs sm:text-sm bg-white border rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 transition-all shadow-sm ${
+                className={`h-10 px-3 text-xs sm:text-sm bg-white border rounded-lg text-slate-900 placeholder:font-normal placeholder:text-slate-500 focus:outline-none focus:ring-2 transition-all shadow-sm ${
                   errors.branch
                     ? "border-red-300 focus:border-red-500 focus:ring-red-500/20"
                     : "border-slate-200 focus:border-blue-500 focus:ring-blue-500/20"
@@ -289,7 +287,7 @@ export function RegistrationPage({ onBackToLogin, onRegistered }: Props) {
             </label>
 
             <label className="flex flex-col gap-1.5 text-xs font-semibold text-slate-700">
-              Pass-out Year <b className="text-red-500">*</b>
+              <span>Pass-out Year <b className="text-red-500">*</b></span>
               <select
                 value={form.passOutYear}
                 onChange={(e) => update("passOutYear", e.target.value)}
@@ -322,7 +320,7 @@ export function RegistrationPage({ onBackToLogin, onRegistered }: Props) {
                 type="checkbox"
                 checked={form.privacyAccepted}
                 onChange={(e) => update("privacyAccepted", e.target.checked)}
-                className="mt-0.5 h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 focus:ring-2 cursor-pointer flex-shrink-0"
+                className="mt-0.5 h-4 w-4 flex-shrink-0 cursor-pointer rounded accent-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
               />
               <span className="flex-1">
                 I acknowledge the{" "}
@@ -350,7 +348,7 @@ export function RegistrationPage({ onBackToLogin, onRegistered }: Props) {
                 onChange={(e) =>
                   update("monitoringAccepted", e.target.checked)
                 }
-                className="mt-0.5 h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 focus:ring-2 cursor-pointer flex-shrink-0"
+                className="mt-0.5 h-4 w-4 flex-shrink-0 cursor-pointer rounded accent-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
               />
               <span className="flex-1">
                 I acknowledge the{" "}
@@ -373,7 +371,7 @@ export function RegistrationPage({ onBackToLogin, onRegistered }: Props) {
           </div>
 
           <button
-            className="h-11 w-full px-5 text-xs sm:text-sm font-semibold rounded-xl text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer shadow-md shadow-blue-500/20 border-none"
+            className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-none bg-gradient-to-br from-blue-600 to-violet-600 px-5 text-sm font-semibold text-white shadow-sm shadow-indigo-600/10 transition-all hover:-translate-y-0.5 hover:shadow-indigo-600/15 disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50"
             type="submit"
             disabled={submitting}
           >
@@ -386,6 +384,9 @@ export function RegistrationPage({ onBackToLogin, onRegistered }: Props) {
           </p>
         </form>
       </main>
+      <footer className="border-t border-slate-900/10 py-3 text-center text-xs text-slate-600">
+        © {new Date().getFullYear()} Kaizentrix Global Solutions. Secure examination infrastructure.
+      </footer>
     </div>
   )
 }
