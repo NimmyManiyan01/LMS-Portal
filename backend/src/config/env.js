@@ -42,6 +42,7 @@ module.exports = {
   brevoApiKey: required("BREVO_API_KEY"),
   brevoSenderEmail: required("BREVO_SENDER_EMAIL"),
   brevoSenderName: required("BREVO_SENDER_NAME"),
+  cloudinaryApiKey: process.env.CLOUDINARY_API_KEY ? process.env.CLOUDINARY_API_KEY.trim() : "",
   clientOrigins,
   isProduction: required("NODE_ENV") === "production",
 };
