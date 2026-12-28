@@ -1854,6 +1854,7 @@ function AdminStudents({
                   <th className="px-5 py-4">Student ID</th>
                   <th className="px-5 py-4">Name</th>
                   <th className="px-5 py-4">Email</th>
+                  <th className="px-5 py-4">Mobile Number</th>
                   <th className="px-5 py-4">College</th>
                   <th className="px-5 py-4">Branch</th>
                   <th className="px-5 py-4">Status</th>
@@ -1867,6 +1868,9 @@ function AdminStudents({
                     <td className="px-5 py-4 font-mono text-xs font-bold text-slate-500">{student.studentId}</td>
                     <td className="px-5 py-4 font-bold text-[#1E3A34]">{student.fullName}</td>
                     <td className="px-5 py-4 font-medium text-slate-600">{student.email}</td>
+                    <td className="px-5 py-4 font-medium text-slate-600 whitespace-nowrap">
+                      {student.phone || "—"}
+                    </td>
                     <td className="px-5 py-4 font-medium text-slate-600">{student.college || "—"}</td>
                     <td className="px-5 py-4 font-medium text-slate-600">{student.branch || "—"}</td>
                     <td className="px-5 py-4">
