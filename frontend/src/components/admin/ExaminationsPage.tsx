@@ -860,12 +860,12 @@ export function ExaminationsPage({
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                     {[
-                      ["python", "Python"],
-                      ["java", "Java"],
-                      ["cpp", "C++"],
+                      ["python", "Python 3"],
+                      ["java", "Java 21"],
+                      ["cpp", "C++ 17"],
                       ["javascript", "JavaScript"],
-                      ["c", "C"],
-                      ["csharp", "C#"],
+                      ["typescript", "TypeScript"],
+                      ["c", "C 11"],
                     ].map(([langKey, langLabel]) => {
                       const checked = (form.allowedLanguages || []).includes(langKey)
                       return (

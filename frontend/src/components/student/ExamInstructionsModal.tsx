@@ -25,8 +25,16 @@ export function ExamInstructionsModal({
     unansweredMarks: 0,
   };
   const isCoding = exam.roundNumber === 2 || exam.examinationType === "CODING"
-  const allowedLangsDisplay = (exam.allowedLanguages || ["python", "java", "cpp", "javascript"])
-    .map((l) => (l === "cpp" ? "C++" : l === "csharp" ? "C#" : l.charAt(0).toUpperCase() + l.slice(1)))
+  const allowedLangsDisplay = (exam.allowedLanguages || ["python", "java", "cpp", "javascript", "typescript", "c"])
+    .map((l: string) =>
+      l === "cpp"
+        ? "C++"
+        : l === "typescript"
+          ? "TypeScript"
+          : l === "javascript"
+            ? "JavaScript"
+            : l.charAt(0).toUpperCase() + l.slice(1),
+    )
     .join(", ")
 
   const instructions =

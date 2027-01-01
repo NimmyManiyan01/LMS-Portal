@@ -7,7 +7,7 @@ const Attempt = require("../models/Attempt");
 const Answer = require("../models/Answer");
 const FinalResult = require("../models/FinalResult");
 const { authenticate } = require("../middleware/auth");
-const { evaluateCode } = require("../services/codeCompilerService");
+const { evaluateCode, evaluateForQuestion, CompilerValidationError } = require("../services/codeCompilerService");
 const { studentEvaluation } = require("../services/studentEvaluation");
 const { finalizeAttempt } = require("../services/finalizeAttempt");
 const { calculateAttemptDeadline } = require("../services/attemptDeadline");
@@ -40,7 +40,7 @@ router.post("/questions", authenticate, adminOnly, async (req, res) => {
     marks: Number(marks || 10),
     testCases: testCases || [],
     starterCode: starterCode || {},
-    allowedLanguages: allowedLanguages || ["python", "javascript", "cpp", "java", "c"],
+    allowedLanguages: allowedLanguages || ["python", "javascript", "typescript", "cpp", "java", "c"],
     timeLimitSeconds: Number(timeLimitSeconds || 2),
   });
   res.status(201).json({ created: true, questionId: String(question._id), question });
@@ -87,7 +87,7 @@ router.post("/assessments", authenticate, adminOnly, async (req, res) => {
     totalMarks: Number(totalMarks || 100),
     examinationType: "CODING",
     roundNumber: 2,
-    allowedLanguages: allowedLanguages || ["python", "javascript", "cpp", "java", "c"],
+    allowedLanguages: allowedLanguages || ["python", "javascript", "typescript", "cpp", "java", "c"],
     readinessRequirements: readinessRequirements || { camera: true, fullscreen: true, microphone: false },
     status: "PUBLISHED",
   });
@@ -134,6 +134,11 @@ router.post("/attempts/start", authenticate, async (req, res) => {
   if (!attempt) {
     const startedAt = new Date();
     const expiresAt = calculateAttemptDeadline(startedAt, exam, 90);
+    if (!Number.isFinite(expiresAt.getTime()) || expiresAt <= startedAt) {
+      return res.status(409).json({
+        error: "This examination access window has ended.",
+      });
+    }
     const paperSet = await PaperSet.findOne({ examId }).lean();
     const assignedQuestionIds = paperSet?.questionIds || [];
     const newAttempt = await Attempt.create({
@@ -227,12 +232,28 @@ router.post("/executions", authenticate, async (req, res) => {
     return res.status(409).json({ error: "This question has no test cases for the requested execution." });
   }
 
-  const evaluation = await evaluateCode({
-    code: sourceCode,
-    language: language || "javascript",
-    testCases: testCasesToRun,
-    timeLimitSeconds: question.timeLimitSeconds || 2,
-  });
+  let evaluation;
+  try {
+    evaluation = await evaluateForQuestion({
+      attempt,
+      question,
+      code: sourceCode,
+      language: language || "javascript",
+      testCases: testCasesToRun,
+    });
+  } catch (err) {
+    if (err instanceof CompilerValidationError || err?.name === "CompilerValidationError") {
+      return res.status(err.statusCode || 400).json({ error: err.message });
+    }
+    throw err;
+  }
+
+  if (evaluation.runnerUnavailable || evaluation.systemError) {
+    return res.status(503).json({
+      error: evaluation.error || "Code execution service is temporarily unavailable. Please try again.",
+      retryable: true,
+    });
+  }
 
   const evalResult = studentEvaluation(evaluation);
   const firstResult = evalResult.testResults[0] || {};
@@ -243,7 +264,7 @@ router.post("/executions", authenticate, async (req, res) => {
     attemptId: String(attempt._id),
     questionId,
     language: language || "javascript",
-    stdout: firstResult.actualOutput || evalResult.output || "",
+    stdout: firstResult.actualOutput || "",
     stderr: firstResult.error || null,
     executionTimeMs: firstResult.executionTimeMs || 0,
     evalResult,

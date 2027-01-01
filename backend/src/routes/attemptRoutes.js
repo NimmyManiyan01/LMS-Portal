@@ -334,7 +334,7 @@ router.post("/:attemptId/feedback", authenticate, async (req, res) => {
 });
 
 const { storeStudentSignal, getSessionState, clearSession } = require("../services/webrtcSignaling");
-const { evaluateCode } = require("../services/codeCompilerService");
+const { evaluateCode, evaluateForQuestion, CompilerValidationError } = require("../services/codeCompilerService");
 const { studentEvaluation } = require("../services/studentEvaluation");
 
 router.post("/:attemptId/run-code", authenticate, async (req, res) => {
@@ -364,13 +364,30 @@ router.post("/:attemptId/run-code", authenticate, async (req, res) => {
     return res.status(409).json({ error: "This question has no public test cases. Enter custom input to run your code." });
   }
 
-  const evalResult = await evaluateCode({
-    code,
-    language: language || "javascript",
-    testCases: testCasesToRun,
-    timeLimitSeconds: question.timeLimitSeconds || 2,
-  });
+  let evaluation;
+  try {
+    evaluation = await evaluateForQuestion({
+      attempt,
+      question,
+      code,
+      language: language || "javascript",
+      testCases: testCasesToRun,
+    });
+  } catch (err) {
+    if (err instanceof CompilerValidationError || err?.name === "CompilerValidationError") {
+      return res.status(err.statusCode || 400).json({ error: err.message });
+    }
+    throw err;
+  }
 
+  if (evaluation.runnerUnavailable || evaluation.systemError) {
+    return res.status(503).json({
+      error: evaluation.error || "Code execution service is temporarily unavailable. Please try again.",
+      retryable: true,
+    });
+  }
+
+  const evalResult = studentEvaluation(evaluation);
   const firstResult = evalResult.testResults[0] || {};
 
   res.json({
@@ -378,7 +395,7 @@ router.post("/:attemptId/run-code", authenticate, async (req, res) => {
     attemptId: String(attempt._id),
     questionId,
     language: language || "javascript",
-    stdout: firstResult.actualOutput || evalResult.output || "",
+    stdout: firstResult.actualOutput || "",
     stderr: firstResult.error || null,
     executionTimeMs: firstResult.executionTimeMs || 0,
     evalResult,
@@ -409,12 +426,32 @@ router.post("/:attemptId/submit-code", authenticate, async (req, res) => {
     return res.status(409).json({ error: "This coding question has no grading test cases. Contact the examination administrator." });
   }
 
-  const evalResult = await evaluateCode({
-    code,
-    language: language || "javascript",
-    testCases: question.testCases,
-    timeLimitSeconds: question.timeLimitSeconds || 2,
-  });
+  let evalResult;
+  try {
+    evalResult = await evaluateForQuestion({
+      attempt,
+      question,
+      code,
+      language: language || "javascript",
+      testCases: question.testCases,
+    });
+  } catch (err) {
+    if (err instanceof CompilerValidationError || err?.name === "CompilerValidationError") {
+      return res.status(err.statusCode || 400).json({ error: err.message });
+    }
+    throw err;
+  }
+
+  if (
+    evalResult.runnerUnavailable ||
+    evalResult.systemError ||
+    !Number.isFinite(evalResult.scoreRatio)
+  ) {
+    return res.status(503).json({
+      error: evalResult.error || "Code execution service is temporarily unavailable. Please try again.",
+      retryable: true,
+    });
+  }
 
   const stillOpen = isAttemptOpen(attempt) && await Attempt.exists({
     _id: attempt._id,

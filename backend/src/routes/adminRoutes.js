@@ -1361,7 +1361,7 @@ const importQuestionRow = (row, rowNumber) => {
       .split(/[|,;]/)
       .map((language) => language.trim().toLowerCase())
       .filter(Boolean);
-    const supportedLanguages = ["javascript", "python", "java", "cpp", "c", "csharp"];
+    const supportedLanguages = ["javascript", "typescript", "python", "java", "cpp", "c"];
     if (!questionTitle) errors.push("Question Title is required for coding questions");
     if (!inputFormat) errors.push("Input Format is required for coding questions");
     if (!outputFormat) errors.push("Output Format is required for coding questions");
@@ -1788,7 +1788,7 @@ router.get(
         ["Question type", "Required fields"],
         ["MCQ", "Question Text, Category, Difficulty, Marks, Options A-D, Correct Answer, and Status."],
         ["CODING", "Question Text, Question Title, Category, Difficulty, Marks, Input Format, Output Format, Constraints, Allowed Languages, limits, Starter Code JSON, and Test Cases JSON."],
-        ["Allowed Languages", "Use pipe-separated values: javascript|python|cpp|java|c|csharp"],
+        ["Allowed Languages", "Use pipe-separated values: javascript|typescript|python|cpp|java|c"],
         ["Test Cases JSON", "Provide a JSON array with at least one public case (isHidden false) and one hidden case (isHidden true). Every case needs input and expectedOutput."],
         ["Starter Code JSON", "Provide a JSON object keyed by language. Use \\n inside JSON strings for line breaks."],
         ["Status", "Use DRAFT while reviewing. ACTIVE coding rows must contain the complete required configuration."],

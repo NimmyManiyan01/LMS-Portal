@@ -41,7 +41,7 @@ const schema = new mongoose.Schema(
     },
     allowedLanguages: {
       type: [String],
-      default: ["javascript", "python", "java", "cpp", "c"],
+      default: ["javascript", "typescript", "python", "java", "cpp", "c"],
     },
     starterCode: {
       type: Map,

@@ -125,8 +125,8 @@ export function QuestionBankPage({
     const hasConstraints = Boolean(String(q.constraints || "").trim())
     const hasMarks = Number(q.marks || 0) > 0
     const testCases = Array.isArray(q.testCases) ? q.testCases : []
-    const hasSample = testCases.some((tc) => !tc.isHidden && String(tc.input || "").trim() && String(tc.expectedOutput || "").trim())
-    const hasHidden = testCases.some((tc) => tc.isHidden && String(tc.input || "").trim() && String(tc.expectedOutput || "").trim())
+    const hasSample = testCases.some((tc: { isHidden?: boolean; input?: string; expectedOutput?: string }) => !tc.isHidden && String(tc.input || "").trim() && String(tc.expectedOutput || "").trim())
+    const hasHidden = testCases.some((tc: { isHidden?: boolean; input?: string; expectedOutput?: string }) => tc.isHidden && String(tc.input || "").trim() && String(tc.expectedOutput || "").trim())
     return hasText && hasInput && hasOutput && hasConstraints && hasMarks && hasSample && hasHidden
   }
 
@@ -960,9 +960,10 @@ export function QuestionBankPage({
                       {[
                         { key: "python", label: "Python 3" },
                         { key: "javascript", label: "JavaScript (Node.js)" },
-                        { key: "java", label: "Java" },
-                        { key: "cpp", label: "C++" },
-                        { key: "c", label: "C" },
+                        { key: "typescript", label: "TypeScript" },
+                        { key: "java", label: "Java 21" },
+                        { key: "cpp", label: "C++ 17" },
+                        { key: "c", label: "C 11" },
                       ].map((lang) => {
                         const selectedLangs = editForm.allowedLanguages || []
                         const isSelected = selectedLangs.includes(lang.key)

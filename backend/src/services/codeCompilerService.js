@@ -1,264 +1,397 @@
-const vm = require("vm");
-const { execFile } = require("child_process");
-const fs = require("fs");
-const fsPromises = require("fs").promises;
-const path = require("path");
-const os = require("os");
+﻿const Exam = require("../models/Exam");
+const { defaultAdapter, GoJudgeError, withTimeout } = require("./goJudgeAdapter");
+const {
+  resolveLanguage,
+  isLanguageAllowed,
+  listSupportedLanguages,
+  resolveEffectiveAllowedLanguages,
+} = require("./languageRegistry");
 
-const DEFAULT_TIMEOUT_MS = 2000;
+const DEFAULT_TIMEOUT_SECONDS = 2;
+const DEFAULT_MEMORY_LIMIT_MB = 256;
 
-// Lightweight concurrency limiter for child processes
-let activeExecutions = 0;
-const MAX_CONCURRENT_EXECUTIONS = 8;
-const executionQueue = [];
-
-function acquireExecutionSlot() {
-  if (activeExecutions < MAX_CONCURRENT_EXECUTIONS) {
-    activeExecutions++;
-    return Promise.resolve();
-  }
-  return new Promise((resolve) => executionQueue.push(resolve));
-}
-
-function releaseExecutionSlot() {
-  activeExecutions--;
-  if (executionQueue.length > 0) {
-    activeExecutions++;
-    const next = executionQueue.shift();
-    next();
+class CompilerValidationError extends Error {
+  constructor(message, statusCode = 400) {
+    super(message);
+    this.name = "CompilerValidationError";
+    this.statusCode = statusCode;
   }
 }
 
-const LANGUAGE_VERSIONS = {
-  python: "Python 3.11.4",
-  javascript: "Node.js 20.10.0",
-  cpp: "GCC 13.2.0 (C++17)",
-  c: "GCC 13.2.0 (C11)",
-  java: "OpenJDK 17.0.8",
-};
+function parsePositiveInt(value, fallback) {
+  const parsed = Number(value);
+  return Number.isInteger(parsed) && parsed > 0 ? parsed : fallback;
+}
+
+function getRequestLimits() {
+  return {
+    maxSourceBytes: parsePositiveInt(process.env.GO_JUDGE_MAX_SOURCE_BYTES, 65536),
+    maxStdinBytes: parsePositiveInt(process.env.GO_JUDGE_MAX_STDIN_BYTES, 1048576),
+    maxTestCases: parsePositiveInt(process.env.GO_JUDGE_MAX_TEST_CASES, 50),
+  };
+}
+
+const LANGUAGE_VERSIONS = Object.fromEntries(
+  listSupportedLanguages().map((id) => [id, resolveLanguage(id).version]),
+);
 
 function normalizeOutput(output) {
   if (output === null || output === undefined) return "";
   return String(output).replace(/\r\n/g, "\n").trim();
 }
 
-/**
- * Execute JavaScript source code inside isolated Node VM sandbox
- */
-async function executeJavaScript(code, input, timeoutMs = DEFAULT_TIMEOUT_MS) {
-  const startTime = Date.now();
-  let consoleLogs = [];
-
-  const sandbox = {
-    input,
-    console: {
-      log: (...args) => consoleLogs.push(args.map(String).join(" ")),
-      error: (...args) => consoleLogs.push(args.map(String).join(" ")),
-    },
-    Math,
-    JSON,
-    Array,
-    Object,
-    String,
-    Number,
-    Boolean,
-    parseInt,
-    parseFloat,
-    isNaN,
-  };
-
-  const context = vm.createContext(sandbox);
-  const wrappedCode = `
-    (function() {
-      ${code}
-      if (typeof solve === "function") {
-        return solve(input);
-      }
-      return undefined;
-    })()
-  `;
-
-  try {
-    const script = new vm.Script(wrappedCode);
-    const result = script.runInContext(context, { timeout: timeoutMs });
-    const executionTimeMs = Date.now() - startTime;
-    const output = result !== undefined ? String(result) : consoleLogs.join("\n");
-
-    return {
-      output: normalizeOutput(output),
-      executionTimeMs,
-      error: null,
-      status: "ACCEPTED",
-    };
-  } catch (err) {
-    const executionTimeMs = Date.now() - startTime;
-    const isTimeout = err.code === "ERR_SCRIPT_EXECUTION_TIMEOUT" || executionTimeMs >= timeoutMs;
-    return {
-      output: consoleLogs.join("\n"),
-      executionTimeMs,
-      error: err.message,
-      status: isTimeout ? "TIME_LIMIT_EXCEEDED" : "RUNTIME_ERROR",
-    };
-  }
+function extractFilesText(result, name) {
+  const value = result?.files?.[name];
+  return typeof value === "string" ? value : "";
 }
 
-/**
- * Execute Python source code via CLI process with sandbox isolation and timeout
- */
-async function executePython(code, input, timeoutMs = DEFAULT_TIMEOUT_MS) {
-  const startTime = Date.now();
-  const tmpDir = os.tmpdir();
-  const fileId = `kgs_py_${Date.now()}_${Math.random().toString(36).substring(2, 7)}.py`;
-  const filePath = path.join(tmpDir, fileId);
+const RUNNER_FAILURE = "Code execution service is temporarily unavailable. Please try again.";
+const GRADABLE_STATUSES = new Set([
+  "Accepted", "Nonzero Exit Status", "Signalled",
+  "Time Limit Exceeded", "Memory Limit Exceeded", "Output Limit Exceeded",
+]);
 
-  const runnerCode = `
-import sys, json
-
-input_val = ${JSON.stringify(input)}
-
-${code}
-
-try:
-    if 'solve' in locals() and callable(locals()['solve']):
-        res = solve(input_val)
-        if res is not None:
-            print(res)
-except Exception as e:
-    sys.stderr.write(str(e))
-    sys.exit(1)
-`;
-
+// Each plan sends exactly one command. Never grade a partial or ambiguous reply.
+async function runOne(adapter, deadline, command, artifact) {
+  let batch;
   try {
-    await acquireExecutionSlot();
-    await fsPromises.writeFile(filePath, runnerCode, "utf8");
+    batch = await withTimeout(deadline - performance.now(), signal => adapter.run([command], { signal }));
+    if (performance.now() >= deadline) throw new GoJudgeError(RUNNER_FAILURE);
+  } catch {
+    // Includes transport failures while streaming the response body.
+    throw new GoJudgeError(RUNNER_FAILURE);
+  }
+  const result = Array.isArray(batch) && batch.length === 1 ? batch[0] : null;
+  if (!result || !GRADABLE_STATUSES.has(result.status) ||
+      !Number.isSafeInteger(result.exitStatus) || result.exitStatus < 0 ||
+      (result.error != null && typeof result.error !== "string") ||
+      [result.time, result.runTime].some(v => v !== undefined && (!Number.isFinite(v) || v < 0)) ||
+      (result.files !== undefined && (!result.files || Array.isArray(result.files) ||
+        typeof result.files !== "object" || Object.values(result.files).some(v => typeof v !== "string"))) ||
+      (result.fileError !== undefined && !Array.isArray(result.fileError))) {
+    throw new GoJudgeError(RUNNER_FAILURE);
+  }
 
-    return await new Promise((resolve) => {
-      execFile(
-        "python",
-        [filePath],
-        { timeout: timeoutMs, maxBuffer: 1024 * 1024 },
-        async (err, stdout, stderr) => {
-          const executionTimeMs = Date.now() - startTime;
-          try {
-            await fsPromises.unlink(filePath);
-          } catch (_) {}
-          releaseExecutionSlot();
-
-          if (err) {
-            const isTimeout = err.killed;
-            return resolve({
-              output: normalizeOutput(stdout),
-              executionTimeMs,
-              error: isTimeout ? "Time Limit Exceeded (TLE)" : (stderr || err.message),
-              status: isTimeout ? "TIME_LIMIT_EXCEEDED" : "RUNTIME_ERROR",
-            });
-          }
-          if (stderr && stderr.trim()) {
-            return resolve({
-              output: normalizeOutput(stdout),
-              executionTimeMs,
-              error: normalizeOutput(stderr),
-              status: "RUNTIME_ERROR",
-            });
-          }
-          resolve({
-            output: normalizeOutput(stdout),
-            executionTimeMs,
-            error: null,
-            status: "ACCEPTED",
-          });
-        },
-      );
+  const { status, exitStatus, files, fileIds, fileError } = result;
+  if (status === "Accepted") {
+    const id = fileIds?.[artifact];
+    const missingOutput = artifact
+      ? typeof id !== "string" || !id.trim()
+      : typeof files?.stdout !== "string";
+    if (exitStatus !== 0 || result.error || fileError?.length || missingOutput) {
+      throw new GoJudgeError(RUNNER_FAILURE);
+    }
+  } else {
+    // A failed compilation may itself leave no executable to copy out.
+    const unexpectedFileError = fileError?.some(entry => {
+      if (artifact && entry?.name === artifact && entry.type === "CopyOutOpen") return false;
+      return !(status === "Output Limit Exceeded" && entry?.type === "CollectSizeExceeded" &&
+        ["stdout", "stderr"].includes(entry.name));
     });
-  } catch (err) {
-    releaseExecutionSlot();
-    try {
-      await fsPromises.unlink(filePath);
-    } catch (_) {}
-    return {
-      output: "",
-      executionTimeMs: Date.now() - startTime,
-      error: err.message,
-      status: "SYSTEM_ERROR",
-    };
+    if (unexpectedFileError ||
+        (exitStatus === 0 && (status === "Nonzero Exit Status" || status === "Signalled"))) {
+      throw new GoJudgeError(RUNNER_FAILURE);
+    }
   }
+  return result;
 }
 
+function mapRunResult(res, expectedOutput, languageVersion) {
+  const stdout = extractFilesText(res, "stdout");
+  const stderr = extractFilesText(res, "stderr");
+  const actualOutput = normalizeOutput(stdout);
+  const executionTimeMs = Math.round((res?.time || res?.runTime || 0) / 1e6);
+  const goStatus = res?.status || "Internal Error";
+
+  if (goStatus === "Accepted" && res?.exitStatus === 0) {
+    const passed = actualOutput === expectedOutput;
+    return {
+      passed,
+      status: passed ? "ACCEPTED" : "WRONG_ANSWER",
+      actualOutput,
+      executionTimeMs,
+      error: stderr.trim() ? normalizeOutput(stderr) : null,
+      languageVersion,
+    };
+  }
+
+  if (goStatus === "Time Limit Exceeded") {
+    return {
+      passed: false,
+      status: "TIME_LIMIT_EXCEEDED",
+      actualOutput,
+      executionTimeMs,
+      error: normalizeOutput(stderr) || "Time Limit Exceeded",
+      languageVersion,
+    };
+  }
+
+  if (goStatus === "Memory Limit Exceeded") {
+    return {
+      passed: false,
+      status: "MEMORY_LIMIT_EXCEEDED",
+      actualOutput,
+      executionTimeMs,
+      error: normalizeOutput(stderr) || "Memory Limit Exceeded",
+      languageVersion,
+    };
+  }
+
+  if (goStatus === "Output Limit Exceeded") {
+    return {
+      passed: false,
+      status: "OUTPUT_LIMIT_EXCEEDED",
+      actualOutput,
+      executionTimeMs,
+      error: normalizeOutput(stderr) || "Output Limit Exceeded",
+      languageVersion,
+    };
+  }
+
+  if (goStatus === "Nonzero Exit Status" || goStatus === "Signalled") {
+    const detail =
+      normalizeOutput(stderr) ||
+      res?.error ||
+      (goStatus === "Signalled"
+        ? `Process terminated with signal ${res?.exitStatus ?? "unknown"}`
+        : `Process exited with status ${res?.exitStatus ?? 1}`);
+    return {
+      passed: false,
+      status: "RUNTIME_ERROR",
+      actualOutput,
+      executionTimeMs,
+      error: detail,
+      languageVersion,
+    };
+  }
+
+  throw new GoJudgeError(RUNNER_FAILURE);
+}
+
+function buildUniformFailureResults(testCases, { status, error, languageVersion }) {
+  return testCases.map((tc, index) => ({
+    testCaseId: tc.id || String(index + 1),
+    passed: false,
+    status,
+    input: tc.input || "",
+    expectedOutput: normalizeOutput(tc.expectedOutput || ""),
+    actualOutput: "",
+    executionTimeMs: 0,
+    error,
+    isHidden: Boolean(tc.isHidden),
+    languageVersion,
+  }));
+}
+
+function validateEvaluationRequest({ code, language, allowedLanguages, testCases }) {
+  const limits = getRequestLimits();
+  if (typeof code !== "string" || !code.trim()) {
+    throw new CompilerValidationError("Source code is required.", 400);
+  }
+  if (Buffer.byteLength(code, "utf8") > limits.maxSourceBytes) {
+    throw new CompilerValidationError(
+      `Source code exceeds the maximum allowed size (${limits.maxSourceBytes} bytes).`,
+      400,
+    );
+  }
+
+  const langSpec = resolveLanguage(language);
+  if (!langSpec) {
+    throw new CompilerValidationError(`Unsupported language: ${String(language || "")}`, 400);
+  }
+  if (allowedLanguages !== undefined && allowedLanguages !== null) {
+    if (!isLanguageAllowed(langSpec.id, allowedLanguages)) {
+      throw new CompilerValidationError(
+        `Language '${langSpec.id}' is not allowed for this question.`,
+        400,
+      );
+    }
+  }
+
+  if (!Array.isArray(testCases)) {
+    throw new CompilerValidationError("testCases must be an array.", 400);
+  }
+  if (testCases.length > limits.maxTestCases) {
+    throw new CompilerValidationError(
+      `Too many test cases (maximum ${limits.maxTestCases}).`,
+      400,
+    );
+  }
+  for (const tc of testCases) {
+    const inputStr = tc?.input === undefined || tc?.input === null ? "" : String(tc.input);
+    if (Buffer.byteLength(inputStr, "utf8") > limits.maxStdinBytes) {
+      throw new CompilerValidationError(
+        `Test case input exceeds the maximum allowed size (${limits.maxStdinBytes} bytes).`,
+        400,
+      );
+    }
+  }
+
+  return langSpec;
+}
+
+const activeByStudent = new Map();
+
 /**
- * Main evaluation entry point with support for execution statuses and pinned language versions
+ * Evaluate source code against test cases inside the isolated go-judge runner.
+ * Never falls back to host execution.
  */
 async function evaluateCode({
   code,
   language = "javascript",
+  allowedLanguages,
   testCases = [],
-  timeLimitSeconds = 2,
+  timeLimitSeconds = DEFAULT_TIMEOUT_SECONDS,
+  memoryLimitMB = DEFAULT_MEMORY_LIMIT_MB,
+  adapter = defaultAdapter,
+  studentId,
+  onValidated,
 }) {
-  const timeoutMs = (timeLimitSeconds || 2) * 1000;
-  const testResults = [];
-  let passCount = 0;
-  let totalWeight = 0;
-  let earnedWeight = 0;
+  const langSpec = validateEvaluationRequest({ code, language, allowedLanguages, testCases });
+  const plan = langSpec.buildExecutionPlan(code, { timeLimitSeconds, memoryLimitMB });
 
-  for (const tc of testCases) {
-    const input = tc.input || "";
-    const expectedOutput = normalizeOutput(tc.expectedOutput || "");
-    const weight = Number(tc.weightage || 1);
-    totalWeight += weight;
+  if (onValidated) await onValidated(langSpec.id);
 
-    let res = null;
-    if (language === "python") {
-      res = await executePython(code, input, timeoutMs);
-    } else if (language === "javascript" || language === "js") {
-      res = await executeJavaScript(code, input, timeoutMs);
-    } else {
-      // Default / fallback to JS sandbox for other supported languages in secure container runner
-      res = await executeJavaScript(code, input, timeoutMs);
+  // One monotonic budget spans queue waits, compilation and every test case.
+  const deadline = performance.now() + parsePositiveInt(process.env.GO_JUDGE_EVALUATION_TIMEOUT_MS, 120000);
+  const student = studentId ? String(studentId) : null;
+  let admitted = false;
+  let compiledFileId = null;
+  try {
+    if (student) {
+      const count = activeByStudent.get(student) || 0;
+      if (count >= parsePositiveInt(process.env.GO_JUDGE_MAX_PER_STUDENT, 2)) {
+        throw new GoJudgeError(RUNNER_FAILURE, { code: "RUNNER_BUSY" });
+      }
+      activeByStudent.set(student, count + 1);
+      admitted = true;
+    }
+    if (langSpec.compiled) {
+      const compResult = await runOne(adapter, deadline, plan.compileCmd, plan.artifact);
+      const compStderr = normalizeOutput(extractFilesText(compResult, "stderr"));
+      const compStdout = normalizeOutput(extractFilesText(compResult, "stdout"));
+
+      if (compResult?.status !== "Accepted" || compResult?.exitStatus !== 0) {
+        const diagnostic =
+          compStderr ||
+          compStdout ||
+          compResult?.error ||
+          `Compilation failed (${compResult?.status || "error"})`;
+        const testResults = buildUniformFailureResults(testCases, {
+          status: "COMPILATION_ERROR",
+          error: diagnostic,
+          languageVersion: langSpec.version,
+        });
+        return {
+          passed: false,
+          passCount: 0,
+          totalTestCases: testCases.length,
+          scoreRatio: 0,
+          compilationError: diagnostic,
+          testResults,
+        };
+      }
+
+      compiledFileId = compResult.fileIds[plan.artifact];
     }
 
-    const actualOutput = normalizeOutput(res.output);
-    let status = res.status || "ACCEPTED";
-    let passed = false;
+    const testResults = [];
+    let passCount = 0;
+    let totalWeight = 0;
+    let earnedWeight = 0;
 
-    if (status === "ACCEPTED") {
-      if (actualOutput === expectedOutput) {
-        passed = true;
-        status = "ACCEPTED";
+    for (const tc of testCases) {
+      const input = tc.input === undefined || tc.input === null ? "" : String(tc.input);
+      const expectedOutput = normalizeOutput(tc.expectedOutput || "");
+      const weight = Number(tc.weightage || 1);
+      totalWeight += weight;
+
+      const cmd = plan.buildRunCmd(input, compiledFileId);
+      const runResult = await runOne(adapter, deadline, cmd);
+      const mapped = mapRunResult(runResult, expectedOutput, langSpec.version);
+
+      if (mapped.passed) {
         passCount += 1;
         earnedWeight += weight;
-      } else {
-        passed = false;
-        status = "WRONG_ANSWER";
       }
+
+      testResults.push({
+        testCaseId: tc.id || String(testResults.length + 1),
+        passed: mapped.passed,
+        status: mapped.status,
+        input,
+        expectedOutput,
+        actualOutput: mapped.actualOutput,
+        executionTimeMs: mapped.executionTimeMs,
+        error: mapped.error,
+        isHidden: Boolean(tc.isHidden),
+        languageVersion: mapped.languageVersion,
+      });
     }
 
-    testResults.push({
-      testCaseId: tc.id || String(testResults.length + 1),
-      passed,
-      status,
-      input,
-      expectedOutput,
-      actualOutput,
-      executionTimeMs: res.executionTimeMs,
-      error: res.error,
-      isHidden: Boolean(tc.isHidden),
-      languageVersion: LANGUAGE_VERSIONS[language] || LANGUAGE_VERSIONS.javascript,
-    });
+    const scoreRatio = totalWeight > 0 ? earnedWeight / totalWeight : 0;
+    return {
+      passed: passCount === testCases.length,
+      passCount,
+      totalTestCases: testCases.length,
+      scoreRatio,
+      testResults,
+    };
+  } catch (err) {
+    if (err instanceof GoJudgeError || err?.name === "GoJudgeError") {
+      return {
+        passed: false,
+        passCount: 0,
+        totalTestCases: testCases.length,
+        scoreRatio: null,
+        retryable: true,
+        systemError: true,
+        runnerUnavailable: true,
+        error: RUNNER_FAILURE,
+        testResults: buildUniformFailureResults(testCases, {
+          status: "SYSTEM_ERROR",
+          error: RUNNER_FAILURE,
+          languageVersion: langSpec.version,
+        }),
+      };
+    }
+    throw err;
+  } finally {
+    if (admitted) {
+      const remaining = activeByStudent.get(student) - 1;
+      if (remaining) activeByStudent.set(student, remaining);
+      else activeByStudent.delete(student);
+    }
+    if (compiledFileId) {
+      // Cleanup has its own timeout and must not delay or replace a grade.
+      void Promise.resolve().then(() => adapter.deleteFile(compiledFileId)).catch(() => {
+        console.warn("[compiler] Runner artifact cleanup failed.");
+      });
+    }
   }
+}
 
-  const scoreRatio = totalWeight > 0 ? earnedWeight / totalWeight : 0;
-
-  return {
-    passed: passCount === testCases.length,
-    passCount,
-    totalTestCases: testCases.length,
-    scoreRatio,
-    testResults,
-  };
+async function evaluateForQuestion({ attempt, question, code, language, testCases, onValidated }) {
+  const exam = attempt?.examId
+    ? await Exam.findById(attempt.examId).select("allowedLanguages").lean()
+    : null;
+  const allowedLanguages = resolveEffectiveAllowedLanguages(question, exam);
+  return evaluateCode({
+    studentId: attempt?.studentId,
+    onValidated,
+    code,
+    language: language || "javascript",
+    allowedLanguages,
+    testCases,
+    timeLimitSeconds: question?.timeLimitSeconds || DEFAULT_TIMEOUT_SECONDS,
+    memoryLimitMB: question?.memoryLimitMB || DEFAULT_MEMORY_LIMIT_MB,
+  });
 }
 
 module.exports = {
   evaluateCode,
-  executeJavaScript,
-  executePython,
+  evaluateForQuestion,
+  CompilerValidationError,
   LANGUAGE_VERSIONS,
+  normalizeOutput,
 };

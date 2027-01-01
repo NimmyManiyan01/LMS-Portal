@@ -100,24 +100,25 @@ export function CodingExamPlayer({
   // Admin-approved languages for this examination
   const allowedLangs: string[] = (exam?.allowedLanguages && exam.allowedLanguages.length)
     ? exam.allowedLanguages
-    : ["javascript", "python", "cpp", "java", "c"]
+    : ["javascript", "typescript", "python", "cpp", "java", "c"]
 
-  // Starter code templates per language
+  // Starter code templates per language (aligned with go-judge runner contract)
   const starterTemplates: Record<string, string> = {
-    javascript: `function solve(input) {\n  // Write your solution here\n  return input;\n}`,
-    python: `def solve(input):\n    # Write your solution here\n    return input\n`,
-    cpp: `#include <iostream>\nusing namespace std;\n\nint main() {\n    // Write your solution here\n    return 0;\n}`,
-    java: `public class Solution {\n    public static Object solve(Object input) {\n        // Write your solution here\n        return input;\n    }\n}`,
-    c: `#include <stdio.h>\n\nint main() {\n    // Write your solution here\n    return 0;\n}`,
-    csharp: `using System;\n\npublic class Program {\n    public static void Main() {\n        // Write your solution here\n    }\n}`,
+    javascript: `function solve(input) {\n  // Write your solution here\n  return input.trim();\n}`,
+    typescript: `function solve(input: string): string {\n  // Write your solution here\n  return input.trim();\n}`,
+    python: `def solve(input):\n    # Write your solution here\n    return input.strip()\n`,
+    cpp: `#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    // Read from stdin and write to stdout\n    return 0;\n}`,
+    java: `import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // Read from stdin and write to stdout\n    }\n}`,
+    c: `#include <stdio.h>\n\nint main() {\n    // Read from stdin and write to stdout\n    return 0;\n}`,
   }
 
   const languageVersions: Record<string, string> = {
-    python: "Python 3.11.4",
-    javascript: "Node.js 20.10.0",
-    cpp: "GCC 13.2.0 (C++17)",
-    c: "GCC 13.2.0 (C11)",
-    java: "OpenJDK 17.0.8",
+    python: "Python 3.13.5",
+    javascript: "Node.js v26.15.1",
+    typescript: "TypeScript 5.9.3 (Node.js v26.15.1)",
+    cpp: "GCC 14.2.0 (C++17)",
+    c: "GCC 14.2.0 (C11)",
+    java: "OpenJDK 21.0.13.1",
   }
 
   // Preserve code & state when navigating between questions or switching languages
@@ -799,15 +800,17 @@ export function CodingExamPlayer({
                   <option key={langKey} value={langKey} className="bg-[#1E3A34] text-white">
                     {langKey === "javascript"
                       ? "JavaScript (Node.js)"
-                      : langKey === "python"
-                        ? "Python 3"
-                        : langKey === "cpp"
-                          ? "C++ 17"
-                          : langKey === "java"
-                            ? "Java 11"
-                            : langKey === "c"
-                              ? "C 11"
-                              : "C#"}
+                      : langKey === "typescript"
+                        ? "TypeScript"
+                        : langKey === "python"
+                          ? "Python 3"
+                          : langKey === "cpp"
+                            ? "C++ 17"
+                            : langKey === "java"
+                              ? "Java 21"
+                              : langKey === "c"
+                                ? "C 11"
+                                : langKey}
                   </option>
                 ))}
               </select>

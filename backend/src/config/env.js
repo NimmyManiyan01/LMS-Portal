@@ -45,6 +45,35 @@ module.exports = {
   cloudinaryApiKey: process.env.CLOUDINARY_API_KEY ? process.env.CLOUDINARY_API_KEY.trim() : "",
   cloudinaryApiSecret: process.env.CLOUDINARY_API_SECRET ? process.env.CLOUDINARY_API_SECRET.trim() : "",
   cloudinaryCloudName: process.env.CLOUDINARY_CLOUD_NAME ? process.env.CLOUDINARY_CLOUD_NAME.trim() : "",
+  goJudgeUrl: process.env.GO_JUDGE_URL ? process.env.GO_JUDGE_URL.trim().replace(/\/+$/, "") : "",
+  goJudgeAuthToken: process.env.GO_JUDGE_AUTH_TOKEN ? process.env.GO_JUDGE_AUTH_TOKEN.trim() : "",
+  goJudgeTimeoutMs: Number.isInteger(Number(process.env.GO_JUDGE_TIMEOUT_MS)) && Number(process.env.GO_JUDGE_TIMEOUT_MS) > 0
+    ? Number(process.env.GO_JUDGE_TIMEOUT_MS)
+    : 30000,
+  goJudgeQueueWaitMs: Number.isInteger(Number(process.env.GO_JUDGE_QUEUE_WAIT_MS)) && Number(process.env.GO_JUDGE_QUEUE_WAIT_MS) > 0
+    ? Number(process.env.GO_JUDGE_QUEUE_WAIT_MS)
+    : 5000,
+  goJudgeMaxConcurrency: Number.isInteger(Number(process.env.GO_JUDGE_MAX_CONCURRENCY)) && Number(process.env.GO_JUDGE_MAX_CONCURRENCY) > 0
+    ? Number(process.env.GO_JUDGE_MAX_CONCURRENCY)
+    : 4,
+  goJudgeMaxQueue: Number.isInteger(Number(process.env.GO_JUDGE_MAX_QUEUE)) && Number(process.env.GO_JUDGE_MAX_QUEUE) > 0
+    ? Number(process.env.GO_JUDGE_MAX_QUEUE)
+    : 32,
+  goJudgeMaxSourceBytes: Number.isInteger(Number(process.env.GO_JUDGE_MAX_SOURCE_BYTES)) && Number(process.env.GO_JUDGE_MAX_SOURCE_BYTES) > 0
+    ? Number(process.env.GO_JUDGE_MAX_SOURCE_BYTES)
+    : 65536,
+  goJudgeMaxStdinBytes: Number.isInteger(Number(process.env.GO_JUDGE_MAX_STDIN_BYTES)) && Number(process.env.GO_JUDGE_MAX_STDIN_BYTES) > 0
+    ? Number(process.env.GO_JUDGE_MAX_STDIN_BYTES)
+    : 1048576,
+  goJudgeMaxTestCases: Number.isInteger(Number(process.env.GO_JUDGE_MAX_TEST_CASES)) && Number(process.env.GO_JUDGE_MAX_TEST_CASES) > 0
+    ? Number(process.env.GO_JUDGE_MAX_TEST_CASES)
+    : 50,
+  goJudgeEvaluationTimeoutMs: Number.isInteger(Number(process.env.GO_JUDGE_EVALUATION_TIMEOUT_MS)) && Number(process.env.GO_JUDGE_EVALUATION_TIMEOUT_MS) > 0
+    ? Number(process.env.GO_JUDGE_EVALUATION_TIMEOUT_MS)
+    : 120000,
+  goJudgeMaxPerStudent: Number.isInteger(Number(process.env.GO_JUDGE_MAX_PER_STUDENT)) && Number(process.env.GO_JUDGE_MAX_PER_STUDENT) > 0
+    ? Number(process.env.GO_JUDGE_MAX_PER_STUDENT)
+    : 2,
   clientOrigins,
   isProduction: required("NODE_ENV") === "production",
 };
