@@ -1554,27 +1554,23 @@ router.post(
         const workbook = new ExcelJS.Workbook();
         await workbook.xlsx.load(buffer);
         const sheet = workbook.worksheets[0];
+        if (!sheet)
+          return res
+            .status(400)
+            .json({ error: "The uploaded workbook contains no worksheets." });
         const headers = (sheet.getRow(1).values || [])
           .slice(1)
-          .map(normalizeImportHeader);
+          .map((cell) => normalizeImportHeader(excelCellText(cell)));
         if (!headers.includes("questiontext"))
           return res
             .status(400)
             .json({ error: "Required Question Text header is missing." });
         sheet.eachRow((line, index) => {
-          const values = line.values.slice(1);
-          if (index > 1 && values.some((value) => String(value || "").trim())) {
+          const values = (line.values || []).slice(1);
+          const decoded = values.map((value) => excelCellText(value));
+          if (index > 1 && decoded.some((value) => value.trim())) {
             const row = Object.fromEntries(
-              values.map((value, column) => [
-                headers[column],
-                typeof value === "object"
-                  ? value.text ||
-                  value.result ||
-                  (value.richText || [])
-                    .map((part) => part.text || "")
-                    .join("")
-                  : value,
-              ]),
+              headers.map((header, column) => [header, decoded[column] ?? ""]),
             );
             rows.push(importQuestionRow(row, index));
           }
@@ -1608,7 +1604,8 @@ router.post(
         }
       });
       res.json({ total: rows.length, valid, invalid, duplicates });
-    } catch {
+    } catch (err) {
+      console.error("Question import-file failed:", err?.message || err);
       res
         .status(400)
         .json({
