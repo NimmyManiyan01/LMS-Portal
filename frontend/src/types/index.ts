@@ -1,4 +1,14 @@
-export type ExamStatus = "ELIGIBLE" | "UPCOMING" | "COMPLETED" | "RESULTS_PENDING"
+export type ExamStatus =
+  | "ELIGIBLE"
+  | "AVAILABLE"
+  | "UPCOMING"
+  | "IN_PROGRESS"
+  | "SUBMITTED"
+  | "COMPLETED"
+  | "RESULTS_PENDING"
+  | "RESULTS_RELEASED"
+  | "EXPIRED"
+  | "CLOSED"
 
 export type AdminRole = "SUPER_ADMIN" | "EXAM_ADMIN" | "REVIEWER" | "REPORT_VIEWER"
 
@@ -77,6 +87,8 @@ export interface Question {
 
   questionText: string
 
+  questionType?: "MCQ" | "CODING" | string
+
   codeSnippet?: string
 
   options: QuestionOption[]
@@ -111,9 +123,27 @@ export interface Exam {
 
   scheduledDate: string
 
+  scheduledAt?: string
+
+  closesAt?: string
+
   startTimeText: string
 
   status: ExamStatus
+
+  nextAction?: string
+
+  roundNumber?: number
+
+  examinationType?: string
+
+  allowedLanguages?: string[]
+
+  activeAttempt?: {
+    attemptId?: string
+    startedAt?: string
+    deadline?: string
+  } | null
 
   negativeMarking: number
 

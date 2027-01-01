@@ -70,9 +70,9 @@ export function SystemCheckModal({
     set("browser", "CHECKING")
     setError("")
     const ok = !!(
-      window.fetch &&
+      typeof window.fetch === "function" &&
       window.localStorage &&
-      document.documentElement.requestFullscreen &&
+      typeof document.documentElement.requestFullscreen === "function" &&
       document.fullscreenEnabled !== false
     )
     setBrowser(name())
