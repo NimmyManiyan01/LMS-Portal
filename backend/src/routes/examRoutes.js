@@ -133,10 +133,12 @@ router.post(
     }).lean();
 
     if (active && new Date(active.expiresAt) <= new Date()) {
-      return res.status(409).json({ error: "The previous attempt expired and is awaiting automatic finalization." });
-    }
-
-    if (active)
+      await finalizeAttempt({
+        attemptId: active._id,
+        studentId: req.student.id,
+        reason: "TIMER_EXPIRY",
+      }).catch(() => null);
+    } else if (active) {
       return res.json({
         attemptId: String(active._id),
         examName: exam.title,
@@ -146,16 +148,17 @@ router.post(
         serverTime: new Date(),
         durationSeconds: Math.max(
           0,
-          Math.ceil((new Date(active.expiresAt) - Date.now()) / 1000),
+          Math.ceil((new Date(active.expiresAt).getTime() - Date.now()) / 1000),
         ),
       });
+    }
 
     const attemptCount = await Attempt.countDocuments({
       examId: exam._id,
       studentId: req.student.id,
     });
     if (attemptCount >= (exam.maxAttempts || 1))
-      return res.status(409).json({ error: "Maximum attempts reached" });
+      return res.status(409).json({ error: "Maximum attempts reached for this examination." });
 
     const sets = await PaperSet.find({
       examId: exam._id,
