@@ -129,7 +129,7 @@ export function StudentLoginPage({
   onRegister,
   onAuthenticated,
 }: Props) {
-  const [email, setEmail] = useState(initialEmail);
+  const [email, setEmail] = useState(initialEmail || "harshavardhandevang@gmail.com");
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
   const [step, setStep] = useState<"EMAIL" | "OTP">("EMAIL");
   const [loading, setLoading] = useState(false);
