@@ -1,13 +1,13 @@
 export function getApiBaseUrl(): string {
   const envUrl = import.meta.env.VITE_API_URL
 
-  if (!envUrl || envUrl === "." || envUrl === "./") {
-    if (envUrl === "." || envUrl === "./") return "."
-
-    return "https://kgs-lms-backend-cafdhmc2gtdtfde4.centralindia-01.azurewebsites.net"
+  if (!envUrl || !envUrl.trim()) {
+    throw new Error(
+      "Missing required environment variable: VITE_API_URL. Please specify VITE_API_URL in your .env configuration.",
+    )
   }
 
-  return envUrl.replace(/\/$/, "")
+  return envUrl.trim().replace(/\/$/, "")
 }
 
 export const API_BASE_URL = getApiBaseUrl()

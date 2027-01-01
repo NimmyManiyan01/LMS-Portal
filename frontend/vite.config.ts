@@ -69,7 +69,7 @@ export default defineConfig(({ mode }) => {
 
       proxy: {
         "/api": {
-          target: process.env.VITE_API_URL || "https://kgs-lms-backend-cafdhmc2gtdtfde4.centralindia-01.azurewebsites.net",
+          target: process.env.VITE_API_URL,
 
           changeOrigin: true,
 
