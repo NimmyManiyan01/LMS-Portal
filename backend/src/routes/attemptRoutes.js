@@ -62,25 +62,21 @@ router.get("/:attemptId/questions", authenticate, async (req, res) => {
   const attempt = await findOwnedAttempt(req, res);
   if (!attempt) return;
   const exam = await Exam.findById(attempt.examId).lean();
-  const isCodingExam = exam?.examinationType === "CODING" || exam?.roundNumber === 2;
-  const codingFilter = isCodingExam
-    ? { questionType: "CODING", "testCases.0": { $exists: true } }
-    : {};
+  const isCodingExam = String(exam?.examinationType || "").toUpperCase() === "CODING" || exam?.roundNumber === 2;
   const loadQuestions = (ids) => Question.collection.find(
-    { _id: { $in: ids }, ...codingFilter },
+    { _id: { $in: ids } },
     { projection: { correctOptionId: 0, explanation: 0, referenceSolution: 0, __v: 0 } },
   ).toArray();
 
   let assignedIds = attempt.assignedQuestionIds || [];
   let questions = await loadQuestions(assignedIds);
-  if (isCodingExam && (!questions.length || questions.length !== assignedIds.length) &&
-      attempt.status === "IN_PROGRESS") {
+  if (isCodingExam && !questions.length && attempt.status === "IN_PROGRESS") {
     const paperSet = await PaperSet.findOne({
       _id: attempt.paperSetId, examId: attempt.examId,
     }).lean();
     const paperIds = paperSet?.questionIds || [];
     const paperQuestions = await loadQuestions(paperIds);
-    if (paperQuestions.length && paperQuestions.length === paperIds.length) {
+    if (paperQuestions.length) {
       const updated = await Attempt.updateOne(
         { _id: attempt._id, status: "IN_PROGRESS", assignedQuestionIds: assignedIds },
         { $set: { assignedQuestionIds: paperIds } },
@@ -93,7 +89,7 @@ router.get("/:attemptId/questions", authenticate, async (req, res) => {
     }
   }
 
-  if (!questions.length || (isCodingExam && questions.length !== assignedIds.length)) {
+  if (!questions.length) {
     return res.status(409).json({ error: "The assigned paper has no valid question set. Please contact the examination administrator." });
   }
 

@@ -1,0 +1,7 @@
+scripts/mongo-start.sh text eol=lf
+*.ps1 text eol=lf
+scripts/mongo-init.js text eol=lf
+*.cjs text eol=lf
+*.yml text eol=lf
+go-judge-poc/build/image-context/mount.yaml text eol=lf
+Dockerfile.portable text eol=lf

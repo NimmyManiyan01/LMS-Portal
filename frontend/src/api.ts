@@ -19,8 +19,14 @@ function authTokenKey(isAdmin: boolean): string {
   return isAdmin ? "kgs_admin_token" : "kgs_student_token"
 }
 
-export function getAuthToken(isAdmin = false): string | null {
-  return localStorage.getItem(authTokenKey(isAdmin))
+export function getAuthToken(isAdmin?: boolean): string | null {
+  if (typeof isAdmin === "boolean") {
+    return localStorage.getItem(authTokenKey(isAdmin))
+  }
+  return (
+    localStorage.getItem("kgs_student_token") ||
+    localStorage.getItem("kgs_admin_token")
+  )
 }
 
 export function setAuthToken(token: string, isAdmin = false): void {
@@ -28,13 +34,28 @@ export function setAuthToken(token: string, isAdmin = false): void {
   localStorage.removeItem("kgs_token")
 }
 
-export function clearAuthToken(isAdmin = false): void {
-  localStorage.removeItem(authTokenKey(isAdmin))
+export function clearAuthToken(isAdmin?: boolean): void {
+  if (typeof isAdmin === "boolean") {
+    localStorage.removeItem(authTokenKey(isAdmin))
+  } else {
+    localStorage.removeItem("kgs_student_token")
+    localStorage.removeItem("kgs_admin_token")
+  }
   localStorage.removeItem("kgs_token")
 }
 
-export function getAuthHeaders(isAdmin = false): Record<string, string> {
-  const token = getAuthToken(isAdmin)
+export function getAuthHeaders(
+  isAdmin?: boolean,
+  url?: string,
+): Record<string, string> {
+  const isRouteAdmin = url
+    ? /\/api\/(?:admin|auth\/admin)(?:\/|\?|$)/.test(
+        url.replace(/^https?:\/\/[^/]+/, ""),
+      )
+    : false
+  const effectiveIsAdmin =
+    typeof isAdmin === "boolean" ? isAdmin : isRouteAdmin
+  const token = getAuthToken(effectiveIsAdmin)
 
   return token ? { Authorization: `Bearer ${token}` } : {}
 }
@@ -50,18 +71,14 @@ export function getCsrfHeaders(): Record<string, string> {
 
 export async function authFetch(
   url: string,
-
   options: RequestInit = {},
-
-  isAdmin = false,
+  isAdmin?: boolean,
 ): Promise<Response> {
-  const authHeaders = getAuthHeaders(isAdmin)
+  const authHeaders = getAuthHeaders(isAdmin, url)
 
   const headers = {
     ...authHeaders,
-
     ...getCsrfHeaders(),
-
     ...(options.headers || {}),
   }
 
@@ -69,7 +86,7 @@ export async function authFetch(
     ...options,
 
     headers,
-
     credentials: "include",
   })
 }
+

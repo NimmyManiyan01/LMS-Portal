@@ -61,7 +61,7 @@ export default defineConfig(({ mode }) => {
     },
 
     server: {
-      host: process.env.FIGMA_DEV_SERVER_HOST || "0.0.0.0",
+      host: true,
 
       port: parseInt(process.env.PORT || "8443"),
 
@@ -69,7 +69,7 @@ export default defineConfig(({ mode }) => {
 
       proxy: {
         "/api": {
-          target: "http://localhost:4000",
+          target: process.env.VITE_API_URL || "http://127.0.0.1:4000",
 
           changeOrigin: true,
 
@@ -83,7 +83,7 @@ export default defineConfig(({ mode }) => {
     },
 
     preview: {
-      host: process.env.FIGMA_DEV_SERVER_HOST || "0.0.0.0",
+      host: true,
 
       port: parseInt(process.env.PORT || "8443"),
     },

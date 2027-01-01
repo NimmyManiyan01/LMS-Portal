@@ -7,7 +7,7 @@ import {
   type ReactNode,
 } from "react";
 import { StudentProfile } from "../../types";
-import { API_BASE_URL, authFetch, getCsrfHeaders, setAuthToken } from "../../api";
+import { API_BASE_URL, authFetch, clearAuthToken, getAuthToken, getCsrfHeaders, setAuthToken } from "../../api";
 import logo from "../../assets/Logo.png";
 
 interface Props {
@@ -147,9 +147,16 @@ export function StudentLoginPage({
   useEffect(() => {
     let cancelled = false;
     const path = adminLogin ? "admin/me" : "me";
+    const token = getAuthToken(adminLogin);
+    if (!token) return;
+
     authFetch(`${api}/api/auth/${path}`, { cache: "no-store" }, adminLogin)
       .then(async (response) => {
-        if (!response.ok || cancelled) return;
+        if (!response.ok) {
+          if (response.status === 401) clearAuthToken(adminLogin);
+          return;
+        }
+        if (cancelled) return;
         const data = await response.json();
         if (!cancelled && data.user?.role === (adminLogin ? "ADMIN" : "STUDENT")) onAuthenticated(data.user);
       })

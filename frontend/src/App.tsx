@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import logo from "./assets/Logo.png"
 import { Exam, AnswerState, StudentProfile } from "./types"
-import { API_BASE_URL, authFetch, clearAuthToken } from "./api"
+import { API_BASE_URL, authFetch, clearAuthToken, getAuthToken } from "./api"
 import { SystemCheckModal } from "./components/student/SystemCheckModal"
 import { ExamInstructionsModal } from "./components/student/ExamInstructionsModal"
 import { ExamPlayer } from "./components/student/ExamPlayer"
@@ -674,6 +674,10 @@ export default function App() {
 
   useEffect(() => {
     if (entryRoute === "/admin/dashboard" && !admin) {
+      if (!getAuthToken(true)) {
+        navigateEntry("/admin")
+        return
+      }
       authFetch(`${API_BASE_URL}/api/auth/admin/me`, {}, true)
         .then(async (response) => {
           if (!response.ok) throw new Error()
@@ -690,11 +694,16 @@ export default function App() {
       setDashboardLoading(true)
       setDashboardError("")
       try {
+        if (!getAuthToken(false)) {
+          clearAuthToken(false)
+          navigateEntry("/login")
+          return
+        }
         const meResponse = await authFetch(`${API_BASE_URL}/api/auth/me`, {
           cache: "no-store",
         })
         if (meResponse.status === 401) {
-          clearAuthToken()
+          clearAuthToken(false)
           navigateEntry("/login")
           return
         }
@@ -1106,7 +1115,12 @@ export default function App() {
   }
 
   if (viewState === "EXAM_PLAYER" && selectedExam) {
-    if (selectedExam.roundNumber === 2 || selectedExam.examinationType === "CODING") {
+    const isCodingAssessment =
+      selectedExam.roundNumber === 2 ||
+      String(selectedExam.examinationType || "").toUpperCase() === "CODING" ||
+      examQuestions.some((q) => String(q.questionType || "").toUpperCase() === "CODING")
+
+    if (isCodingAssessment) {
       return (
         <CodingExamPlayer
           exam={selectedExam}

@@ -49,13 +49,19 @@ async function authenticate(req, res, next) {
           return res.status(401).json({ error: "Authentication required" });
         }
         req.admin = cached.adminId;
+        if (!req.admin.id && req.admin._id) req.admin.id = String(req.admin._id);
         req.auth = {
           sub: String(cached.adminId._id || cached.adminId.id),
           role: "ADMIN",
         };
         return next();
       } else if (cached.studentId) {
+        if (cached.studentId.accountStatus && cached.studentId.accountStatus !== "ACTIVE") {
+          await cacheService.del(cacheKey);
+          return res.status(401).json({ error: "Authentication required" });
+        }
         req.student = cached.studentId;
+        if (!req.student.id && req.student._id) req.student.id = String(req.student._id);
         req.auth = {
           sub: String(cached.studentId._id || cached.studentId.id),
           role: "STUDENT",
@@ -87,11 +93,19 @@ async function authenticate(req, res, next) {
         role: "ADMIN",
       };
 
+      const adminObj = session.adminId.toObject ? session.adminId.toObject() : session.adminId;
+      if (adminObj && !adminObj.id && adminObj._id) {
+        adminObj.id = String(adminObj._id);
+      }
+
       await cacheService.set(cacheKey, {
         session: { _id: session._id, id: String(session._id), expiresAt: session.expiresAt },
-        adminId: session.adminId.toObject ? session.adminId.toObject() : session.adminId,
+        adminId: adminObj,
       }, 120);
     } else if (session.studentId) {
+      if (session.studentId.accountStatus && session.studentId.accountStatus !== "ACTIVE") {
+        return res.status(401).json({ error: "Authentication required" });
+      }
       req.student = session.studentId;
       req.auth = {
         sub: String(session.studentId._id || session.studentId.id),

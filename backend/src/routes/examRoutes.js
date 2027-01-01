@@ -237,13 +237,18 @@ router.post(
     )[0];
 
     let assignedQuestionIds;
-    if (exam.examinationType === "CODING" || exam.roundNumber === 2) {
+    const isCodingExam = String(exam.examinationType || "").toUpperCase() === "CODING" || exam.roundNumber === 2;
+    if (isCodingExam) {
       const codingQuestions = await Question.find({
         _id: { $in: paperSet.questionIds },
-        questionType: "CODING",
-        "testCases.0": { $exists: true },
-      }).select("_id").lean();
-      if (!codingQuestions.length || codingQuestions.length !== paperSet.questionIds.length) {
+      }).select("_id questionType testCases").lean();
+
+      const validCodingQuestions = codingQuestions.filter(
+        (q) => String(q.questionType || "").toUpperCase() === "CODING" &&
+               Array.isArray(q.testCases) && q.testCases.length > 0
+      );
+
+      if (!validCodingQuestions.length) {
         return res.status(409).json({
           error: "The coding examination requires a published paper set containing coding questions with test cases.",
         });
