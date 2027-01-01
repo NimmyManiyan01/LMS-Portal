@@ -235,12 +235,6 @@ export function StudentLoginPage({
       void requestOtp(undefined, "request-otp", email);
     }
   }, [step, email]);
-          : "Unable to send verification code.",
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const submitOtpVerification = async (otpToVerify?: string) => {
     const targetOtp = otpToVerify || otp.join("");
