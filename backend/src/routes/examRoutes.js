@@ -33,6 +33,7 @@ const Exam = require("../models/Exam");
 const Attempt = require("../models/Attempt");
 const PaperSet = require("../models/PaperSet");
 const PaperAllocation = require("../models/PaperAllocation");
+const { calculateAttemptDeadline } = require("../services/attemptDeadline");
 const Answer = require("../models/Answer");
 const FinalResult = require("../models/FinalResult");
 const Question = require("../models/Question");
@@ -283,10 +284,8 @@ router.post(
     }
 
     const startedAt = new Date();
-    const expiresAt = new Date(Math.min(
-      startedAt.getTime() + (exam.durationMinutes || 60) * 60 * 1000,
-      exam.closesAt ? new Date(exam.closesAt).getTime() : Infinity,
-    ));
+
+    const expiresAt = calculateAttemptDeadline(startedAt, exam, 60);
     let attempt;
     const studentId = req.student._id || req.student.id;
 

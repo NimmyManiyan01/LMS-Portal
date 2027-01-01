@@ -6,6 +6,7 @@ type CodingExamPlayerProps = {
   attemptId: string
   questions: any[]
   deadline: number
+  serverTimeOffset?: number
   onSubmitSuccess: (automatic?: boolean) => void
 }
 
@@ -14,10 +15,14 @@ export function CodingExamPlayer({
   attemptId,
   questions = [],
   deadline,
+  serverTimeOffset = 0,
   onSubmitSuccess,
 }: CodingExamPlayerProps) {
   const [currentIndex, setCurrentIndex] = useState(0)
-  const [remainingSeconds, setRemainingSeconds] = useState(() => Math.max(0, Math.ceil((deadline - Date.now()) / 1000)))
+  const [remainingSeconds, setRemainingSeconds] = useState(() => {
+    const adjustedNow = Date.now() - (serverTimeOffset || 0)
+    return Math.max(0, Math.ceil((deadline - adjustedNow) / 1000))
+  })
   const [language, setLanguage] = useState("javascript")
   const [code, setCode] = useState("")
   const [customInput, setCustomInput] = useState("")
@@ -151,13 +156,26 @@ export function CodingExamPlayer({
     }
   }
 
-  // Timer Countdown
+  // Monotonic timer countdown using performance.now() to prevent device clock manipulation
   useEffect(() => {
-    const update = () => setRemainingSeconds(Math.max(0, Math.ceil((deadline - Date.now()) / 1000)))
+    const adjustedNow = Date.now() - (serverTimeOffset || 0)
+    const initialRemainingMs = Math.max(0, deadline - adjustedNow)
+    const perfStart = performance.now()
+
+    const update = () => {
+      const elapsedMs = performance.now() - perfStart
+      const remainingMs = Math.max(0, initialRemainingMs - elapsedMs)
+      const sec = Math.ceil(remainingMs / 1000)
+      setRemainingSeconds(sec)
+      if (remainingMs <= 0 && !finalizingRef.current) {
+        finalizingRef.current = true
+        void finishAssessment(true)
+      }
+    }
     update()
     const timer = window.setInterval(update, 1000)
     return () => window.clearInterval(timer)
-  }, [deadline])
+  }, [deadline, serverTimeOffset])
 
   // Camera Proctoring Setup
   const startCamera = useCallback(async () => {
@@ -408,13 +426,15 @@ export function CodingExamPlayer({
       const res = await authFetch(`${API_BASE_URL}/api/attempts/${attemptId}/submit`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({}),
+        body: JSON.stringify({ reason: automatic ? "TIMER_EXPIRY" : "MANUAL", automatic }),
       })
-      if (!res.ok) {
-        const result = await res.json().catch(() => null)
+      const result = await res.json().catch(() => null)
+      if (res.ok || (res.status === 409 && (result?.status === "FINALIZED" || result?.receiptToken))) {
+        onSubmitSuccess(automatic)
+      } else {
+        finalizingRef.current = false
         throw new Error(result?.error || "Unable to finish the assessment.")
       }
-      onSubmitSuccess(automatic)
     } catch (error) {
       finalizingRef.current = false
       setFinishError(error instanceof Error ? error.message : "Unable to finish the assessment.")

@@ -10,6 +10,7 @@ const FinalResult = require("../src/models/FinalResult");
 const AuditLog = require("../src/models/AuditLog");
 const { finalizeAttempt } = require("../src/services/finalizeAttempt");
 const { processExpiredAttempts } = require("../src/jobs/expirationWorker");
+const { calculateAttemptDeadline } = require("../src/services/attemptDeadline");
 const attemptRouter = require("../src/routes/attemptRoutes");
 
 const id = () => new mongoose.Types.ObjectId();
@@ -187,4 +188,43 @@ test("manual finish after expiry does not return the automatic result as a manua
   await assert.rejects(finalizeAttempt({ attemptId: attempt._id, reason: "MANUAL" }), { status: 409, message: /deadline/ });
   assert.equal(find.mock.callCount(), 0);
   assert.equal(createResult.mock.callCount(), 0);
+});
+
+test("calculateAttemptDeadline: 4 PM–5 PM window, 60-min duration, joins 4:30 PM -> 30 minutes remaining", () => {
+  const exam = {
+    scheduledAt: new Date("2027-01-01T16:00:00.000Z"),
+    closesAt: new Date("2027-01-01T17:00:00.000Z"),
+    durationMinutes: 60,
+  };
+  const startedAt = new Date("2027-01-01T16:30:00.000Z");
+  const deadline = calculateAttemptDeadline(startedAt, exam, 60);
+
+  assert.equal(deadline.toISOString(), "2027-01-01T17:00:00.000Z");
+  assert.equal((deadline.getTime() - startedAt.getTime()) / 60000, 30);
+});
+
+test("calculateAttemptDeadline: 4 PM–6 PM window, 60-min duration, joins 4:30 PM -> 60 minutes remaining", () => {
+  const exam = {
+    scheduledAt: new Date("2027-01-01T16:00:00.000Z"),
+    closesAt: new Date("2027-01-01T18:00:00.000Z"),
+    durationMinutes: 60,
+  };
+  const startedAt = new Date("2027-01-01T16:30:00.000Z");
+  const deadline = calculateAttemptDeadline(startedAt, exam, 60);
+
+  assert.equal(deadline.toISOString(), "2027-01-01T17:30:00.000Z");
+  assert.equal((deadline.getTime() - startedAt.getTime()) / 60000, 60);
+});
+
+test("calculateAttemptDeadline: 4 PM–6 PM window, 60-min duration, joins 5:30 PM -> 30 minutes remaining", () => {
+  const exam = {
+    scheduledAt: new Date("2027-01-01T16:00:00.000Z"),
+    closesAt: new Date("2027-01-01T18:00:00.000Z"),
+    durationMinutes: 60,
+  };
+  const startedAt = new Date("2027-01-01T17:30:00.000Z");
+  const deadline = calculateAttemptDeadline(startedAt, exam, 60);
+
+  assert.equal(deadline.toISOString(), "2027-01-01T18:00:00.000Z");
+  assert.equal((deadline.getTime() - startedAt.getTime()) / 60000, 30);
 });

@@ -660,7 +660,8 @@ export default function App() {
   const [lastAnswers, setLastAnswers] = useState<Record<string, AnswerState>>(
     {},
   )
-  const [codingDeadline, setCodingDeadline] = useState<number | null>(null)
+  const [attemptDeadline, setAttemptDeadline] = useState<number | null>(null)
+  const [serverTimeOffset, setServerTimeOffset] = useState<number>(0)
   const [openFeedbackAfterSubmit, setOpenFeedbackAfterSubmit] = useState(false)
   const [examQuestions, setExamQuestions] =
     useState<import("./types").Question[]>([])
@@ -943,6 +944,12 @@ export default function App() {
           const attempt = await start.json()
           attemptId = attempt.attemptId
           deadline = attempt.deadline
+          if (attempt.serverTime) {
+            const parsedServerTime = Date.parse(attempt.serverTime)
+            if (Number.isFinite(parsedServerTime)) {
+              setServerTimeOffset(Date.now() - parsedServerTime)
+            }
+          }
         }
       }
       if (!attemptId)
@@ -951,7 +958,7 @@ export default function App() {
         )
       setActiveAttemptId(attemptId)
       const parsedDeadline = deadline ? Date.parse(deadline) : NaN
-      setCodingDeadline(Number.isFinite(parsedDeadline) ? parsedDeadline : null)
+      setAttemptDeadline(Number.isFinite(parsedDeadline) ? parsedDeadline : null)
       const response = await authFetch(
         `${base}/api/attempts/${attemptId}/questions`,
       )
@@ -1115,6 +1122,30 @@ export default function App() {
   }
 
   if (viewState === "EXAM_PLAYER" && selectedExam) {
+    if (attemptDeadline == null) {
+      return (
+        <div className="flex min-h-screen flex-col items-center justify-center gap-5 bg-slate-950 p-6 text-center font-sans text-white">
+          <div className="relative flex h-16 w-16 items-center justify-center">
+            <span className="absolute inset-0 rounded-full border-4 border-blue-400/20" />
+            <span className="absolute inset-0 animate-spin rounded-full border-4 border-transparent border-t-blue-400" />
+            <span className="text-sm font-black tracking-tight text-blue-300">KGS</span>
+          </div>
+          <div>
+            <h2 className="text-xl font-bold">Synchronizing examination timing</h2>
+            <p className="mt-2 text-sm font-medium text-slate-400">
+              Recovering your authoritative server-side attempt deadline…
+            </p>
+            <button
+              className="mt-4 px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg text-sm font-bold text-white border-none cursor-pointer"
+              onClick={() => void handleProceedToExam(selectedExam)}
+            >
+              Retry Connection
+            </button>
+          </div>
+        </div>
+      )
+    }
+
     const isCodingAssessment =
       selectedExam.roundNumber === 2 ||
       String(selectedExam.examinationType || "").toUpperCase() === "CODING" ||
@@ -1126,7 +1157,8 @@ export default function App() {
           exam={selectedExam}
           questions={examQuestions}
           attemptId={activeAttemptId}
-          deadline={codingDeadline ?? Date.now() + (selectedExam.durationMinutes || 60) * 60_000}
+          deadline={attemptDeadline}
+          serverTimeOffset={serverTimeOffset}
           onSubmitSuccess={(automatic = false) => {
             setOpenFeedbackAfterSubmit(automatic)
             setViewState("SUBMISSION_SUCCESS")
@@ -1140,6 +1172,8 @@ export default function App() {
         questions={examQuestions}
         attemptId={activeAttemptId}
         candidateName={student?.fullName}
+        deadline={attemptDeadline}
+        serverTimeOffset={serverTimeOffset}
         onSubmitExam={handleSubmitExamClick}
         onIntegrityAutoSubmit={() => void submitAttempt(lastAnswers, true)}
       />

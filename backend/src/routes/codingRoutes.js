@@ -10,6 +10,7 @@ const { authenticate } = require("../middleware/auth");
 const { evaluateCode } = require("../services/codeCompilerService");
 const { studentEvaluation } = require("../services/studentEvaluation");
 const { finalizeAttempt } = require("../services/finalizeAttempt");
+const { calculateAttemptDeadline } = require("../services/attemptDeadline");
 
 const adminOnly = (req, res, next) => {
   if (!req.admin || req.auth?.role !== "ADMIN") {
@@ -131,7 +132,8 @@ router.post("/attempts/start", authenticate, async (req, res) => {
 
   let attempt = await Attempt.findOne({ examId, studentId: studentMatch(req.student) }).lean();
   if (!attempt) {
-    const expiresAt = new Date(Date.now() + (exam.durationMinutes || 90) * 60 * 1000);
+    const startedAt = new Date();
+    const expiresAt = calculateAttemptDeadline(startedAt, exam, 90);
     const paperSet = await PaperSet.findOne({ examId }).lean();
     const assignedQuestionIds = paperSet?.questionIds || [];
     const newAttempt = await Attempt.create({
@@ -140,7 +142,7 @@ router.post("/attempts/start", authenticate, async (req, res) => {
       paperSetId: paperSet?._id,
       assignedQuestionIds,
       status: "IN_PROGRESS",
-      startedAt: new Date(),
+      startedAt,
       expiresAt,
     });
     attempt = newAttempt.toObject();
@@ -151,6 +153,7 @@ router.post("/attempts/start", authenticate, async (req, res) => {
     status: attempt.status,
     startedAt: attempt.startedAt,
     deadline: attempt.expiresAt,
+    serverTime: new Date(),
   });
 });
 
@@ -165,6 +168,7 @@ router.get("/attempts/:id", authenticate, async (req, res) => {
     status: attempt.status,
     startedAt: attempt.startedAt,
     deadline: attempt.expiresAt,
+    serverTime: new Date(),
     answers,
   });
 });

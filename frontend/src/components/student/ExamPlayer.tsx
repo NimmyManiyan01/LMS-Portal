@@ -7,6 +7,8 @@ interface ExamPlayerProps {
   questions: Question[]
   attemptId: string
   candidateName?: string
+  deadline?: number
+  serverTimeOffset?: number
   onSubmitExam: (
     answers: Record<string, AnswerState>,
     tabSwitches: number,
@@ -27,10 +29,13 @@ export function ExamPlayer({
   questions,
   attemptId,
   candidateName = "Student",
+  deadline,
+  serverTimeOffset = 0,
   onSubmitExam,
   onIntegrityAutoSubmit,
 }: ExamPlayerProps) {
   const storageKey = `kgs-exam-attempt:${exam.id}`
+  const effectiveDeadline = deadline || 0
   const [currentIdx, setCurrentIdx] = useState(() => {
     try {
       const saved = JSON.parse(
@@ -52,16 +57,9 @@ export function ExamPlayer({
     }
   })
   const [timeLeft, setTimeLeft] = useState(() => {
-    try {
-      const saved = JSON.parse(
-        localStorage.getItem(storageKey) || "null",
-      ) as PersistedAttempt | null
-      return saved?.expiresAt
-        ? Math.max(0, Math.ceil((saved.expiresAt - Date.now()) / 1000))
-        : exam.durationMinutes * 60
-    } catch {
-      return exam.durationMinutes * 60
-    }
+    if (!effectiveDeadline) return 0
+    const adjustedNow = Date.now() - (serverTimeOffset || 0)
+    return Math.max(0, Math.ceil((effectiveDeadline - adjustedNow) / 1000))
   })
   const [tabSwitches, setTabSwitches] = useState(() => {
     try {
@@ -523,40 +521,55 @@ export function ExamPlayer({
     )
   }, [questions])
 
+  const onSubmitExamRef = useRef(onSubmitExam)
   useEffect(() => {
-    const existing = JSON.parse(
-      localStorage.getItem(storageKey) || "null",
-    ) as PersistedAttempt | null
-    const expiresAt =
-      existing?.expiresAt || Date.now() + exam.durationMinutes * 60 * 1000
+    onSubmitExamRef.current = onSubmitExam
+  }, [onSubmitExam])
+
+  const answersRef = useRef(answers)
+  useEffect(() => {
+    answersRef.current = answers
+  }, [answers])
+
+  const tabSwitchesRef = useRef(tabSwitches)
+  useEffect(() => {
+    tabSwitchesRef.current = tabSwitches
+  }, [tabSwitches])
+
+  useEffect(() => {
     localStorage.setItem(
       storageKey,
       JSON.stringify({
         answers,
         currentIdx,
         tabSwitches,
-        expiresAt,
+        expiresAt: effectiveDeadline,
       } satisfies PersistedAttempt),
     )
-  }, [answers, currentIdx, tabSwitches, exam.durationMinutes, storageKey])
+  }, [answers, currentIdx, tabSwitches, effectiveDeadline, storageKey])
 
-  // Timer countdown
+  // Monotonic timer countdown using performance.now() to prevent device clock manipulation
   useEffect(() => {
-    const interval = setInterval(() => {
-      setTimeLeft((prev) => {
-        if (prev <= 1) {
-          clearInterval(interval)
-          finalizingRef.current = true
-          stopCamera()
-          onSubmitExam(answers, tabSwitches, true)
-          localStorage.removeItem(storageKey)
-          return 0
-        }
-        return prev - 1
-      })
-    }, 1000)
+    if (!effectiveDeadline) return
+    const adjustedNow = Date.now() - (serverTimeOffset || 0)
+    const initialMs = Math.max(0, effectiveDeadline - adjustedNow)
+    const perfStart = performance.now()
+
+    const updateTimeLeft = () => {
+      const elapsedMs = performance.now() - perfStart
+      const remainingMs = Math.max(0, initialMs - elapsedMs)
+      const sec = Math.ceil(remainingMs / 1000)
+      setTimeLeft(sec)
+      if (remainingMs <= 0 && !finalizingRef.current) {
+        finalizingRef.current = true
+        stopCamera()
+        onSubmitExamRef.current(answersRef.current, tabSwitchesRef.current, true)
+      }
+    }
+    updateTimeLeft()
+    const interval = setInterval(updateTimeLeft, 1000)
     return () => clearInterval(interval)
-  }, [answers, tabSwitches, onSubmitExam])
+  }, [effectiveDeadline, serverTimeOffset, storageKey])
 
   useEffect(() => {
     const handleVisibilityChange = () => {
