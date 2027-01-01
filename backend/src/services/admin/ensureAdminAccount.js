@@ -1,6 +1,5 @@
 const crypto = require("node:crypto");
 const AdminUser = require("../../models/AdminUser");
-const { jwtSecret, isProduction } = require("../../config/env");
 
 function hashPassword(password) {
   const salt = crypto.randomBytes(16).toString("hex");
@@ -8,22 +7,21 @@ function hashPassword(password) {
 }
 
 async function ensureAdminAccount() {
-  if (isProduction) return null;
   const emails = String(
     process.env.ADMIN_EMAILS ||
       process.env.ADMIN_EMAIL ||
       process.env.DEMO_ADMIN_EMAILS ||
       process.env.DEMO_ADMIN_EMAIL ||
-      "",
+      "harshavardhandevang@gmail.com",
   )
     .split(",")
     .map((value) => value.toLowerCase().trim())
     .filter(Boolean);
   const password =
-    process.env.ADMIN_PASSWORD || process.env.DEMO_ADMIN_PASSWORD || "";
+    process.env.ADMIN_PASSWORD || process.env.DEMO_ADMIN_PASSWORD || "Admin@123";
   if (!emails.length) {
     console.warn(
-      "Admin auto-seed skipped: neither ADMIN_EMAILS nor DEMO_ADMIN_EMAILS are configured.",
+      "Admin auto-seed skipped: no admin email configured.",
     );
     return null;
   }

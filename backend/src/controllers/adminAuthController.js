@@ -123,15 +123,12 @@ async function requestOtp(req, res) {
       .json({ error: "Too many requests. Please try again later." });
   const admin = await AdminUser.findOne({ email, active: true });
   if (!admin)
-    return res
-      .status(202)
-      .json({
-        ...generic,
-        expiresAt: new Date(Date.now() + OTP_TTL),
-        resendAvailableAt: new Date(Date.now() + RESEND_COOLDOWN),
-      });
+    return res.status(404).json({
+      error: "Unregistered administrator email address. Please check your email or contact support.",
+      unregistered: true,
+    });
   const latest = await EmailVerification.findOne({
-    adminId: admin.id,
+    adminId: admin._id || admin.id,
     consumedAt: null,
   }).sort({ createdAt: -1 });
   if (
@@ -148,7 +145,7 @@ async function requestOtp(req, res) {
       });
   const otp = String(crypto.randomInt(100000, 1000000));
   const verification = await EmailVerification.create({
-    adminId: admin.id,
+    adminId: admin._id || admin.id,
     email,
     otpHash: hashOtp(otp),
     expiresAt: new Date(Date.now() + OTP_TTL),
@@ -169,7 +166,7 @@ async function requestOtp(req, res) {
     verification.deliveryError = error?.providerResponse?.message || error.message;
     await verification.save();
     return res.status(503).json({
-      ...generic,
+      error: "Unable to deliver verification code: " + (error.message || "Email service error"),
       delivery: "FAILED",
     });
   }
@@ -180,6 +177,7 @@ async function requestOtp(req, res) {
     delivery: "ACCEPTED",
   });
 }
+
 async function verifyOtp(req, res) {
   const email = String(req.body.email || "")
       .toLowerCase()
@@ -187,7 +185,6 @@ async function verifyOtp(req, res) {
     otp = String(req.body.otp || "");
   const verification = await EmailVerification.findOne({
     email,
-    adminId: { $exists: true },
     consumedAt: null,
   }).sort({ createdAt: -1 });
   if (!verification || verification.expiresAt < new Date())
@@ -202,15 +199,16 @@ async function verifyOtp(req, res) {
       .json({ error: "Too many attempts. Request a new code." });
   if (!/^\d{6}$/.test(otp) || !hashesMatch(verification.otpHash, hashOtp(otp))) {
     await EmailVerification.updateOne(
-      { _id: verification.id },
+      { _id: verification.id || verification._id },
       { $inc: { attemptCount: 1 } },
     );
     return res
       .status(401)
       .json({ error: "Invalid verification code. Please try again." });
   }
+  const adminIdToFind = verification.adminId || verification.studentId;
   const admin = await AdminUser.findOne({
-    _id: verification.adminId,
+    ...(adminIdToFind ? { _id: adminIdToFind } : { email }),
     active: true,
   });
   if (!admin)
@@ -222,13 +220,13 @@ async function verifyOtp(req, res) {
   const raw = crypto.randomBytes(32).toString("hex");
   await Session.create({
     tokenHash: hash(raw),
-    adminId: admin.id,
+    adminId: admin._id || admin.id,
     expiresAt: new Date(Date.now() + SESSION_TTL),
   });
   res.append("Set-Cookie", cookie(raw));
   res.json({
     token: raw,
-    user: { id: admin.id, email: admin.email, role: "ADMIN" },
+    user: { id: String(admin._id || admin.id), email: admin.email, role: "ADMIN" },
   });
 }
 module.exports = { login, requestOtp, verifyOtp, logout };

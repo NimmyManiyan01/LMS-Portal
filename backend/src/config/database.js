@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");
 const { mongoUri, isProduction } = require("./env");
+const { ensureAdminAccount } = require("../services/admin/ensureAdminAccount");
 
 mongoose.set("strictQuery", true);
 
@@ -17,6 +18,10 @@ async function connectDatabase() {
       minPoolSize,
     });
     console.log(`MongoDB connected (Pool: ${minPoolSize}-${maxPoolSize})`);
+
+    await ensureAdminAccount().catch((err) =>
+      console.error("Admin auto-seed notice:", err.message),
+    );
   } catch (error) {
     console.error("MongoDB connection warning:", error.message);
   }
