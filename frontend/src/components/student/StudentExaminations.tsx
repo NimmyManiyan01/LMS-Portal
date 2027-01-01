@@ -24,6 +24,8 @@ type ApiExam = Exam & {
 interface Props {
   onStartExam: (exam: Exam) => void
   onViewMarks: (exam: Exam) => void
+  actionError?: string
+  onDismissActionError?: () => void
 }
 
 const tabs = [
@@ -34,9 +36,14 @@ const tabs = [
   "RESULTS_PENDING",
 ] as const
 
-const label = (value: string) => value.replaceAll("_", " ")
+const label = (value: string) => value.replace(/_/g, " ")
 
-export function StudentExaminations({ onStartExam, onViewMarks }: Props) {
+export function StudentExaminations({
+  onStartExam,
+  onViewMarks,
+  actionError,
+  onDismissActionError,
+}: Props) {
   const [exams, setExams] = useState<ApiExam[]>([])
   const [tab, setTab] = useState<typeof tabs[number]>("AVAILABLE")
   const [loading, setLoading] = useState(true)
@@ -93,52 +100,6 @@ export function StudentExaminations({ onStartExam, onViewMarks }: Props) {
 
   return (
     <main className="w-full flex flex-col gap-6 font-sans text-slate-900">
-      {false && (
-        <div className="flex items-center justify-between max-w-md w-full bg-blue-600/90 backdrop-blur-md text-white px-3.5 py-2.5 rounded-xl shadow-md transition-all">
-          <div className="flex items-center gap-2 min-w-0">
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 20 20"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              className="shrink-0 text-white"
-            >
-              <path
-                d="M10 14.167q.354 0 .593-.24.24-.24.24-.594a.8.8 0 0 0-.24-.593.8.8 0 0 0-.594-.24.8.8 0 0 0-.593.24.8.8 0 0 0-.24.593q0 .354.24.594t.593.24m-.834-3.334h1.667v-5H9.166zm.833 7.5a8.1 8.1 0 0 1-3.25-.656 8.4 8.4 0 0 1-2.645-1.781 8.4 8.4 0 0 1-1.782-2.646A8.1 8.1 0 0 1 1.666 10q0-1.73.656-3.25a8.4 8.4 0 0 1 1.782-2.646 8.4 8.4 0 0 1 2.645-1.781A8.1 8.1 0 0 1 10 1.667q1.73 0 3.25.656a8.4 8.4 0 0 1 2.646 1.781 8.4 8.4 0 0 1 1.781 2.646 8.1 8.1 0 0 1 .657 3.25 8.1 8.1 0 0 1-.657 3.25 8.4 8.4 0 0 1-1.78 2.646 8.4 8.4 0 0 1-2.647 1.781 8.1 8.1 0 0 1-3.25.656"
-                fill="currentColor"
-              />
-            </svg>
-            <p className="text-xs font-semibold truncate m-0">
-              Portal Active! Your student examination sessions are fully
-              synchronized.
-            </p>
-          </div>
-          <button
-            type="button"
-            aria-label="close"
-            className="active:scale-90 transition-all ml-2 hover:bg-white/20 p-1 rounded shrink-0 cursor-pointer border-none bg-transparent"
-            onClick={() => setShowNoticeToast(false)}
-          >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 20 20"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M15 5 5 15M5 5l10 10"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </button>
-        </div>
-      )}
-
       {/* Breadcrumb */}
       <nav
         aria-label="Breadcrumb"
@@ -191,6 +152,31 @@ export function StudentExaminations({ onStartExam, onViewMarks }: Props) {
       </nav>
 
       {/* Page Header */}
+      {actionError && (
+        <div
+          role="alert"
+          className="flex items-start justify-between gap-4 rounded-2xl border border-rose-200 bg-rose-50 px-5 py-4 text-sm text-rose-900 shadow-sm"
+        >
+          <div className="min-w-0">
+            <strong className="block font-bold text-rose-950">
+              Unable to open examination
+            </strong>
+            <p className="mt-1 mb-0 text-xs sm:text-sm font-medium text-rose-800 break-words">
+              {actionError}
+            </p>
+          </div>
+          {onDismissActionError && (
+            <button
+              type="button"
+              onClick={onDismissActionError}
+              className="shrink-0 rounded-lg border border-rose-200 bg-white px-3 py-1.5 text-xs font-semibold text-rose-800 hover:bg-rose-100 cursor-pointer"
+            >
+              Dismiss
+            </button>
+          )}
+        </div>
+      )}
+
       <div className="relative overflow-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-5 bg-gradient-to-br from-[#f8f7ff] via-white to-[#eef4ff] p-6 sm:p-8 rounded-[28px] border border-white shadow-[0_18px_50px_rgba(79,70,229,.12)]">
         <div className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full bg-violet-200/40 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 left-1/3 h-40 w-40 rounded-full bg-blue-200/30 blur-3xl" />
@@ -269,8 +255,16 @@ export function StudentExaminations({ onStartExam, onViewMarks }: Props) {
             const now = new Date()
             const isWindowActive = !scheduled || (scheduled <= now && (!closes || now <= closes))
             const isUpcoming = scheduled && now < scheduled
-            const languagesDisplay = (exam.allowedLanguages || ["python", "java", "cpp", "javascript"])
-              .map((l: string) => (l === "cpp" ? "C++" : l === "csharp" ? "C#" : l.charAt(0).toUpperCase() + l.slice(1)))
+            const languagesDisplay = (exam.allowedLanguages || ["python", "java", "cpp", "javascript", "typescript", "c"])
+              .map((l: string) =>
+                l === "cpp"
+                  ? "C++"
+                  : l === "typescript"
+                    ? "TypeScript"
+                    : l === "javascript"
+                      ? "JavaScript"
+                      : l.charAt(0).toUpperCase() + l.slice(1),
+              )
               .join(", ")
 
             return (

@@ -92,7 +92,15 @@ async function dashboard(req, res) {
             (attempt) => String(attempt.examId) === String(exam._id),
           );
           const active = mine.find(
-            (attempt) => attempt.status === "IN_PROGRESS",
+            (attempt) =>
+              attempt.status === "IN_PROGRESS" &&
+              (!attempt.expiresAt || new Date(attempt.expiresAt) > now),
+          );
+          const expiredActive = mine.find(
+            (attempt) =>
+              attempt.status === "IN_PROGRESS" &&
+              attempt.expiresAt &&
+              new Date(attempt.expiresAt) <= now,
           );
           const submitted = mine.find((attempt) =>
             ["SUBMITTED", "AUTO_SUBMITTED"].includes(attempt.status),
@@ -110,6 +118,9 @@ async function dashboard(req, res) {
             status = "RESULTS_RELEASED";
             nextAction = "VIEW_MARKS";
           } else if (submitted) {
+            status = "RESULTS_PENDING";
+            nextAction = "WAIT_FOR_RESULTS";
+          } else if (expiredActive && attemptsExhausted) {
             status = "RESULTS_PENDING";
             nextAction = "WAIT_FOR_RESULTS";
           } else if (attemptsExhausted) {
@@ -209,7 +220,11 @@ router.get("/exams/:examId", authenticate, async (req, res) => {
     attempts,
     canStart:
       attempts.length < (exam.maxAttempts || 1) &&
-      !attempts.some((a) => a.status === "IN_PROGRESS"),
+      !attempts.some(
+        (a) =>
+          a.status === "IN_PROGRESS" &&
+          (!a.expiresAt || new Date(a.expiresAt) > new Date()),
+      ),
   });
 });
 

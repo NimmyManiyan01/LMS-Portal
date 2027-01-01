@@ -289,6 +289,11 @@ router.post(
     const startedAt = new Date();
 
     const expiresAt = calculateAttemptDeadline(startedAt, exam, 60);
+    if (!Number.isFinite(expiresAt.getTime()) || expiresAt <= startedAt) {
+      return res.status(409).json({
+        error: "This examination access window has ended.",
+      });
+    }
     let attempt;
     const studentId = req.student._id || req.student.id;
 

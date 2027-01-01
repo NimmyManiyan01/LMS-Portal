@@ -161,13 +161,30 @@ test("expired code cannot be submitted or mark the attempt partially finalized",
 });
 test("live code submission evaluates hidden tests but returns only public details", async t => {
   const questionId = id();
-  const attempt = { _id: id(), studentId: id(), status: "IN_PROGRESS", expiresAt: new Date(Date.now() + 60000), assignedQuestionIds: [questionId] };
+  const attempt = { _id: id(), examId: id(), studentId: id(), status: "IN_PROGRESS", expiresAt: new Date(Date.now() + 60000), assignedQuestionIds: [questionId] };
   t.mock.method(Attempt, "findOne", () => chain(attempt));
   t.mock.method(Attempt, "exists", async () => ({ _id: attempt._id }));
+  t.mock.method(Exam, "findById", () => chain({ allowedLanguages: ["javascript"] }));
   t.mock.method(Question, "findById", () => chain({ _id: questionId, questionType: "CODING", marks: 10, testCases: [
     { id: "public", input: "1", expectedOutput: "1", isHidden: false },
     { id: "hidden", input: "2", expectedOutput: "2", isHidden: true },
   ] }));
+  const prevUrl = process.env.GO_JUDGE_URL;
+  process.env.GO_JUDGE_URL = "http://127.0.0.1:5050";
+  t.after(() => {
+    if (prevUrl === undefined) delete process.env.GO_JUDGE_URL;
+    else process.env.GO_JUDGE_URL = prevUrl;
+  });
+  t.mock.method(global, "fetch", async (_url, init) => {
+    const cmd = JSON.parse(init.body).cmd[0];
+    const stdin = cmd.files[0]?.content ?? "";
+    return new Response(JSON.stringify([{
+      status: "Accepted",
+      exitStatus: 0,
+      time: 5_000_000,
+      files: { stdout: `${stdin}\n`, stderr: "" },
+    }]), { status: 200, headers: { "Content-Type": "application/json" } });
+  });
   const save = t.mock.method(Answer, "findOneAndUpdate", async () => {});
   t.mock.method(AuditLog, "create", async () => {});
   const res = response();
@@ -227,4 +244,143 @@ test("calculateAttemptDeadline: 4 PM–6 PM window, 60-min duration, joins 5:30 
 
   assert.equal(deadline.toISOString(), "2027-01-01T18:00:00.000Z");
   assert.equal((deadline.getTime() - startedAt.getTime()) / 60000, 30);
+});
+
+test("student dashboard does not return RESUME_EXAM for an expired IN_PROGRESS attempt", async t => {
+  const studentRouter = require("../src/routes/studentRoutes");
+  const dashboardRoute = studentRouter.stack.find(
+    ({ route }) => route?.path === "/exams" && route.methods.get,
+  ).route;
+  const handler = dashboardRoute.stack.at(-1).handle;
+
+  const examId = id();
+  const studentId = id();
+  const exam = {
+    _id: examId,
+    title: "Coding Round",
+    status: "PUBLISHED",
+    maxAttempts: 1,
+    totalQuestions: 1,
+    totalMarks: 10,
+    scheduledAt: new Date(Date.now() - 3600 * 1000),
+  };
+  t.mock.method(Exam, "find", () => chain([exam]));
+  t.mock.method(Attempt, "find", () => ({
+    sort() { return this; },
+    async lean() {
+      return [{
+        _id: id(),
+        examId,
+        studentId,
+        status: "IN_PROGRESS",
+        startedAt: new Date(Date.now() - 7200 * 1000),
+        expiresAt: new Date(Date.now() - 60000),
+      }];
+    },
+  }));
+  t.mock.method(FinalResult, "find", () => chain([]));
+  t.mock.method(PaperSet, "find", () => chain([{
+    _id: id(),
+    examId,
+    status: "PUBLISHED",
+    active: true,
+    questionIds: [id()],
+    totalMarks: 10,
+  }]));
+
+  const res = {
+    code: 200,
+    headers: {},
+    set(k, v) { this.headers[k] = v; },
+    status(c) { this.code = c; return this; },
+    json(b) { this.body = b; },
+  };
+  await handler({ student: { _id: studentId, id: studentId, accountStatus: "ACTIVE" } }, res);
+  assert.equal(res.code, 200);
+  assert.equal(res.body.exams.length, 1);
+  assert.notEqual(res.body.exams[0].nextAction, "RESUME_EXAM");
+  assert.equal(res.body.exams[0].status, "RESULTS_PENDING");
+  assert.equal(res.body.exams[0].activeAttempt, null);
+});
+
+test("POST /api/exams/:id/start refuses to create an already-expired attempt", async t => {
+  const examRouter = require("../src/routes/examRoutes");
+  const startRoute = examRouter.stack.find(
+    ({ route }) => route?.path === "/:id/start" && route.methods.post,
+  ).route;
+  const handler = startRoute.stack.at(-1).handle;
+
+  const examId = id();
+  const studentId = id();
+  const qId = id();
+  const exam = {
+    _id: examId,
+    title: "Late Coding Exam",
+    examinationType: "CODING",
+    roundNumber: 2,
+    status: "PUBLISHED",
+    durationMinutes: 60,
+    maxAttempts: 2,
+    scheduledAt: new Date(Date.now() - 3 * 3600 * 1000),
+  };
+  t.mock.method(Exam, "findById", () => chain(exam));
+  t.mock.method(Attempt, "findOne", () => chain(null));
+  t.mock.method(Attempt, "countDocuments", async () => 0);
+  t.mock.method(PaperSet, "find", () => chain([{
+    _id: id(),
+    examId,
+    status: "PUBLISHED",
+    active: true,
+    questionIds: [qId],
+    totalMarks: 10,
+    allocationCount: 0,
+  }]));
+  t.mock.method(Question, "find", () => chain([{
+    _id: qId,
+    questionType: "CODING",
+    marks: 10,
+    testCases: [{ id: "1", input: "1", expectedOutput: "1" }],
+  }]));
+  const createAttempt = t.mock.method(Attempt, "create", async () => {
+    throw new Error("Attempt.create must not be called for an expired window");
+  });
+
+  const res = response();
+  await handler(
+    { params: { id: String(examId) }, student: { _id: studentId, id: studentId, accountStatus: "ACTIVE" } },
+    res,
+    (err) => { if (err) throw err; },
+  );
+  assert.equal(res.code, 409);
+  assert.match(res.body.error, /access window has ended/i);
+  assert.equal(createAttempt.mock.callCount(), 0);
+});
+
+test("POST /api/coding/attempts/start refuses to create an already-expired attempt", async t => {
+  const codingRouter = require("../src/routes/codingRoutes");
+  const startRoute = codingRouter.stack.find(
+    ({ route }) => route?.path === "/attempts/start" && route.methods.post,
+  ).route;
+  const handler = startRoute.stack.at(-1).handle;
+
+  const examId = id();
+  const studentId = id();
+  t.mock.method(Exam, "findById", () => chain({
+    _id: examId,
+    durationMinutes: 60,
+    scheduledAt: new Date(Date.now() - 3 * 3600 * 1000),
+  }));
+  t.mock.method(Attempt, "findOne", () => chain(null));
+  const createAttempt = t.mock.method(Attempt, "create", async () => {
+    throw new Error("Attempt.create must not be called for an expired window");
+  });
+
+  const res = response();
+  await handler(
+    { body: { examId: String(examId) }, student: { _id: studentId, id: studentId, accountStatus: "ACTIVE" } },
+    res,
+  );
+  assert.equal(res.code, 409);
+  assert.match(res.body.error, /access window has ended/i);
+  assert.equal(createAttempt.mock.callCount(), 0);
 });

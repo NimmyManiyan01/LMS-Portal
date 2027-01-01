@@ -1057,7 +1057,7 @@ export default function App() {
       )
       const result = await resultResponse.json().catch(() => ({}))
       const fallbackMaximumMarks =
-        selectedExam.totalMarks ||
+        selectedExam?.totalMarks ||
         examQuestions.reduce((sum, question) => sum + Number(question.marks || 0), 0)
       const immediateResult = resultResponse.ok && result.released !== false
         ? {
@@ -1071,7 +1071,7 @@ export default function App() {
             maximumMarks:
               payload.maximumMarks ??
               payload.maxMarks ??
-              selectedExam.totalMarks ??
+              selectedExam?.totalMarks ??
               examQuestions.reduce((sum, question) => sum + Number(question.marks || 0), 0),
           }
       setSubmittedResult(immediateResult)
@@ -1228,7 +1228,7 @@ export default function App() {
         />
       )}
 
-      {viewState === "INSTRUCTIONS" && (
+      {viewState === "INSTRUCTIONS" && selectedExam && (
         <ExamInstructionsModal
           exam={selectedExam}
           onClose={() => setViewState("DASHBOARD")}
@@ -1236,7 +1236,7 @@ export default function App() {
         />
       )}
 
-      {viewState === "SUBMISSION_CONFIRM" && (
+      {viewState === "SUBMISSION_CONFIRM" && selectedExam && (
         <SubmissionModal
           examTitle={selectedExam.title}
           questions={examQuestions}
@@ -1385,6 +1385,8 @@ export default function App() {
                   setSelectedExam(exam)
                   setViewState("RESULTS")
                 }}
+                actionError={examActionError}
+                onDismissActionError={() => setExamActionError("")}
               />
             ) : (
               <div className="p-8 sm:p-12 text-center bg-white rounded-2xl border border-slate-200/80 shadow-sm flex flex-col items-center gap-3">
@@ -2207,6 +2209,7 @@ function StudentDashboard({
   summary: {
     available: number
     upcoming: number
+    inProgress?: number
     completed: number
     resultsPending: number
   }
@@ -2266,9 +2269,9 @@ function StudentDashboard({
   const browserDone =
     typeof window !== "undefined" &&
     Boolean(
-      window.fetch &&
+      typeof window.fetch === "function" &&
         window.localStorage &&
-        document.documentElement?.requestFullscreen,
+        typeof document.documentElement?.requestFullscreen === "function",
     )
   const networkDone =
     typeof navigator !== "undefined" ? navigator.onLine !== false : true
@@ -2958,13 +2961,13 @@ function AdminDashboard({
   const stats = dashboard?.stats || {}
   const chart = dashboard?.chart || { registrations: [], completed: [] }
   const activity = dashboard?.activity || []
-  const registrationMap = new Map(
-    (chart.registrations || []).map((item: any) => [item._id, item.count]),
+  const registrationMap = new Map<string, number>(
+    (chart.registrations || []).map((item: { _id: string; count: number }) => [String(item._id), Number(item.count || 0)]),
   )
-  const completedMap = new Map(
-    (chart.completed || []).map((item: any) => [item._id, item.count]),
+  const completedMap = new Map<string, number>(
+    (chart.completed || []).map((item: { _id: string; count: number }) => [String(item._id), Number(item.count || 0)]),
   )
-  const dates = [
+  const dates: string[] = [
     ...new Set([...registrationMap.keys(), ...completedMap.keys()]),
   ].sort()
   const max = Math.max(
@@ -3665,7 +3668,12 @@ function AdminDashboard({
                   <div className="absolute left-4 top-3 bottom-3 w-0.5 bg-[#E2DBD0] z-0" />
 
                   {activity.map((item: any) => {
-                    const cat = (() => {
+                    const cat: {
+                      icon: IconName
+                      badgeBg: string
+                      tagText: string
+                      tagColor: string
+                    } = (() => {
                       const action = String(item.action || "").toLowerCase()
                       const entity = String(item.entityType || "").toLowerCase()
 
