@@ -64,8 +64,15 @@ const corsMiddleware = cors({
 });
 
 // Mount CORS at the absolute top of the middleware stack so all responses receive headers
-app.use(corsMiddleware);
-app.options("*", corsMiddleware);
+app.use((req, res, next) => {
+  corsMiddleware(req, res, (err) => {
+    if (err) return next(err);
+    if (req.method === "OPTIONS") {
+      return res.sendStatus(204);
+    }
+    next();
+  });
+});
 
 app.use((req, res, next) => {
   res.on("finish", () => {
