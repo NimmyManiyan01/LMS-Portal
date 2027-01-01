@@ -130,7 +130,7 @@ export function StudentLoginPage({
   onRegister,
   onAuthenticated,
 }: Props) {
-  const [email, setEmail] = useState(initialEmail || "harshavardhandevang@gmail.com");
+  const [email, setEmail] = useState(initialEmail);
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
   const [step, setStep] = useState<"EMAIL" | "OTP">("EMAIL");
   const [loading, setLoading] = useState(false);
@@ -181,19 +181,17 @@ export function StudentLoginPage({
     if (step === "OTP") document.getElementById("student-login-otp-0")?.focus();
   }, [step]);
 
-  const autoSentRef = useRef(false);
   const resendSeconds = secondsUntil(resendAvailableAt, now);
   const expirySeconds = secondsUntil(expiresAt, now);
 
   const requestOtp = async (
     event?: { preventDefault: () => void },
     endpoint = "request-otp",
-    overrideEmail?: string,
   ) => {
     event?.preventDefault();
     setError("");
     setMessage("");
-    const targetEmail = (overrideEmail || email).trim().toLowerCase();
+    const targetEmail = email.trim().toLowerCase();
     if (!EMAIL_RE.test(targetEmail)) {
       setError("Enter a valid email address.");
       return;
@@ -228,14 +226,6 @@ export function StudentLoginPage({
       setLoading(false);
     }
   };
-
-  /* Auto-submit OTP request when entering with prefilled email */
-  useEffect(() => {
-    if (step === "EMAIL" && email && !autoSentRef.current) {
-      autoSentRef.current = true;
-      void requestOtp(undefined, "request-otp", email);
-    }
-  }, [step, email]);
 
   const submitOtpVerification = async (otpToVerify?: string) => {
     const targetOtp = otpToVerify || otp.join("");
