@@ -1,0 +1,7 @@
+*
+!Dockerfile
+!Dockerfile.portable
+!mount.yaml
+!go-judge
+!node-v26.15.1-linux-x64.tar.gz
+!typescript-5.9.3.tgz

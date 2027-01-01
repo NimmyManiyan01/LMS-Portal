@@ -1,0 +1,21 @@
+#cloud-config
+package_update: true
+package_upgrade: true
+packages:
+  - ca-certificates
+  - curl
+  - gnupg
+  - ufw
+  - docker.io
+  - docker-compose-v2
+  - openssl
+
+runcmd:
+  - systemctl enable --now docker
+  - ufw default deny incoming
+  - ufw default allow outgoing
+  - ufw allow from 10.0.1.0/24 to any port 443 proto tcp comment 'KGS Backend VNet HTTPS to go-judge'
+  - ufw deny 5050/tcp comment 'Block direct unencrypted go-judge port'
+  - ufw --force enable
+  - mkdir -p /opt/kgs-compiler/image-context /opt/kgs-compiler/certs
+  - chmod 700 /opt/kgs-compiler/certs

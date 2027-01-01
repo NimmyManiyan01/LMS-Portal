@@ -1,0 +1,36 @@
+services:
+  go-judge:
+    platform: linux/amd64
+    build:
+      context: ./image-context
+      dockerfile: Dockerfile.portable
+    restart: unless-stopped
+    privileged: true
+    shm_size: "256m"
+    ports:
+      - "127.0.0.1:5050:5050"
+    command:
+      - "-http-addr=0.0.0.0:5050"
+      - "-mount-conf=/opt/mount.yaml"
+      - "-auth-token=${GO_JUDGE_AUTH_TOKEN:?Set GO_JUDGE_AUTH_TOKEN in /opt/kgs-compiler/.env}"
+      - "-no-fallback"
+      - "-container-cred-start=20000"
+      - "-parallelism=2"
+      - "-output-limit=8m"
+      - "-copy-out-limit=16m"
+      - "-file-timeout=10m"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:5050/version >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  tls-proxy:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./certs:/etc/nginx/certs:ro
+    depends_on:
+      - go-judge
