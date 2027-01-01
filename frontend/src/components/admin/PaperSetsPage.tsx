@@ -738,9 +738,32 @@ export function PaperSetsPage({
                         : "Select active MCQ questions to include in this paper set."}
                     </p>
                   </div>
-                  <span className="px-3.5 py-1 rounded-full bg-[#176B58]/15 text-[#176B58] text-xs font-black self-start sm:self-auto">
-                    {form.questionIds.length} Questions Selected
-                  </span>
+                  <div className="flex items-center gap-3 self-start sm:self-auto">
+                    {visibleQuestions.length > 0 && (() => {
+                      const visibleIds = visibleQuestions.map((q) => String(q.id || q._id))
+                      const allVisibleSelected = visibleIds.every((id) => form.questionIds.includes(id))
+                      return (
+                        <label className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E2DBD0] text-xs font-extrabold text-[#1E3A34] cursor-pointer select-none hover:border-[#00D084] transition-colors">
+                          <input
+                            type="checkbox"
+                            checked={allVisibleSelected}
+                            onChange={(e) => {
+                              const visibleSet = new Set(visibleIds)
+                              const nextIds = e.target.checked
+                                ? [...new Set([...form.questionIds, ...visibleIds])]
+                                : form.questionIds.filter((id: string) => !visibleSet.has(String(id)))
+                              updateForm("questionIds", nextIds)
+                            }}
+                            className="h-3.5 w-3.5 rounded border-slate-300 text-[#057A55] focus:ring-[#00D084] cursor-pointer"
+                          />
+                          <span>Select all ({visibleIds.length})</span>
+                        </label>
+                      )
+                    })()}
+                    <span className="px-3.5 py-1 rounded-full bg-[#176B58]/15 text-[#176B58] text-xs font-black">
+                      {form.questionIds.length} Questions Selected
+                    </span>
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-white/60 p-3.5 rounded-2xl border border-white">
