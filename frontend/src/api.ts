@@ -4,10 +4,7 @@ export function getApiBaseUrl(): string {
   if (!envUrl || envUrl === "." || envUrl === "./") {
     if (envUrl === "." || envUrl === "./") return "."
 
-    return window.location.hostname === "localhost" ||
-      window.location.hostname === "127.0.0.1"
-      ? "http://localhost:4000"
-      : "https://kgs-lms-backend-cafdhmc2gtdtfde4.centralindia-01.azurewebsites.net"
+    return "https://kgs-lms-backend-cafdhmc2gtdtfde4.centralindia-01.azurewebsites.net"
   }
 
   return envUrl.replace(/\/$/, "")
