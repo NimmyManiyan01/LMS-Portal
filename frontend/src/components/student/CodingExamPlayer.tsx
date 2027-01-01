@@ -225,6 +225,36 @@ export function CodingExamPlayer({
       setIntegrityNotice(`${eventType === "PASTE" ? "Pasting" : "Copying"} is disabled during the coding assessment.`)
       void recordIntegrityEvent(eventType)
     }
+    const handleKeyDown = (event: KeyboardEvent) => {
+      const key = event.key.toLowerCase()
+      const isCopyShortcut =
+        ((event.ctrlKey || event.metaKey) && (key === "c" || key === "x")) ||
+        (event.ctrlKey && key === "insert") ||
+        (event.shiftKey && key === "delete")
+      const isPasteShortcut =
+        ((event.ctrlKey || event.metaKey) && key === "v") ||
+        (event.shiftKey && key === "insert")
+      if (!isCopyShortcut && !isPasteShortcut) return
+      event.preventDefault()
+      event.stopImmediatePropagation()
+      reportClipboardViolation(isPasteShortcut ? "PASTE" : "COPY")
+    }
+    const handleBeforeInput = (event: InputEvent) => {
+      const inputType = event.inputType
+      if (
+        inputType === "insertFromPaste" ||
+        inputType === "insertFromPasteAsQuotation" ||
+        inputType === "insertFromDrop"
+      ) {
+        event.preventDefault()
+        event.stopImmediatePropagation()
+        reportClipboardViolation("PASTE")
+      } else if (inputType === "deleteByCut") {
+        event.preventDefault()
+        event.stopImmediatePropagation()
+        reportClipboardViolation("COPY")
+      }
+    }
     const handleCopy = (event: ClipboardEvent) => {
       event.preventDefault()
       event.stopImmediatePropagation()
@@ -240,16 +270,34 @@ export function CodingExamPlayer({
       event.stopImmediatePropagation()
       reportClipboardViolation("PASTE")
     }
-    const handleContextMenu = (event: MouseEvent) => event.preventDefault()
+    const handleDragOrDrop = (event: DragEvent) => {
+      event.preventDefault()
+      event.stopImmediatePropagation()
+      if (event.type === "drop") {
+        reportClipboardViolation("PASTE")
+      }
+    }
+    const handleContextMenu = (event: MouseEvent) => {
+      event.preventDefault()
+      event.stopImmediatePropagation()
+    }
 
+    window.addEventListener("keydown", handleKeyDown, true)
+    document.addEventListener("beforeinput", handleBeforeInput, true)
     document.addEventListener("copy", handleCopy, true)
     document.addEventListener("cut", handleCut, true)
     document.addEventListener("paste", handlePaste, true)
+    document.addEventListener("dragstart", handleDragOrDrop, true)
+    document.addEventListener("drop", handleDragOrDrop, true)
     document.addEventListener("contextmenu", handleContextMenu, true)
     return () => {
+      window.removeEventListener("keydown", handleKeyDown, true)
+      document.removeEventListener("beforeinput", handleBeforeInput, true)
       document.removeEventListener("copy", handleCopy, true)
       document.removeEventListener("cut", handleCut, true)
       document.removeEventListener("paste", handlePaste, true)
+      document.removeEventListener("dragstart", handleDragOrDrop, true)
+      document.removeEventListener("drop", handleDragOrDrop, true)
       document.removeEventListener("contextmenu", handleContextMenu, true)
     }
   }, [recordIntegrityEvent])
@@ -453,7 +501,7 @@ export function CodingExamPlayer({
   const lineCount = code.split("\n").length
 
   return (
-    <div className="relative min-h-screen w-full max-w-full bg-[#F6F2E6] text-[#1E3A34] font-sans flex flex-col overflow-x-hidden">
+    <div className="relative min-h-screen w-full max-w-full select-none bg-[#F6F2E6] text-[#1E3A34] font-sans flex flex-col overflow-x-hidden print:hidden">
       {/* Top Header Bar */}
       <header className="h-16 px-6 bg-white/80 backdrop-blur-2xl border-b border-[#E2DBD0] flex items-center justify-between z-20 shrink-0">
         <div className="flex items-center gap-3 min-w-0">
@@ -650,6 +698,12 @@ export function CodingExamPlayer({
                       rows={2}
                       value={customInput}
                       onChange={(e) => setCustomInput(e.target.value)}
+                      onCopy={(e) => e.preventDefault()}
+                      onCut={(e) => e.preventDefault()}
+                      onPaste={(e) => e.preventDefault()}
+                      onDrop={(e) => e.preventDefault()}
+                      onDragStart={(e) => e.preventDefault()}
+                      onContextMenu={(e) => e.preventDefault()}
                       placeholder="Enter custom arguments for Run Code..."
                       className="w-full p-3 bg-white/90 border border-[#E2DBD0] rounded-2xl text-xs font-mono text-[#1E3A34] outline-none focus:border-[#00D084]"
                     />
@@ -874,6 +928,12 @@ export function CodingExamPlayer({
               value={code}
               onChange={(e) => { edited.current = true; setCode(e.target.value) }}
               onKeyDown={handleEditorKeyDown}
+              onCopy={(e) => e.preventDefault()}
+              onCut={(e) => e.preventDefault()}
+              onPaste={(e) => e.preventDefault()}
+              onDrop={(e) => e.preventDefault()}
+              onDragStart={(e) => e.preventDefault()}
+              onContextMenu={(e) => e.preventDefault()}
               placeholder="// Write code solution here..."
               spellCheck={false}
               className={`w-full h-full p-5 bg-transparent font-mono text-xs sm:text-sm outline-none resize-none leading-relaxed ${
