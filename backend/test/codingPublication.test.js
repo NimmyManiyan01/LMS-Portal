@@ -63,3 +63,120 @@ test("scheduling rejects an elapsed start date before any database writes", asyn
   assert.match(res.body.error, /future/);
   assert.equal(save.mock.callCount(), 0);
 });
+
+test("scheduling a CODING exam rejects a published MCQ/auto-randomized paper set", async (t) => {
+  const save = t.mock.fn(async () => {});
+  const startAt = new Date(Date.now() + 3600000);
+  const endAt = new Date(startAt.getTime() + 3600000);
+  t.mock.method(Exam, "findById", async () => ({
+    _id: "exam-coding",
+    status: "DRAFT",
+    examinationType: "CODING",
+    roundNumber: 2,
+    scheduledAt: startAt,
+    closesAt: endAt,
+    durationMinutes: 60,
+    save,
+  }));
+  t.mock.method(PaperSet, "findOne", () => ({
+    select() { return this; },
+    async lean() {
+      return {
+        _id: "set-mcq",
+        examId: "exam-coding",
+        durationMinutes: 60,
+        questionIds: ["q1"],
+        blueprint: { automaticRandomization: true },
+      };
+    },
+  }));
+  t.mock.method(Question, "find", () => ({
+    async lean() {
+      return [{ _id: "q1", status: "ACTIVE", questionType: "MCQ", testCases: [] }];
+    },
+  }));
+
+  const res = response();
+  await handler("patch", "/exams/:id")({ params: { id: "exam-coding" }, body: { status: "SCHEDULED" } }, res);
+  assert.equal(res.code, 409);
+  assert.match(res.body.error, /fixed, active coding questions with valid test cases/i);
+  assert.equal(save.mock.callCount(), 0);
+});
+
+test("scheduling a CODING exam succeeds with a published fixed CODING paper set", async (t) => {
+  const save = t.mock.fn(async () => {});
+  const startAt = new Date(Date.now() + 3600000);
+  const endAt = new Date(startAt.getTime() + 3600000);
+  t.mock.method(Exam, "findById", async () => ({
+    _id: "exam-coding",
+    status: "DRAFT",
+    examinationType: "CODING",
+    roundNumber: 2,
+    scheduledAt: startAt,
+    closesAt: endAt,
+    durationMinutes: 60,
+    save,
+  }));
+  t.mock.method(PaperSet, "findOne", () => ({
+    select() { return this; },
+    async lean() {
+      return {
+        _id: "set-coding",
+        examId: "exam-coding",
+        durationMinutes: 60,
+        questionIds: ["q1"],
+        blueprint: { automaticRandomization: false },
+      };
+    },
+  }));
+  t.mock.method(Question, "find", () => ({
+    async lean() {
+      return [{
+        _id: "q1",
+        status: "ACTIVE",
+        questionType: "CODING",
+        testCases: [{ input: "1", expectedOutput: "1", isHidden: false }],
+      }];
+    },
+  }));
+
+  const res = response();
+  await handler("patch", "/exams/:id")({ params: { id: "exam-coding" }, body: { status: "SCHEDULED" } }, res);
+  assert.equal(res.code, 200);
+  assert.equal(save.mock.callCount(), 1);
+});
+
+test("assigning students to a CODING exam rejects a published MCQ paper set", async (t) => {
+  t.mock.method(Exam, "findById", async () => ({
+    _id: "exam-coding",
+    status: "SCHEDULED",
+    examinationType: "CODING",
+    roundNumber: 2,
+    durationMinutes: 60,
+  }));
+  t.mock.method(PaperSet, "findOne", () => ({
+    select() { return this; },
+    async lean() {
+      return {
+        _id: "set-mcq",
+        examId: "exam-coding",
+        durationMinutes: 60,
+        questionIds: ["q1"],
+        blueprint: { automaticRandomization: true },
+      };
+    },
+  }));
+  t.mock.method(Question, "find", () => ({
+    async lean() {
+      return [{ _id: "q1", status: "ACTIVE", questionType: "MCQ", testCases: [] }];
+    },
+  }));
+
+  const res = response();
+  await handler("put", "/exams/:id/assignments")({
+    params: { id: "exam-coding" },
+    body: { studentIds: ["507f1f77bcf86cd799439011"] },
+  }, res);
+  assert.equal(res.code, 409);
+  assert.match(res.body.error, /fixed, active coding questions with valid test cases/i);
+});

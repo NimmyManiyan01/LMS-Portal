@@ -997,6 +997,7 @@ router.patch("/exams/:id", authenticate, adminOnly, async (req, res) => {
     title: "title",
     description: "description",
     examinationType: "examinationType",
+    allowedLanguages: "allowedLanguages",
     startAt: "scheduledAt",
     scheduledAt: "scheduledAt",
     endAt: "closesAt",
@@ -1071,7 +1072,7 @@ router.patch("/exams/:id", authenticate, adminOnly, async (req, res) => {
       status: "PUBLISHED",
       active: true,
     })
-      .select("_id durationMinutes")
+      .select("_id durationMinutes questionIds blueprint examId")
       .lean();
     if (!publishedSet)
       return res
@@ -1087,6 +1088,43 @@ router.patch("/exams/:id", authenticate, adminOnly, async (req, res) => {
           error:
             "The published paper set duration must match the examination duration.",
         });
+    if (exam.examinationType === "CODING" || exam.roundNumber === 2) {
+      const paperQuestions = await Question.find({
+        _id: { $in: publishedSet.questionIds || [] },
+      }).lean();
+      const codingErrors = await codingPaperErrors(publishedSet, paperQuestions, exam);
+      if (codingErrors.length) {
+        return res.status(409).json({
+          error: codingErrors.join(" "),
+        });
+      }
+    }
+  }
+  if (
+    ["ACTIVE", "LIVE"].includes(exam.status) &&
+    (exam.examinationType === "CODING" || exam.roundNumber === 2)
+  ) {
+    const publishedSet = await PaperSet.findOne({
+      examId: exam._id,
+      status: "PUBLISHED",
+      active: true,
+    })
+      .select("_id durationMinutes questionIds blueprint examId")
+      .lean();
+    if (!publishedSet) {
+      return res.status(409).json({
+        error: "A published coding paper set is required for an active coding examination.",
+      });
+    }
+    const paperQuestions = await Question.find({
+      _id: { $in: publishedSet.questionIds || [] },
+    }).lean();
+    const codingErrors = await codingPaperErrors(publishedSet, paperQuestions, exam);
+    if (codingErrors.length) {
+      return res.status(409).json({
+        error: codingErrors.join(" "),
+      });
+    }
   }
   await exam.save();
   res.json({ exam });
@@ -1174,7 +1212,7 @@ router.put(
       status: "PUBLISHED",
       active: true,
     })
-      .select("_id")
+      .select("_id durationMinutes questionIds blueprint examId")
       .lean();
     if (!publishedSet)
       return res
@@ -1182,6 +1220,17 @@ router.put(
         .json({
           error: "A published paper set is required before assigning students.",
         });
+    if (exam.examinationType === "CODING" || exam.roundNumber === 2) {
+      const paperQuestions = await Question.find({
+        _id: { $in: publishedSet.questionIds || [] },
+      }).lean();
+      const codingErrors = await codingPaperErrors(publishedSet, paperQuestions, exam);
+      if (codingErrors.length) {
+        return res.status(409).json({
+          error: codingErrors.join(" "),
+        });
+      }
+    }
     const ids = Array.isArray(req.body.studentIds)
       ? [...new Set(req.body.studentIds.map(String))]
       : [];
@@ -2297,9 +2346,17 @@ router.get(
   adminOnly,
   async (req, res) => {
     const filter = { status: "ACTIVE" };
+    if (req.query.questionType) {
+      filter.questionType = String(req.query.questionType).toUpperCase();
+    }
     if (req.query.search) {
       const safeSearch = escapeRegex(String(req.query.search));
-      if (safeSearch) filter.questionText = { $regex: safeSearch, $options: "i" };
+      if (safeSearch) {
+        filter.$or = [
+          { questionText: { $regex: safeSearch, $options: "i" } },
+          { questionTitle: { $regex: safeSearch, $options: "i" } },
+        ];
+      }
     }
     if (req.query.category) filter.sectionName = String(req.query.category);
     if (req.query.difficulty)
@@ -2321,26 +2378,6 @@ router.get("/paper-sets/:id", authenticate, adminOnly, async (req, res) => {
   if (!set) return res.status(404).json({ error: "Paper set not found" });
   res.json({ paperSet: { ...set, id: String(set._id) } });
 });
-router.get(
-  "/paper-sets/questions/eligible",
-  authenticate,
-  adminOnly,
-  async (req, res) => {
-    const filter = { status: "ACTIVE" };
-    if (req.query.search) {
-      const safeSearch = escapeRegex(String(req.query.search));
-      if (safeSearch) filter.questionText = { $regex: safeSearch, $options: "i" };
-    }
-    if (req.query.category) filter.sectionName = String(req.query.category);
-    if (req.query.difficulty)
-      filter.difficulty = String(req.query.difficulty).toUpperCase();
-    res.json({
-      questions: (
-        await Question.find(filter).sort({ createdAt: -1 }).limit(200).lean()
-      ).map(questionView),
-    });
-  },
-);
 router.post("/paper-sets", authenticate, adminOnly, async (req, res) => {
   const {
     name,
@@ -2591,8 +2628,8 @@ router.patch("/paper-sets/:id", authenticate, adminOnly, async (req, res) => {
   await set.save();
   res.json({ paperSet: { ...set.toObject(), id: String(set._id) } });
 });
-async function codingPaperErrors(set, questions) {
-  const exam = await Exam.findById(set.examId).select("examinationType roundNumber durationMinutes").lean();
+async function codingPaperErrors(set, questions, examOverride = null) {
+  const exam = examOverride || await Exam.findById(set.examId).select("examinationType roundNumber durationMinutes").lean();
   if (!exam) return ["The linked examination does not exist."];
   if (exam.examinationType !== "CODING" && exam.roundNumber !== 2) return [];
   const errors = [];

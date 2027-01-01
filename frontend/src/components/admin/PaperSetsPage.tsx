@@ -103,6 +103,14 @@ export function PaperSetsPage({
     void load()
   }, [filters.examId, filters.status])
 
+  const selectedExam = useMemo(
+    () => exams.find((e) => String(e.id || e._id) === String(form.examId)),
+    [exams, form.examId],
+  )
+  const isCodingExam =
+    String(selectedExam?.examinationType || "").toUpperCase() === "CODING" ||
+    selectedExam?.roundNumber === 2
+
   const selectedQuestions = useMemo(() => {
     const selected = new Set((form.questionIds || []).map(String))
     return questions.filter((q) =>
@@ -115,16 +123,21 @@ export function PaperSetsPage({
     return sum + (Number.isFinite(marks) && marks > 0 ? marks : 0)
   }, 0)
 
-  const visibleQuestions = questions.filter(
-    (q) =>
+  const visibleQuestions = questions.filter((q) => {
+    const qType = String(q.questionType || "MCQ").toUpperCase()
+    if (selectedExam && (isCodingExam ? qType !== "CODING" : qType === "CODING")) {
+      return false
+    }
+    return (
       (!questionFilters.search ||
-        `${q.questionId} ${q.questionText}`
+        `${q.questionId} ${q.questionTitle || ""} ${q.questionText}`
           .toLowerCase()
           .includes(questionFilters.search.toLowerCase())) &&
       (!questionFilters.category || q.category === questionFilters.category) &&
       (!questionFilters.difficulty ||
-        q.difficulty === questionFilters.difficulty),
-  )
+        q.difficulty === questionFilters.difficulty)
+    )
+  })
 
   const categories = [
     ...new Set(questions.map((q) => q.category).filter(Boolean)),
@@ -212,11 +225,24 @@ export function PaperSetsPage({
     }
   }
 
+  const loadEligibleForType = async (questionType?: "CODING" | "MCQ") => {
+    const query = questionType ? `?questionType=${questionType}` : ""
+    const q = await authFetch(`${API}/api/admin/paper-sets/questions/eligible${query}`, {}, true)
+    const qd = await q.json()
+    if (q.ok) setQuestions(qd.questions || [])
+  }
+
   const selectExam = (examId: string) => {
     updateForm("examId", examId)
     const exam = exams.find((e) => String(e.id || e._id) === examId)
-    if (exam && !editingId)
+    const coding =
+      String(exam?.examinationType || "").toUpperCase() === "CODING" ||
+      exam?.roundNumber === 2
+    if (exam && !editingId) {
       updateForm("durationMinutes", exam.durationMinutes ?? "")
+      updateForm("questionIds", [])
+    }
+    void loadEligibleForType(exam ? (coding ? "CODING" : "MCQ") : undefined)
   }
 
   const save = async () => {
@@ -703,9 +729,13 @@ export function PaperSetsPage({
               <div className="flex flex-col gap-3.5 border-t border-[#F0EBE1] pt-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
-                    <h3 className="text-sm font-black text-[#1E3A34] m-0">Question Selection &amp; Marks Allocation</h3>
+                    <h3 className="text-sm font-black text-[#1E3A34] m-0">
+                      {isCodingExam ? "Coding Question Selection (Fixed Paper Set)" : "Question Selection & Marks Allocation"}
+                    </h3>
                     <p className="text-xs text-[#057A55] font-bold m-0 mt-0.5">
-                      Select active coding/MCQ questions to include in this paper set.
+                      {isCodingExam
+                        ? "Select active CODING questions with valid public and hidden test cases."
+                        : "Select active MCQ questions to include in this paper set."}
                     </p>
                   </div>
                   <span className="px-3.5 py-1 rounded-full bg-[#176B58]/15 text-[#176B58] text-xs font-black self-start sm:self-auto">
@@ -762,7 +792,20 @@ export function PaperSetsPage({
                 )}
 
                 <div className="min-h-[200px] max-h-[42vh] overflow-y-auto p-3 flex flex-col gap-2.5 rounded-2xl border border-[#E2DBD0] bg-white/60">
-                  {visibleQuestions.map((q) => (
+                  {visibleQuestions.length === 0 ? (
+                    <div className="py-10 px-4 text-center flex flex-col items-center gap-2 text-xs text-slate-600">
+                      <strong className="text-sm font-black text-[#1E3A34]">
+                        {isCodingExam
+                          ? "No active coding questions available"
+                          : "No matching active questions found"}
+                      </strong>
+                      <p className="m-0 max-w-md font-medium">
+                        {isCodingExam
+                          ? "Create or import at least one active CODING question with public and hidden test cases in Question Bank before building a coding paper set."
+                          : "Adjust your search/category filters or add active MCQ questions in Question Bank."}
+                      </p>
+                    </div>
+                  ) : visibleQuestions.map((q) => (
                     <label
                       key={q.id}
                       className={`group flex items-start gap-3 p-3.5 rounded-2xl border transition-all cursor-pointer ${

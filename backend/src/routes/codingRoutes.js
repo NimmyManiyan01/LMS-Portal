@@ -63,12 +63,34 @@ router.patch("/questions/:id", authenticate, adminOnly, async (req, res) => {
 // 4. POST /api/coding/papers — Create coding paper
 router.post("/papers", authenticate, adminOnly, async (req, res) => {
   const { examId, name, questionIds, totalMarks } = req.body || {};
-  if (!examId || !questionIds) return res.status(400).json({ error: "examId and questionIds are required" });
+  if (!examId || !mongoose.isValidObjectId(examId) || !Array.isArray(questionIds) || !questionIds.length) {
+    return res.status(400).json({ error: "Valid examId and at least one coding questionId are required" });
+  }
+  const exam = await Exam.findById(examId).select("examinationType roundNumber durationMinutes").lean();
+  if (!exam) return res.status(404).json({ error: "Examination not found" });
+  if (exam.examinationType !== "CODING" || exam.roundNumber !== 2) {
+    return res.status(409).json({ error: "Coding paper sets require a Round 2 CODING examination." });
+  }
+  const questions = await Question.find({
+    _id: { $in: questionIds },
+    status: "ACTIVE",
+    questionType: "CODING",
+    "testCases.0": { $exists: true },
+  }).lean();
+  if (
+    questions.length !== new Set(questionIds.map(String)).size ||
+    questions.some((q) => q.testCases.some((tc) => typeof tc.input !== "string" || typeof tc.expectedOutput !== "string"))
+  ) {
+    return res.status(409).json({ error: "A coding paper must contain fixed, active coding questions with valid test cases." });
+  }
+  const calculatedMarks = questions.reduce((sum, q) => sum + Number(q.marks || 0), 0);
   const paper = await PaperSet.create({
     examId,
     name: name || "Coding Assessment Paper Set",
-    questionIds,
-    totalMarks: Number(totalMarks || 100),
+    questionIds: questions.map((q) => q._id),
+    durationMinutes: Number(exam.durationMinutes || 90),
+    totalMarks: Number(totalMarks || calculatedMarks || 100),
+    blueprint: { totalQuestions: questions.length, maximumMarks: Number(totalMarks || calculatedMarks || 100), automaticRandomization: false },
     status: "PUBLISHED",
     active: true,
   });
