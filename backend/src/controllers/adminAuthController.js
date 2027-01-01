@@ -144,6 +144,7 @@ async function requestOtp(req, res) {
         resendAvailableAt: latest.resendAvailableAt,
       });
   const otp = String(crypto.randomInt(100000, 1000000));
+  console.log(`[AUTH OTP CODE] Admin Email: ${email} -> OTP: ${otp}`);
   const verification = await EmailVerification.create({
     adminId: admin._id || admin.id,
     email,

@@ -143,6 +143,7 @@ async function issueOtp(req, res) {
       resendAvailableAt: latest.resendAvailableAt,
     });
   const otp = String(crypto.randomInt(100000, 1000000));
+  console.log(`[AUTH OTP CODE] Email: ${email} -> OTP: ${otp}`);
   const expiresAt = new Date(Date.now() + OTP_TTL);
   const verification = await EmailVerification.create({
     ...(administrator
