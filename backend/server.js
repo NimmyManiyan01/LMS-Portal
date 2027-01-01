@@ -7,7 +7,8 @@ const { ensureAdminAccount } = require("./src/services/admin/ensureAdminAccount"
 connectDatabase()
   .then(async () => {
     if (!isDatabaseReady()) throw new Error("MongoDB unavailable");
-    app.listen(port, "127.0.0.1", () => console.log(`KGS API listening on ${port}`));
+    const host = isProduction ? "0.0.0.0" : "127.0.0.1";
+    app.listen(port, host, () => console.log(`KGS API listening on ${host}:${port}`));
     startExpirationWorker();
     if (!isProduction) await ensureAdminAccount();
   })
