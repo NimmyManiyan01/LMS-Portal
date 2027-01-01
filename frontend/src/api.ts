@@ -1,10 +1,15 @@
 export function getApiBaseUrl(): string {
   const envUrl = import.meta.env.VITE_API_URL
 
-  if (!envUrl || !envUrl.trim()) {
-    throw new Error(
-      "Missing required environment variable: VITE_API_URL. Please specify VITE_API_URL in your .env configuration.",
-    )
+  if (!envUrl || !envUrl.trim() || envUrl === "." || envUrl === "./") {
+    if (
+      typeof window !== "undefined" &&
+      (window.location.hostname === "localhost" ||
+        window.location.hostname === "127.0.0.1")
+    ) {
+      return "http://localhost:4000"
+    }
+    return "https://kgs-lms-backend-cafdhmc2gtdtfde4.centralindia-01.azurewebsites.net"
   }
 
   return envUrl.trim().replace(/\/$/, "")
