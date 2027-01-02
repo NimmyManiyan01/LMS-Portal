@@ -835,13 +835,17 @@ export function ExaminationsPage({
                 Examination Type
                 <select
                   value={form.examinationType}
-                  onChange={(e) =>
+                  onChange={(e) => {
+                    const newType = e.target.value
                     setForm({
                       ...form,
-                      examinationType: e.target.value,
-                      roundNumber: e.target.value === "CODING" ? 2 : 1,
+                      examinationType: newType,
+                      roundNumber: newType === "CODING" ? 2 : 1,
                     })
-                  }
+                    if (newType !== "CODING" && newType !== "MIXED") {
+                      setSelectedCodingQuestionIds([])
+                    }
+                  }}
                   className="w-full h-10 px-3.5 text-xs sm:text-sm bg-white/80 border border-[#E2DBD0] rounded-xl text-[#1E3A34] focus:outline-none focus:border-[#00D084] focus:ring-2 focus:ring-[#00D084]/20 transition-all shadow-sm cursor-pointer"
                 >
                   <option value="MCQ">Round 1 — MCQ Assessment</option>

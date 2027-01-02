@@ -125,15 +125,16 @@ export function PaperSetsPage({
 
   const visibleQuestions = questions.filter((q) => {
     const qType = String(q.questionType || "MCQ").toUpperCase()
-    if (selectedExam && (isCodingExam ? qType !== "CODING" : qType === "CODING")) {
-      return false
+    if (selectedExam) {
+      if (isCodingExam && qType !== "CODING") return false
+      if (!isCodingExam && qType === "CODING") return false
     }
     return (
       (!questionFilters.search ||
-        `${q.questionId} ${q.questionTitle || ""} ${q.questionText}`
+        `${q.questionId || ""} ${q.questionTitle || ""} ${q.questionText || ""}`
           .toLowerCase()
           .includes(questionFilters.search.toLowerCase())) &&
-      (!questionFilters.category || q.category === questionFilters.category) &&
+      (!questionFilters.category || q.category === questionFilters.category || q.sectionName === questionFilters.category) &&
       (!questionFilters.difficulty ||
         q.difficulty === questionFilters.difficulty)
     )
@@ -234,15 +235,24 @@ export function PaperSetsPage({
 
   const selectExam = (examId: string) => {
     updateForm("examId", examId)
-    const exam = exams.find((e) => String(e.id || e._id) === examId)
+    const exam = exams.find((e) => String(e.id || e._id) === String(examId))
     const coding =
       String(exam?.examinationType || "").toUpperCase() === "CODING" ||
       exam?.roundNumber === 2
-    if (exam && !editingId) {
-      updateForm("durationMinutes", exam.durationMinutes ?? "")
+    const targetType = coding ? "CODING" : "MCQ"
+    if (exam) {
+      if (!editingId) updateForm("durationMinutes", exam.durationMinutes ?? "")
+      const validIds = (form.questionIds || []).filter((qId: string) => {
+        const matchingQ = questions.find((q) => String(q.id || q._id) === String(qId))
+        if (!matchingQ) return false
+        const qType = String(matchingQ.questionType || "MCQ").toUpperCase()
+        return coding ? qType === "CODING" : qType !== "CODING"
+      })
+      updateForm("questionIds", validIds)
+    } else {
       updateForm("questionIds", [])
     }
-    void loadEligibleForType(exam ? (coding ? "CODING" : "MCQ") : undefined)
+    void loadEligibleForType(exam ? targetType : undefined)
   }
 
   const save = async () => {
