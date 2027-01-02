@@ -29,3 +29,32 @@ test("cookie-only requests use the session cookie for their portal", async (t) =
     assert.equal(request.auth.role, role);
   }
 });
+
+const studentRoutes = require("../src/routes/studentRoutes");
+const isEligible = studentRoutes.isEligible;
+
+test("examination assignment eligibility: unassigned exams are hidden; assigned exams show only to assigned students", () => {
+  const unassignedExam = {
+    _id: "exam-1",
+    title: "Unassigned Exam",
+    status: "SCHEDULED",
+    eligibility: { studentIds: [] },
+  };
+  const assignedExam = {
+    _id: "exam-2",
+    title: "Assigned Exam",
+    status: "SCHEDULED",
+    eligibility: { studentIds: ["student-123"] },
+  };
+
+  const studentA = { _id: "student-123", accountStatus: "ACTIVE" };
+  const studentB = { _id: "student-999", accountStatus: "ACTIVE" };
+
+  // Unassigned exam is hidden from all students
+  assert.equal(isEligible(unassignedExam, studentA), false);
+  assert.equal(isEligible(unassignedExam, studentB), false);
+
+  // Assigned exam is visible ONLY to assigned studentA, hidden from studentB
+  assert.equal(isEligible(assignedExam, studentA), true);
+  assert.equal(isEligible(assignedExam, studentB), false);
+});

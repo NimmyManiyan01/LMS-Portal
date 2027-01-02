@@ -263,6 +263,7 @@ test("student dashboard does not return RESUME_EXAM for an expired IN_PROGRESS a
     totalQuestions: 1,
     totalMarks: 10,
     scheduledAt: new Date(Date.now() - 3600 * 1000),
+    eligibility: { studentIds: [studentId] },
   };
   t.mock.method(Exam, "find", () => chain([exam]));
   t.mock.method(Attempt, "find", () => ({
@@ -322,6 +323,7 @@ test("POST /api/exams/:id/start refuses to create an already-expired attempt", a
     durationMinutes: 60,
     maxAttempts: 2,
     scheduledAt: new Date(Date.now() - 3 * 3600 * 1000),
+    eligibility: { studentIds: [studentId] },
   };
   t.mock.method(Exam, "findById", () => chain(exam));
   t.mock.method(Attempt, "findOne", () => chain(null));

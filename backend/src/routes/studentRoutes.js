@@ -9,16 +9,20 @@ const { authenticate } = require("../middleware/auth");
 function isEligible(exam, student) {
   if (!student || student.accountStatus !== "ACTIVE") return false;
   const rules = exam.eligibility || {};
-  const hasExplicitStudents = Array.isArray(rules.studentIds) && rules.studentIds.length > 0;
 
-  if (hasExplicitStudents) {
-    const studentDbId = String(student._id || student.id || "");
-    const studentCode = String(student.studentId || "");
-    return rules.studentIds.some((id) => {
-      const sId = String(id);
-      return sId === studentDbId || sId === studentCode;
-    });
+  const hasAssignedStudents = Array.isArray(rules.studentIds) && rules.studentIds.length > 0;
+  if (!hasAssignedStudents) {
+    return false;
   }
+
+  const studentDbId = String(student._id || student.id || "");
+  const studentCode = String(student.studentId || "");
+  const isAssigned = rules.studentIds.some((id) => {
+    const sId = String(id);
+    return sId === studentDbId || sId === studentCode;
+  });
+
+  if (!isAssigned) return false;
 
   const college =
     !rules.colleges?.length || rules.colleges.includes(student.college);
@@ -228,4 +232,5 @@ router.get("/exams/:examId", authenticate, async (req, res) => {
   });
 });
 
+router.isEligible = isEligible;
 module.exports = router;
