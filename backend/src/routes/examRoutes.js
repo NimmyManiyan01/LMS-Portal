@@ -45,19 +45,20 @@ const asyncHandler = (fn) => (req, res, next) =>
   Promise.resolve(fn(req, res, next)).catch(next);
 
 function eligible(exam, student) {
-  if (!student) return false;
+  if (!student || student.accountStatus !== "ACTIVE") return false;
   const rules = exam.eligibility || {};
+  const hasExplicitStudents = Array.isArray(rules.studentIds) && rules.studentIds.length > 0;
+
+  if (hasExplicitStudents) {
+    const studentDbId = String(student._id || student.id || "");
+    const studentCode = String(student.studentId || "");
+    return rules.studentIds.some((id) => {
+      const sId = String(id);
+      return sId === studentDbId || sId === studentCode;
+    });
+  }
+
   return (
-    student.accountStatus === "ACTIVE" &&
-    (!rules.studentIds?.length ||
-      rules.studentIds.some((id) => {
-        const sId = String(id);
-        return (
-          sId === String(student._id) ||
-          sId === String(student.id) ||
-          sId === String(student.studentId)
-        );
-      })) &&
     (!rules.colleges?.length || rules.colleges.includes(student.college)) &&
     (!rules.branches?.length || rules.branches.includes(student.branch)) &&
     (!rules.passOutYears?.length ||

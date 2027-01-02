@@ -7,18 +7,19 @@ const Question = require("../models/Question");
 const { authenticate } = require("../middleware/auth");
 
 function isEligible(exam, student) {
-  if (!student) return false;
+  if (!student || student.accountStatus !== "ACTIVE") return false;
   const rules = exam.eligibility || {};
-  const explicit =
-    !rules.studentIds?.length ||
-    rules.studentIds.some((id) => {
+  const hasExplicitStudents = Array.isArray(rules.studentIds) && rules.studentIds.length > 0;
+
+  if (hasExplicitStudents) {
+    const studentDbId = String(student._id || student.id || "");
+    const studentCode = String(student.studentId || "");
+    return rules.studentIds.some((id) => {
       const sId = String(id);
-      return (
-        sId === String(student._id) ||
-        sId === String(student.id) ||
-        sId === String(student.studentId)
-      );
+      return sId === studentDbId || sId === studentCode;
     });
+  }
+
   const college =
     !rules.colleges?.length || rules.colleges.includes(student.college);
   const branch =
@@ -26,9 +27,8 @@ function isEligible(exam, student) {
   const year =
     !rules.passOutYears?.length ||
     rules.passOutYears.includes(student.passOutYear);
-  return (
-    explicit && college && branch && year && student.accountStatus === "ACTIVE"
-  );
+
+  return college && branch && year;
 }
 
 async function dashboard(req, res) {
