@@ -995,7 +995,9 @@ export default function App() {
           ),
         }),
       )
-      const isCodingAssessment = exam.roundNumber === 2 || exam.examinationType === "CODING" || normalizedQuestions.some((q: any) => q.questionType === "CODING");
+      const isCodingAssessment =
+        (exam.roundNumber === 2 || String(exam.examinationType || "").toUpperCase() === "CODING") &&
+        String(exam.examinationType || "").toUpperCase() !== "MCQ"
       if (
         !normalizedQuestions.length ||
         normalizedQuestions.some((question: any) => {
@@ -1147,9 +1149,9 @@ export default function App() {
     }
 
     const isCodingAssessment =
-      selectedExam.roundNumber === 2 ||
-      String(selectedExam.examinationType || "").toUpperCase() === "CODING" ||
-      examQuestions.some((q) => String(q.questionType || "").toUpperCase() === "CODING")
+      (selectedExam.roundNumber === 2 ||
+        String(selectedExam.examinationType || "").toUpperCase() === "CODING") &&
+      String(selectedExam.examinationType || "").toUpperCase() !== "MCQ"
 
     if (isCodingAssessment) {
       return (

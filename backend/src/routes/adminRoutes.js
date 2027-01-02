@@ -2433,7 +2433,11 @@ router.post("/paper-sets", authenticate, adminOnly, async (req, res) => {
   }
   const code = `SET-${Date.now().toString(36).toUpperCase()}`;
   if (automaticRandomization) {
-    const previewQuestions = await Question.find({ status: "ACTIVE" })
+    const isCodingPaper = exam.examinationType === "CODING" || exam.roundNumber === 2;
+    const previewQuestions = await Question.find({
+      status: "ACTIVE",
+      ...(isCodingPaper ? { questionType: "CODING" } : { questionType: { $ne: "CODING" } }),
+    })
       .select("_id")
       .lean();
     previewQuestions.sort(() => Math.random() - 0.5);
